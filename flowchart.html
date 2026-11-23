@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archaeological System Flowchart</title>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+button {
+    padding: 12px 18px;
+    background: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1e3a8a;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+.diagram-container {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 30px;
+    overflow: auto;
+    max-width: 100%;
+}
+
+.mermaid {
+    min-width: 1100px;
+    display: flex;
+    justify-content: center;
+}
+
+.note {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+    background: white;
+    border-left: 4px solid #0284c7;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FULL SCREEN VIEWER */
+
+.viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #f1f5f9;
+    flex-direction: column;
+}
+
+.viewer.active {
+    display: flex;
+}
+
+.viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px;
+    background: #172554;
+    color: white;
+}
+
+.viewer-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.viewer-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.viewer-controls button {
+    padding: 9px 12px;
+    font-size: 12px;
+    background: #334155;
+}
+
+.viewer-controls button:hover {
+    background: #475569;
+}
+
+.viewer-controls .close-button {
+    background: #dc2626;
+}
+
+.viewer-controls .close-button:hover {
+    background: #b91c1c;
+}
+
+.viewer-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background-color: #e2e8f0;
+    background-image:
+        radial-gradient(#94a3b8 1px, transparent 1px);
+    background-size: 20px 20px;
+    touch-action: none;
+    cursor: grab;
+}
+
+.viewer-viewport.dragging {
+    cursor: grabbing;
+}
+
+.viewer-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.viewer-content svg {
+    display: block;
+    max-width: none !important;
+}
+
+.viewer-footer {
+    text-align: center;
+    padding: 9px;
+    background: #172554;
+    color: white;
+    font-size: 12px;
+}
+
+@media print {
+    @page {
+        size: A3 landscape;
+        margin: 8mm;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+
+    .toolbar,
+    .note,
+    .viewer {
+        display: none !important;
+    }
+
+    .diagram-container {
+        border: none;
+        overflow: visible;
+        padding: 0;
+    }
+
+    .mermaid {
+        min-width: 0;
+        width: 100%;
+        display: block;
+    }
+
+    .mermaid svg {
+        max-width: none !important;
+        height: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>SYSTEM FLOWCHART</h1>
+
+<p class="subtitle">
+Development of an Artifact Cataloguing and Cultural Heritage
+Management System for Archaeological Excavations
+</p>
+
+<div class="toolbar">
+
+    <button onclick="openViewer()">
+        Full Screen Viewer
+    </button>
+
+    <button id="pngButton" onclick="downloadPNG()">
+        Download as PNG
+    </button>
+
+    <button onclick="downloadPDF()">
+        Download as PDF
+    </button>
+
+    <button onclick="window.print()">
+        Print
+    </button>
+
+</div>
+
+<div class="diagram-container">
+
+<pre class="mermaid">
+
+flowchart TD
+
+    A([START]) --> B[/Display System Title/]
+    B --> C[/Display Role Selection<br/>1. User<br/>2. Admin<br/>3. Exit/]
+    C --> D{Role Choice}
+
+    D -->|1. User| U1[/Display User Options<br/>1. Log In<br/>2. Create Account<br/>3. Exit/]
+
+    U1 --> U2{User Choice}
+
+    U2 -->|1 or 2| U3[/Input Username and Password/]
+    U3 --> U4[Validate Information]
+    U4 --> U5{Information Valid?}
+
+    U5 -->|No| U6[/Display Invalid Information/]
+    U6 --> U1
+
+    U5 -->|Yes| U7[/Display USER MENU/]
+    U2 -->|3. Exit| C
+
+    U7 --> U8[/Select User Module/]
+    U8 --> U9{User Choice}
+
+    U9 -->|1| S1[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View Sites<br/>3. Update Site<br/>4. Delete Site/]
+
+    S1 --> S2{Site Choice}
+
+    S2 -->|Register| S3[/Input Site Information/]
+    S3 --> S4[Generate Site ID and Validate Information]
+    S4 --> S5{Valid Information?}
+    S5 -->|Yes| S6[Save Site Record]
+    S5 -->|No| S7[/Display Invalid Information/]
+    S6 --> S8[/Display Registration Success/]
+    S7 --> U7
+    S8 --> U7
+
+    S2 -->|View| S9[/Display All Site Records/]
+    S2 -->|Update| S10[/Input Site ID and Search Record/]
+    S2 -->|Delete| S11[/Input Site ID and Search Record/]
+
+    S10 --> S12{Record Exists?}
+    S12 -->|Yes| S13[Update Site Information and Save Changes]
+    S12 -->|No| S14[/Display Site Not Found/]
+    S13 --> U7
+    S14 --> U7
+
+    S11 --> S15{Record Exists?}
+    S15 -->|Yes| S16[/Confirm Deletion/]
+    S15 -->|No| S17[/Display Site Not Found/]
+    S16 --> S18[Delete Site Record]
+    S17 --> U7
+    S18 --> U7
+    S9 --> U7
+
+    U9 -->|2| AR1[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Add Artifact<br/>2. View Artifacts<br/>3. Update Artifact/]
+
+    AR1 --> AR2{Artifact Choice}
+    AR2 -->|Add| AR3[/Input Artifact Information and Site ID/]
+    AR3 --> AR4[Check Site ID and Validate Information]
+    AR4 --> AR5{Site Exists and Information Valid?}
+    AR5 -->|Yes| AR6[Generate Artifact ID and Save Record]
+    AR5 -->|No| AR7[/Display Invalid or Incomplete Information/]
+    AR6 --> AR8[/Display Cataloguing Success/]
+    AR7 --> U7
+    AR8 --> U7
+
+    AR2 -->|View| AR9[/Display All Artifact Records/]
+    AR2 -->|Update| AR10[/Input Artifact ID and Search Record/]
+    AR10 --> AR11{Record Exists?}
+    AR11 -->|Yes| AR12[Update Artifact Information and Save Changes]
+    AR11 -->|No| AR13[/Display Artifact Not Found/]
+    AR12 --> U7
+    AR13 --> U7
+    AR9 --> U7
+
+    U9 -->|3| CL1[/ARTIFACT CLASSIFICATION<br/>Input Artifact ID/]
+    CL1 --> CL2[Search Artifact Record]
+    CL2 --> CL3{Record Exists?}
+    CL3 -->|Yes| CL4[/Display Characteristics and Input Category and Material/]
+    CL4 --> CL5[Validate Classification]
+    CL5 --> CL6{Classification Valid?}
+    CL6 -->|Yes| CL7[Save Classification]
+    CL6 -->|No| CL8[/Display Invalid Classification/]
+    CL7 --> CL9[/Display Classification Success/]
+    CL3 -->|No| CL10[/Display Artifact Not Found/]
+    CL8 --> U7
+    CL9 --> U7
+    CL10 --> U7
+
+    U9 -->|4| AG1[/AGE ESTIMATION<br/>Input Artifact ID/]
+    AG1 --> AG2[Search Artifact Record]
+    AG2 --> AG3{Record Exists?}
+    AG3 -->|Yes| AG4[Retrieve Artifact Characteristics and Material Information]
+    AG4 --> AG5[Process Information Using Predefined Rules]
+    AG5 --> AG6[Determine Estimated Age and Historical Period]
+    AG6 --> AG7[Save Estimated Result]
+    AG7 --> AG8[/Display Estimated Age, Historical Period and System-Generated Estimate Only/]
+    AG3 -->|No| AG9[/Display Artifact Not Found/]
+    AG8 --> U7
+    AG9 --> U7
+
+    U9 -->|5| T1[/EXCAVATION TEAM MANAGEMENT<br/>1. Add Member<br/>2. View Members<br/>3. Update Member<br/>4. Remove Member/]
+
+    T1 --> T2{Team Choice}
+    T2 -->|Add| T3[/Input Member Information, Role and Site ID/]
+    T3 --> T4[Check Site ID]
+    T4 --> T5{Site Exists?}
+    T5 -->|Yes| T6[Generate Team Member ID and Save Record]
+    T5 -->|No| T7[/Display Invalid Site ID/]
+    T6 --> T8[/Display Registration Success/]
+    T7 --> U7
+    T8 --> U7
+
+    T2 -->|View| T9[/Display All Team Members/]
+    T2 -->|Update| T10[/Input Team Member ID and Search Record/]
+    T10 --> T11{Record Exists?}
+    T11 -->|Yes| T12[Update Team Information and Save Changes]
+    T11 -->|No| T13[/Display Team Member Not Found/]
+    T12 --> U7
+    T13 --> U7
+
+    T2 -->|Remove| T14[/Input Team Member ID and Search Record/]
+    T14 --> T15{Record Exists?}
+    T15 -->|Yes| T16[/Confirm Removal/]
+    T15 -->|No| T17[/Display Team Member Not Found/]
+    T16 --> T18[Remove Team Member Record]
+    T17 --> U7
+    T18 --> U7
+    T9 --> U7
+
+    U9 -->|6| P1[/PRESERVATION MANAGEMENT<br/>1. Add Record<br/>2. View Records<br/>3. Update Record/]
+
+    P1 --> P2{Preservation Choice}
+    P2 -->|Add| P3[/Input Artifact ID/]
+    P3 --> P4[Search Artifact Record]
+    P4 --> P5{Record Exists?}
+    P5 -->|Yes| P6[/Input Condition, Method, Description and Date/]
+    P6 --> P7[Validate Information]
+    P7 --> P8{Information Valid?}
+    P8 -->|Yes| P9[Save Preservation Record]
+    P8 -->|No| P10[/Display Invalid Information/]
+    P9 --> P11[/Display Record Saved Successfully/]
+    P5 -->|No| P12[/Display Artifact Not Found/]
+    P10 --> U7
+    P11 --> U7
+    P12 --> U7
+
+    P2 -->|View| P13[/Display All Preservation Records/]
+    P2 -->|Update| P14[/Input Preservation Record ID and Search Record/]
+    P14 --> P15{Record Exists?}
+    P15 -->|Yes| P16[Update Preservation Information and Save Changes]
+    P15 -->|No| P17[/Display Record Not Found/]
+    P16 --> U7
+    P17 --> U7
+    P13 --> U7
+
+    U9 -->|7. Back| C
+
+    D -->|2. Admin| AD1[/Display ADMIN MENU<br/>1. Tracking, Reports and Records<br/>2. Restoration and Museum Management<br/>3. Back/]
+
+    AD1 --> AD2{Admin Choice}
+
+    AD2 -->|1| TR1[/TRACKING, REPORTS AND RECORDS<br/>1. View Records<br/>2. Generate Reports/]
+    TR1 --> TR2{Tracking Choice}
+
+    TR2 -->|View Records| TR3[/Select Record Category<br/>1. Excavation Sites<br/>2. Excavation Teams<br/>3. Artifacts<br/>4. Preservation Records/]
+    TR3 --> TR4[Retrieve Selected Records]
+    TR4 --> TR5[/Display Selected Records/]
+    TR5 --> AD1
+
+    TR2 -->|Generate Reports| TR6[/Input Report Category/]
+    TR6 --> TR7[Retrieve Relevant Records and Process Information]
+    TR7 --> TR8[Generate Report]
+    TR8 --> TR9[/Display Report/]
+    TR9 --> AD1
+
+    AD2 -->|2| R1[/RESTORATION AND MUSEUM MANAGEMENT<br/>1. Add Restoration Record<br/>2. View Restoration Records<br/>3. Update Restoration Record<br/>4. Manage Museum Records/]
+
+    R1 --> R2{Restoration Choice}
+
+    R2 -->|Add| R3[/Input Artifact ID/]
+    R3 --> R4[Search Artifact Record]
+    R4 --> R5{Record Exists?}
+    R5 -->|Yes| R6[/Input Activity, Date, Description and Current Condition/]
+    R6 --> R7[Validate Information]
+    R7 --> R8{Information Valid?}
+    R8 -->|Yes| R9[Save Restoration Record]
+    R8 -->|No| R10[/Display Invalid Information/]
+    R9 --> R11[/Display Restoration Success/]
+    R5 -->|No| R12[/Display Artifact Not Found/]
+    R10 --> AD1
+    R11 --> AD1
+    R12 --> AD1
+
+    R2 -->|View| R13[/Display All Restoration Records/]
+    R13 --> AD1
+
+    R2 -->|Update| R14[/Input Restoration Record ID and Search Record/]
+    R14 --> R15{Record Exists?}
+    R15 -->|Yes| R16[Update Restoration Information and Save Changes]
+    R15 -->|No| R17[/Display Record Not Found/]
+    R16 --> AD1
+    R17 --> AD1
+
+    R2 -->|Manage Museum Records| R18[/Input Artifact ID/]
+    R18 --> R19[Search Artifact Record]
+    R19 --> R20{Record Exists?}
+    R20 -->|Yes| R21[/Input Museum Information/]
+    R21 --> R22[Save Museum Record]
+    R22 --> R23[/Display Museum Record Success/]
+    R20 -->|No| R24[/Display Artifact Not Found/]
+    R23 --> AD1
+    R24 --> AD1
+
+    AD2 -->|3. Back| C
+
+    D -->|3. Exit| X[/Display Exiting System/]
+    X --> Z([END])
+
+    D -->|Invalid Role| INV[/Display Invalid Role Selection/]
+    INV --> C
+
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554,font-weight:bold;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+
+    class A,Z terminal;
+    class D,U2,U5,U9,S2,S5,S12,S15,AR2,AR5,AR11,CL3,CL6,AG3,T2,T5,T11,T15,P2,P5,P8,AD2,TR2,R2,R5,R8,R15,R20 decision;
+    class B,U4,S4,S6,S13,S18,AR4,AR6,AR12,CL2,CL5,CL7,AG2,AG4,AG5,AG6,AG7,T4,T6,T12,T18,P4,P7,P9,TR4,TR7,TR8,R4,R7,R9,R16,R19,R22 process;
+
+</pre>
+
+</div>
+
+<div class="note">
+    <strong>Flowchart Symbols:</strong><br>
+    Oval = Start or End<br>
+    Parallelogram = Input or Output<br>
+    Rectangle = Process<br>
+    Diamond = Decision<br>
+    Arrows = Direction of program flow
+    <br><br>
+    <strong>Note:</strong> This flowchart is based on the supplied pseudocode.
+</div>
+
+<!-- FULL SCREEN VIEWER -->
+
+<div class="viewer" id="viewer">
+
+    <div class="viewer-header">
+
+        <div class="viewer-title">
+            FLOWCHART VIEWER
+        </div>
+
+        <div class="viewer-controls">
+
+            <button onclick="zoomIn()">＋</button>
+
+            <button onclick="zoomOut()">－</button>
+
+            <button onclick="fitToScreen()">Fit to Screen</button>
+
+            <button onclick="resetView()">Reset View</button>
+
+            <button class="close-button" onclick="closeViewer()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="viewer-viewport" id="viewerViewport">
+
+        <div class="viewer-content" id="viewerContent"></div>
+
+    </div>
+
+    <div class="viewer-footer">
+        Drag to move the flowchart • Use + and − to zoom • Fit to Screen to view everything
+    </div>
+
+</div>
+
+<script>
+
+mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 35,
+        rankSpacing: 45,
+        useMaxWidth: false
+    },
+    themeVariables: {
+        fontFamily: "Arial",
+        fontSize: "13px",
+        primaryColor: "#e0f2fe",
+        primaryBorderColor: "#0284c7",
+        lineColor: "#475569",
+        secondaryColor: "#fef3c7",
+        tertiaryColor: "#dcfce7"
+    }
+});
+
+/* VIEWER VARIABLES */
+
+let zoom = 1;
+let positionX = 0;
+let positionY = 0;
+
+let diagramWidth = 0;
+let diagramHeight = 0;
+
+let isDragging = false;
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+/* WAIT FOR MERMAID */
+
+function waitForDiagram() {
+    return new Promise((resolve, reject) => {
+
+        const existing = document.querySelector(".mermaid svg");
+
+        if (existing) {
+            resolve(existing);
+            return;
+        }
+
+        const diagram = document.querySelector(".mermaid");
+
+        const observer = new MutationObserver(() => {
+
+            const svg = diagram.querySelector("svg");
+
+            if (svg) {
+                observer.disconnect();
+                resolve(svg);
+            }
+
+        });
+
+        observer.observe(diagram, {
+            childList: true,
+            subtree: true
+        });
+
+        setTimeout(() => {
+            observer.disconnect();
+            reject(new Error("Flowchart is still loading."));
+        }, 15000);
+
+    });
+}
+
+/* OPEN FULL SCREEN VIEWER */
+
+async function openViewer() {
+
+    const viewer = document.getElementById("viewer");
+    const content = document.getElementById("viewerContent");
+
+    viewer.classList.add("active");
+
+    try {
+
+        const originalSVG = await waitForDiagram();
+
+        content.innerHTML = "";
+
+        const clone = originalSVG.cloneNode(true);
+
+        const viewBox = originalSVG.viewBox.baseVal;
+
+        diagramWidth = viewBox.width || originalSVG.getBBox().width;
+        diagramHeight = viewBox.height || originalSVG.getBBox().height;
+
+        clone.setAttribute("width", diagramWidth);
+        clone.setAttribute("height", diagramHeight);
+
+        clone.style.maxWidth = "none";
+        clone.style.width = diagramWidth + "px";
+        clone.style.height = diagramHeight + "px";
+
+        content.appendChild(clone);
+
+        fitToScreen();
+
+    } catch (error) {
+
+        console.error(error);
+        alert("The flowchart could not be loaded. Please refresh the page.");
+
+        closeViewer();
+
+    }
+
+}
+
+/* CLOSE VIEWER */
+
+function closeViewer() {
+
+    document.getElementById("viewer").classList.remove("active");
+
+}
+
+/* UPDATE POSITION AND ZOOM */
+
+function updateViewer() {
+
+    const content = document.getElementById("viewerContent");
+
+    content.style.transform =
+        `translate(${positionX}px, ${positionY}px) scale(${zoom})`;
+
+}
+
+/* FIT ENTIRE FLOWCHART TO SCREEN */
+
+function fitToScreen() {
+
+    if (!diagramWidth || !diagramHeight) return;
+
+    const viewport = document.getElementById("viewerViewport");
+
+    const availableWidth = viewport.clientWidth - 30;
+    const availableHeight = viewport.clientHeight - 30;
+
+    zoom = Math.min(
+        availableWidth / diagramWidth,
+        availableHeight / diagramHeight
+    );
+
+    zoom = Math.min(zoom, 1);
+
+    positionX = (viewport.clientWidth - diagramWidth * zoom) / 2;
+    positionY = (viewport.clientHeight - diagramHeight * zoom) / 2;
+
+    updateViewer();
+
+}
+
+/* ZOOM IN */
+
+function zoomIn() {
+
+    zoom = Math.min(zoom * 1.2, 4);
+
+    updateViewer();
+
+}
+
+/* ZOOM OUT */
+
+function zoomOut() {
+
+    zoom = Math.max(zoom / 1.2, 0.05);
+
+    updateViewer();
+
+}
+
+/* RESET VIEW */
+
+function resetView() {
+
+    fitToScreen();
+
+}
+
+/* DRAG TO MOVE */
+
+const viewport = document.getElementById("viewerViewport");
+
+viewport.addEventListener("pointerdown", function(event) {
+
+    if (event.target.closest("button")) return;
+
+    isDragging = true;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    viewport.classList.add("dragging");
+
+    viewport.setPointerCapture(event.pointerId);
+
+});
+
+viewport.addEventListener("pointermove", function(event) {
+
+    if (!isDragging) return;
+
+    const differenceX = event.clientX - lastPointerX;
+    const differenceY = event.clientY - lastPointerY;
+
+    positionX += differenceX;
+    positionY += differenceY;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    updateViewer();
+
+});
+
+function stopDragging() {
+
+    isDragging = false;
+
+    viewport.classList.remove("dragging");
+
+}
+
+viewport.addEventListener("pointerup", stopDragging);
+viewport.addEventListener("pointercancel", stopDragging);
+
+/* MOUSE WHEEL ZOOM */
+
+viewport.addEventListener("wheel", function(event) {
+
+    event.preventDefault();
+
+    if (event.deltaY < 0) {
+        zoomIn();
+    } else {
+        zoomOut();
+    }
+
+}, { passive: false });
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
+
+    const viewer = document.getElementById("viewer");
+
+    if (!viewer.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeViewer();
+    }
+
+    if (event.key === "+") {
+        zoomIn();
+    }
+
+    if (event.key === "-") {
+        zoomOut();
+    }
+
+});
+
+/* PNG DOWNLOAD */
+
+async function downloadPNG() {
+
+    const button = document.getElementById("pngButton");
+
+    button.disabled = true;
+    button.textContent = "Preparing PNG...";
+
+    let url = null;
+
+    try {
+
+        const svg = await waitForDiagram();
+
+        const clone = svg.cloneNode(true);
+        const viewBox = svg.viewBox.baseVal;
+
+        const width = viewBox.width || svg.getBBox().width;
+        const height = viewBox.height || svg.getBBox().height;
+
+        clone.setAttribute("width", width);
+        clone.setAttribute("height", height);
+
+        clone.style.maxWidth = "none";
+
+        const svgData = new XMLSerializer().serializeToString(clone);
+
+        const blob = new Blob([svgData], {
+            type: "image/svg+xml;charset=utf-8"
+        });
+
+        url = URL.createObjectURL(blob);
+
+        const image = new Image();
+
+        await new Promise((resolve, reject) => {
+
+            image.onload = resolve;
+            image.onerror = reject;
+            image.src = url;
+
+        });
+
+        const scale = 1.5;
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+
+        const context = canvas.getContext("2d");
+
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        context.scale(scale, scale);
+        context.drawImage(image, 0, 0, width, height);
+
+        const link = document.createElement("a");
+
+        link.download = "Archaeological-System-Flowchart.png";
+        link.href = canvas.toDataURL("image/png");
+
+        link.click();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("PNG download failed. Please try again.");
+
+    } finally {
+
+        if (url) URL.revokeObjectURL(url);
+
+        button.disabled = false;
+        button.textContent = "Download as PNG";
+
+    }
+
+}
+
+/* PDF DOWNLOAD */
+
+function downloadPDF() {
+
+    window.print();
+
+}
+
+</script>
+
+</body>
+</html>
