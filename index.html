@@ -24,14 +24,14 @@ body {
 h1 {
     text-align: center;
     color: #172554;
-    font-size: 28px;
+    font-size: 27px;
     margin-bottom: 5px;
 }
 
 .subtitle {
     text-align: center;
     color: #475569;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
 }
 
@@ -58,54 +58,44 @@ button:hover {
 
 .page {
     background: white;
-    width: 11in;
-    min-height: 8.5in;
+    width: 8.5in;
+    min-height: 11in;
     margin: 25px auto;
-    padding: 0.35in;
+    padding: 0.4in;
     box-shadow: 0 2px 12px #94a3b8;
     overflow: hidden;
 }
 
 .page-heading {
     text-align: center;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
     color: #172554;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
 
 .page-description {
     text-align: center;
     font-size: 13px;
     color: #64748b;
-    margin-bottom: 18px;
-}
-
-.diagram-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: start;
-}
-
-.diagram-full {
-    width: 100%;
+    margin-bottom: 22px;
+    line-height: 1.5;
 }
 
 .diagram-panel {
-    min-width: 0;
-    padding: 10px;
+    width: 100%;
+    padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: #fff;
+    background: white;
 }
 
 .panel-heading {
     text-align: center;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: bold;
     color: #1e3a8a;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .mermaid {
@@ -123,7 +113,7 @@ button:hover {
 
 .mermaid .nodeLabel,
 .mermaid .edgeLabel {
-    font-size: 18px !important;
+    font-size: 19px !important;
     line-height: 1.4 !important;
 }
 
@@ -135,7 +125,7 @@ button:hover {
 .mermaid .node polygon,
 .mermaid .node circle,
 .mermaid .node ellipse {
-    stroke-width: 2px;
+    stroke-width: 2.5px;
 }
 
 .mermaid .edgePath path {
@@ -143,7 +133,7 @@ button:hover {
 }
 
 .note {
-    max-width: 1100px;
+    max-width: 850px;
     margin: 25px auto;
     padding: 15px;
     background: white;
@@ -152,12 +142,12 @@ button:hover {
     line-height: 1.7;
 }
 
-/* PRINT */
+/* PRINT SETTINGS */
 
 @media print {
     @page {
-        size: letter landscape;
-        margin: 0.25in;
+        size: letter portrait;
+        margin: 0.3in;
     }
 
     html,
@@ -185,10 +175,10 @@ button:hover {
 
     .page {
         width: 100%;
-        height: 7.95in;
+        height: 10.35in;
         min-height: 0;
         margin: 0;
-        padding: 0.04in;
+        padding: 0.05in;
         box-shadow: none;
         border: none;
         overflow: hidden;
@@ -204,38 +194,28 @@ button:hover {
 
     .page-heading {
         font-size: 14pt;
-        margin-bottom: 3pt;
+        margin-bottom: 4pt;
     }
 
     .page-description {
-        font-size: 8pt;
-        margin-bottom: 8pt;
-    }
-
-    .diagram-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12pt;
-        align-items: start;
+        font-size: 8.5pt;
+        margin-bottom: 12pt;
     }
 
     .diagram-panel {
-        padding: 5pt;
+        padding: 7pt;
         border: 0.7pt solid #cbd5e1;
-        border-radius: 5pt;
-        break-inside: avoid;
-        page-break-inside: avoid;
     }
 
     .panel-heading {
-        font-size: 10pt;
-        margin-bottom: 5pt;
+        font-size: 11pt;
+        margin-bottom: 7pt;
     }
 
     .mermaid {
+        width: 100%;
         display: flex;
         justify-content: center;
-        width: 100%;
     }
 
     .mermaid svg {
@@ -243,15 +223,12 @@ button:hover {
         width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
+        max-height: 9.35in;
     }
 
     .mermaid .nodeLabel,
     .mermaid .edgeLabel {
-        font-size: 18px !important;
-    }
-
-    .diagram-full .mermaid svg {
-        max-height: 6.95in;
+        font-size: 19px !important;
     }
 }
 </style>
@@ -270,21 +247,20 @@ Management System for Archaeological Excavations
     <button onclick="window.print()">Print / Save as PDF</button>
 </div>
 
-<!-- ================================================== -->
+<!-- ================================================= -->
 <!-- PAGE 1: MAIN MENU AND USER ACCESS                  -->
-<!-- ================================================== -->
+<!-- ================================================= -->
 
 <section class="page">
 
-<div class="page-heading">
-PAGE 1 - MAIN MENU AND USER ACCESS
-</div>
-
+<div class="page-heading">PAGE 1 - MAIN MENU AND USER ACCESS</div>
 <div class="page-description">
-System entry, account access, login, registration, and user menu
+System entry, account access, login, registration, and user navigation
 </div>
 
-<div class="diagram-full">
+<div class="diagram-panel">
+<div class="panel-heading">MAIN MENU AND USER ACCOUNT</div>
+
 <pre class="mermaid">
 flowchart TD
 
@@ -369,21 +345,16 @@ class C,D,A1,A2,A3,A4,A5,A6,B1,B2,B3,B4,B5,B6 connector;
 </div>
 </section>
 
-<!-- ================================================== -->
-<!-- PAGE 2: EXCAVATION SITES AND ARTIFACT CATALOGUING  -->
-<!-- ================================================== -->
+<!-- ================================================= -->
+<!-- PAGE 2: EXCAVATION SITE MANAGEMENT                 -->
+<!-- ================================================= -->
 
 <section class="page">
 
-<div class="page-heading">
-PAGE 2 - EXCAVATION SITE AND ARTIFACT MANAGEMENT
-</div>
-
+<div class="page-heading">PAGE 2 - EXCAVATION SITE MANAGEMENT</div>
 <div class="page-description">
-User functions for managing excavation sites and discovered artifacts
+Registration, viewing, searching, updating, and deleting excavation site records
 </div>
-
-<div class="diagram-grid">
 
 <div class="diagram-panel">
 <div class="panel-heading">EXCAVATION SITE MANAGEMENT</div>
@@ -412,12 +383,23 @@ SITE_ERROR --> SITE_MENU
 
 classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
 classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
 classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
 class SITE_CHOICE decision;
 class A1,B1 connector;
 </pre>
+</div>
+</section>
+
+<!-- ================================================= -->
+<!-- PAGE 3: ARTIFACT DISCOVERY AND CATALOGUING         -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 3 - ARTIFACT DISCOVERY AND CATALOGUING</div>
+<div class="page-description">
+Registration and management of discovered archaeological artifacts
 </div>
 
 <div class="diagram-panel">
@@ -447,32 +429,24 @@ ART_ERROR --> ART_MENU
 
 classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
 classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
 classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
 class ART_CHOICE decision;
 class A2,B2 connector;
 </pre>
 </div>
-
-</div>
 </section>
 
-<!-- ================================================== -->
-<!-- PAGE 3: CLASSIFICATION AND AGE ESTIMATION          -->
-<!-- ================================================== -->
+<!-- ================================================= -->
+<!-- PAGE 4: ARTIFACT CLASSIFICATION                    -->
+<!-- ================================================= -->
 
 <section class="page">
 
-<div class="page-heading">
-PAGE 3 - CLASSIFICATION AND AGE ESTIMATION
-</div>
-
+<div class="page-heading">PAGE 4 - ARTIFACT CLASSIFICATION</div>
 <div class="page-description">
-Artifact classification records and automatic artifact age estimation
+Classification and management of artifact classification records
 </div>
-
-<div class="diagram-grid">
 
 <div class="diagram-panel">
 <div class="panel-heading">ARTIFACT CLASSIFICATION</div>
@@ -506,6 +480,18 @@ classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 class CLASS_CHOICE decision;
 class A3,B3 connector;
 </pre>
+</div>
+</section>
+
+<!-- ================================================= -->
+<!-- PAGE 5: ARTIFACT AGE ESTIMATION                    -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 5 - ARTIFACT AGE ESTIMATION</div>
+<div class="page-description">
+Automatic age estimation for registered and unregistered artifacts
 </div>
 
 <div class="diagram-panel">
@@ -564,25 +550,18 @@ class AGE_CHOICE,AGE_TYPE,ID_CHECK decision;
 class A4,B4 connector;
 </pre>
 </div>
-
-</div>
 </section>
 
-<!-- ================================================== -->
-<!-- PAGE 4: TEAM AND PRESERVATION MANAGEMENT           -->
-<!-- ================================================== -->
+<!-- ================================================= -->
+<!-- PAGE 6: EXCAVATION TEAM MANAGEMENT                 -->
+<!-- ================================================= -->
 
 <section class="page">
 
-<div class="page-heading">
-PAGE 4 - TEAM AND PRESERVATION MANAGEMENT
-</div>
-
+<div class="page-heading">PAGE 6 - EXCAVATION TEAM MANAGEMENT</div>
 <div class="page-description">
-Excavation team member records and artifact preservation records
+Registration and management of excavation team members
 </div>
-
-<div class="diagram-grid">
 
 <div class="diagram-panel">
 <div class="panel-heading">EXCAVATION TEAM MANAGEMENT</div>
@@ -616,6 +595,18 @@ classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 class TEAM_CHOICE decision;
 class A5,B5 connector;
 </pre>
+</div>
+</section>
+
+<!-- ================================================= -->
+<!-- PAGE 7: PRESERVATION MANAGEMENT                    -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 7 - PRESERVATION MANAGEMENT</div>
+<div class="page-description">
+Adding and managing archaeological artifact preservation records
 </div>
 
 <div class="diagram-panel">
@@ -651,28 +642,21 @@ class PRES_CHOICE decision;
 class A6,B6 connector;
 </pre>
 </div>
-
-</div>
 </section>
 
-<!-- ================================================== -->
-<!-- PAGE 5: ADMIN MANAGEMENT                           -->
-<!-- ================================================== -->
+<!-- ================================================= -->
+<!-- PAGE 8: ADMIN LOGIN AND MENU                       -->
+<!-- ================================================= -->
 
 <section class="page">
 
-<div class="page-heading">
-PAGE 5 - ADMIN MANAGEMENT
-</div>
-
+<div class="page-heading">PAGE 8 - ADMIN LOGIN AND MENU</div>
 <div class="page-description">
-Admin login, tracking and records, reports, restoration, and museum management
+Administrative authentication and navigation to administrative functions
 </div>
 
-<div class="diagram-full">
 <div class="diagram-panel">
-
-<div class="panel-heading">ADMIN ACCESS AND MENU</div>
+<div class="panel-heading">ADMIN ACCESS</div>
 
 <pre class="mermaid">
 flowchart TD
@@ -707,11 +691,19 @@ classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 class ADMIN_CHECK,ADMIN_CHOICE decision;
 class C,D,T,R,M connector;
 </pre>
-
 </div>
-</div>
+</section>
 
-<div class="diagram-grid" style="margin-top:14px;">
+<!-- ================================================= -->
+<!-- PAGE 9: TRACKING AND RECORDS                       -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 9 - TRACKING AND RECORDS</div>
+<div class="page-description">
+Administrative viewing of stored archaeological system records
+</div>
 
 <div class="diagram-panel">
 <div class="panel-heading">TRACKING AND RECORDS</div>
@@ -746,9 +738,21 @@ class TRACK_CHOICE decision;
 class T,ADMIN_RETURN connector;
 </pre>
 </div>
+</section>
+
+<!-- ================================================= -->
+<!-- PAGE 10: REPORTS                                   -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 10 - REPORTS</div>
+<div class="page-description">
+Generation of system, excavation site, artifact inventory, and activity reports
+</div>
 
 <div class="diagram-panel">
-<div class="panel-heading">REPORTS</div>
+<div class="panel-heading">ADMINISTRATIVE REPORTS</div>
 
 <pre class="mermaid">
 flowchart TD
@@ -778,39 +782,44 @@ class REPORT_CHOICE decision;
 class R,ADMIN_RETURN connector;
 </pre>
 </div>
+</section>
 
+<!-- ================================================= -->
+<!-- PAGE 11: FACILITY AND MUSEUM MANAGEMENT            -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 11 - FACILITY AND MUSEUM MANAGEMENT</div>
+<div class="page-description">
+Registration, viewing, searching, updating, and deleting facility or museum records
 </div>
 
-<div class="diagram-full" style="margin-top:14px;">
 <div class="diagram-panel">
-
-<div class="panel-heading">RESTORATION AND MUSEUM MANAGEMENT</div>
+<div class="panel-heading">FACILITY AND MUSEUM RECORDS</div>
 
 <pre class="mermaid">
 flowchart TD
 
-M((M)) --> RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+M((M)) --> FAC_MENU[/FACILITY AND MUSEUM MANAGEMENT<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/>6. Return to Admin Menu/]
 
-RESTORE_MENU --> RESTORE_CHOICE{Restoration Choice}
+FAC_MENU --> FAC_CHOICE{Facility Choice}
 
-RESTORE_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
-RESTORE_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
-RESTORE_CHOICE -->|3| FAC_SEARCH[/Enter Facility or Museum Search Details/]
-RESTORE_CHOICE -->|4| FAC_UPDATE_SEARCH[/Enter Facility Record to Update/]
-RESTORE_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
-RESTORE_CHOICE -->|6| TRANSFER_ADD[Record Artifact Transfer]
-RESTORE_CHOICE -->|7| TRANSFER_VIEW[View All Artifact Transfers]
-RESTORE_CHOICE -->|8| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
-RESTORE_CHOICE -->|9| ADMIN_RETURN((ADMIN MENU))
-RESTORE_CHOICE -->|Invalid| RESTORE_ERROR[/Display Invalid Choice/]
+FAC_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
+FAC_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
+FAC_CHOICE -->|3| FAC_SEARCH[/Enter Facility or Museum Search Details/]
+FAC_CHOICE -->|4| FAC_UPDATE_SEARCH[/Enter Facility Record to Update/]
+FAC_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
+FAC_CHOICE -->|6| ADMIN_RETURN((ADMIN MENU))
+FAC_CHOICE -->|Invalid| FAC_ERROR[/Display Invalid Choice/]
 
 FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
 
 FAC_FOUND -->|Yes| FAC_DISPLAY[/Display Facility Information/]
 FAC_FOUND -->|No| FAC_NOT_FOUND[/Display Record Not Found/]
 
-FAC_DISPLAY --> RESTORE_MENU
-FAC_NOT_FOUND --> RESTORE_MENU
+FAC_DISPLAY --> FAC_MENU
+FAC_NOT_FOUND --> FAC_MENU
 
 FAC_UPDATE_SEARCH --> FAC_UPDATE_FOUND{Facility Record Found?}
 
@@ -819,8 +828,8 @@ FAC_UPDATE_FOUND -->|No| FAC_UPDATE_ERROR[/Display Record Not Found/]
 
 FAC_UPDATE_INPUT --> FAC_UPDATE_SAVE[Save Updated Facility Information]
 
-FAC_UPDATE_SAVE --> RESTORE_MENU
-FAC_UPDATE_ERROR --> RESTORE_MENU
+FAC_UPDATE_SAVE --> FAC_MENU
+FAC_UPDATE_ERROR --> FAC_MENU
 
 FAC_DELETE_SEARCH --> FAC_DELETE_FOUND{Facility Record Found?}
 
@@ -828,39 +837,76 @@ FAC_DELETE_FOUND -->|Yes| FAC_CONFIRM{Confirm Deletion?}
 FAC_DELETE_FOUND -->|No| FAC_DELETE_ERROR[/Display Record Not Found/]
 
 FAC_CONFIRM -->|Yes| FAC_DELETE[Delete Facility Record]
-FAC_CONFIRM -->|No| RESTORE_MENU
+FAC_CONFIRM -->|No| FAC_MENU
 
 FAC_DELETE --> FAC_DELETE_RESULT[/Display Deletion Result/]
 
-FAC_DELETE_RESULT --> RESTORE_MENU
-FAC_DELETE_ERROR --> RESTORE_MENU
+FAC_DELETE_RESULT --> FAC_MENU
+FAC_DELETE_ERROR --> FAC_MENU
 
-TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
-
-TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
-TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
-
-TRANSFER_DISPLAY --> RESTORE_MENU
-TRANSFER_NOT_FOUND --> RESTORE_MENU
-
-FAC_REGISTER --> RESTORE_MENU
-FAC_VIEW --> RESTORE_MENU
-TRANSFER_ADD --> RESTORE_MENU
-TRANSFER_VIEW --> RESTORE_MENU
-RESTORE_ERROR --> RESTORE_MENU
+FAC_REGISTER --> FAC_MENU
+FAC_VIEW --> FAC_MENU
+FAC_ERROR --> FAC_MENU
 
 classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
 classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
 classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
 classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
-class RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
+class FAC_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM decision;
 class M,ADMIN_RETURN connector;
 </pre>
-
 </div>
+</section>
+
+<!-- ================================================= -->
+<!-- PAGE 12: ARTIFACT TRANSFER MANAGEMENT              -->
+<!-- ================================================= -->
+
+<section class="page">
+
+<div class="page-heading">PAGE 12 - ARTIFACT TRANSFER MANAGEMENT</div>
+<div class="page-description">
+Recording, viewing, and searching archaeological artifact transfer records
 </div>
 
+<div class="diagram-panel">
+<div class="panel-heading">ARTIFACT TRANSFERS</div>
+
+<pre class="mermaid">
+flowchart TD
+
+M((M)) --> TRANSFER_MENU[/ARTIFACT TRANSFER MANAGEMENT<br/>1. Record Artifact Transfer<br/>2. View All Artifact Transfers<br/>3. Search Artifact Transfer<br/>4. Return to Admin Menu/]
+
+TRANSFER_MENU --> TRANSFER_CHOICE{Transfer Choice}
+
+TRANSFER_CHOICE -->|1| TRANSFER_ADD[Record Artifact Transfer]
+TRANSFER_CHOICE -->|2| TRANSFER_VIEW[View All Artifact Transfers]
+TRANSFER_CHOICE -->|3| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
+TRANSFER_CHOICE -->|4| ADMIN_RETURN((ADMIN MENU))
+TRANSFER_CHOICE -->|Invalid| TRANSFER_ERROR[/Display Invalid Choice/]
+
+TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
+
+TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
+TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
+
+TRANSFER_DISPLAY --> TRANSFER_MENU
+TRANSFER_NOT_FOUND --> TRANSFER_MENU
+
+TRANSFER_ADD --> TRANSFER_MENU
+TRANSFER_VIEW --> TRANSFER_MENU
+TRANSFER_ERROR --> TRANSFER_MENU
+
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class TRANSFER_CHOICE,TRANSFER_FOUND decision;
+class M,ADMIN_RETURN connector;
+</pre>
+</div>
 </section>
 
 <div class="note">
@@ -869,15 +915,19 @@ Oval = Start or End<br>
 Parallelogram = Input or Output<br>
 Rectangle = Process<br>
 Diamond = Decision<br>
-Circle = Connector between flowcharts<br>
+Circle = Connector between pages<br>
 Arrows = Direction of program flow<br><br>
 
-<strong>PAGE CONNECTORS</strong><br>
+<strong>USER PAGE CONNECTORS</strong><br>
 A1-A6 = User Menu selections from Page 1 to the corresponding user modules.<br>
-B1-B6 = Return from each user module to the User Menu on Page 1.<br>
-C = Admin Access from Page 1 to Admin Login on Page 5.<br>
+B1-B6 = Return from each user module to the User Menu on Page 1.<br><br>
+
+<strong>ADMIN PAGE CONNECTORS</strong><br>
+C = Main Menu Admin Access to Admin Login on Page 8.<br>
 D = Return from Admin Access to the Main Menu on Page 1.<br>
-T, R, M = Admin Menu selections for Tracking, Reports, and Restoration on Page 5.
+T = Tracking and Records, Page 9.<br>
+R = Reports, Page 10.<br>
+M = Facility and Museum Management, Page 11, and Artifact Transfers, Page 12.
 </div>
 
 <script>
@@ -889,15 +939,15 @@ mermaid.initialize({
     flowchart: {
         htmlLabels: true,
         curve: "linear",
-        nodeSpacing: 35,
-        rankSpacing: 38,
-        padding: 18,
+        nodeSpacing: 45,
+        rankSpacing: 50,
+        padding: 20,
         useMaxWidth: true
     },
 
     themeVariables: {
         fontFamily: "Arial",
-        fontSize: "18px",
+        fontSize: "19px",
         primaryColor: "#e0f2fe",
         primaryBorderColor: "#0284c7",
         lineColor: "#475569",
