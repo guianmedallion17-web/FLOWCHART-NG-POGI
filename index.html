@@ -4,11 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Archaeological System Flowchart</title>
+<title>Archaeological Management System Flowchart</title>
+
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -20,16 +23,15 @@ body {
 
 h1 {
     text-align: center;
-    font-size: 25px;
     color: #172554;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .subtitle {
     text-align: center;
     color: #475569;
     line-height: 1.5;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .toolbar {
@@ -41,177 +43,136 @@ h1 {
 }
 
 button {
-    padding: 12px 18px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
     background: #1e40af;
     color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
     font-weight: bold;
+    cursor: pointer;
 }
 
-button:hover { background: #1e3a8a; }
-button:disabled { opacity: 0.6; }
+button:hover {
+    background: #1e3a8a;
+}
 
-.diagram-container {
+.page {
     background: white;
+    max-width: 1400px;
+    margin: 25px auto;
+    padding: 25px;
     border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 30px;
+    border-radius: 8px;
     overflow: auto;
-    max-width: 100%;
+}
+
+.page-heading {
+    text-align: center;
+    color: #172554;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.page-description {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
 }
 
 .mermaid {
-    min-width: 1100px;
     display: flex;
     justify-content: center;
+    min-width: 0;
+}
+
+.mermaid svg {
+    max-width: 100%;
+    height: auto;
 }
 
 .note {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 25px auto;
     padding: 15px;
     background: white;
     border-left: 4px solid #0284c7;
-    border-radius: 6px;
-    font-size: 13px;
     line-height: 1.6;
+    font-size: 13px;
 }
 
-/* FULL SCREEN VIEWER */
-
-.viewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #f1f5f9;
-    flex-direction: column;
-}
-
-.viewer.active { display: flex; }
-
-.viewer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding: 12px;
-    background: #172554;
-    color: white;
-}
-
-.viewer-title {
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.viewer-controls {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.viewer-controls button {
-    padding: 9px 12px;
-    font-size: 12px;
-    background: #334155;
-}
-
-.viewer-controls button:hover { background: #475569; }
-
-.viewer-controls .close-button { background: #dc2626; }
-.viewer-controls .close-button:hover { background: #b91c1c; }
-
-.viewer-viewport {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
-    background-color: #e2e8f0;
-    background-image: radial-gradient(#94a3b8 1px, transparent 1px);
-    background-size: 20px 20px;
-    touch-action: none;
-    cursor: grab;
-}
-
-.viewer-viewport.dragging { cursor: grabbing; }
-
-.viewer-content {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0 0;
-    will-change: transform;
-}
-
-.viewer-content svg {
-    display: block;
-    max-width: none !important;
-}
-
-.viewer-footer {
-    text-align: center;
-    padding: 9px;
-    background: #172554;
-    color: white;
-    font-size: 12px;
-}
-
-/* LEGAL SIZE - LANDSCAPE */
+/* PRINT SETTINGS */
 
 @media print {
     @page {
-        size: 14in 8.5in landscape;
+        size: 14in 8.5in;
         margin: 0.2in;
     }
 
-    body {
-        background: white;
-        padding: 0;
+    html, body {
+        width: 100%;
         margin: 0;
+        padding: 0;
+        background: white;
     }
 
     h1 {
-        font-size: 14px;
-        margin: 0 0 4px;
+        font-size: 15pt;
+        margin: 0 0 3pt;
     }
 
     .subtitle {
-        font-size: 9px;
-        margin-bottom: 8px;
+        font-size: 8pt;
+        margin: 0 0 8pt;
     }
 
     .toolbar,
-    .note,
-    .viewer {
+    .note {
         display: none !important;
     }
 
-    .diagram-container {
-        border: none;
-        overflow: visible;
-        padding: 0;
+    .page {
         width: 100%;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        height: 8.05in;
+        max-width: none;
+        margin: 0;
+        padding: 0.05in;
+        border: none;
+        border-radius: 0;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+    }
+
+    .page-heading {
+        font-size: 12pt;
+        margin: 0 0 2pt;
+    }
+
+    .page-description {
+        font-size: 7pt;
+        margin: 0 0 5pt;
     }
 
     .mermaid {
-        min-width: 0 !important;
-        width: 100%;
         display: block;
+        width: 100%;
+        min-width: 0;
+        text-align: center;
     }
 
     .mermaid svg {
-        display: block;
+        display: inline-block;
         width: auto !important;
         height: auto !important;
         max-width: 100% !important;
-        max-height: 7.35in !important;
-        margin: 0 auto;
+        max-height: 7.45in !important;
     }
 }
 </style>
@@ -219,7 +180,7 @@ button:disabled { opacity: 0.6; }
 
 <body>
 
-<h1>SYSTEM FLOWCHART</h1>
+<h1>ARCHAEOLOGICAL MANAGEMENT SYSTEM</h1>
 
 <p class="subtitle">
 Development of an Artifact Cataloguing and Cultural Heritage
@@ -227,69 +188,92 @@ Management System for Archaeological Excavations
 </p>
 
 <div class="toolbar">
-    <button onclick="openViewer()">Full Screen Viewer</button>
-    <button id="pngButton" onclick="downloadPNG()">Download as PNG</button>
-    <button onclick="downloadPDF()">Download as PDF</button>
-    <button onclick="window.print()">Print</button>
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="downloadPage(1)">Download User Page as SVG</button>
+    <button onclick="downloadPage(2)">Download Admin Page as SVG</button>
 </div>
 
-<div class="diagram-container">
-<pre class="mermaid">
+<!-- ===================================================== -->
+<!-- PAGE 1: MAIN MENU AND USER ACCESS                     -->
+<!-- ===================================================== -->
 
+<section class="page" id="page1">
+
+    <div class="page-heading">
+        PAGE 1 - MAIN MENU AND USER ACCESS
+    </div>
+
+    <div class="page-description">
+        Main system navigation and all user functions
+    </div>
+
+<pre class="mermaid">
 flowchart TD
 
     START([START]) --> TITLE[/Display System Title/]
-    TITLE --> MAIN[/MAIN MENU<br/>1. USER ACCESS<br/>2. ADMIN ACCESS<br/>3. EXIT SYSTEM/]
+    TITLE --> MAIN[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+
     MAIN --> MAIN_CHOICE{Main Menu Choice}
 
     MAIN_CHOICE -->|1| ACCOUNT
-    MAIN_CHOICE -->|2| ADMIN_LOGIN
-    MAIN_CHOICE -->|3| EXIT_MSG
-    MAIN_CHOICE -->|Invalid Choice| MAIN_ERROR[/Display Invalid Choice/]
+    MAIN_CHOICE -->|2| CONNECT_A((A))
+    MAIN_CHOICE -->|3| EXIT[/Display Exit Message/]
+    MAIN_CHOICE -->|Invalid| MAIN_ERROR[/Display Invalid Choice/]
+
     MAIN_ERROR --> MAIN
+    EXIT --> END([END])
 
-    EXIT_MSG[/Display Exit Message/] --> END([END])
-
-    %% USER ACCOUNT ACCESS
+    %% USER ACCOUNT
 
     ACCOUNT[/USER ACCOUNT<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
-    ACCOUNT --> ACCOUNT_CHOICE{User Account Choice}
+
+    ACCOUNT --> ACCOUNT_CHOICE{Account Choice}
 
     ACCOUNT_CHOICE -->|1. Log In| LOGIN_INPUT[/Enter Username and Password/]
-    LOGIN_INPUT --> LOGIN_CHECK{User Credentials Valid?}
+    ACCOUNT_CHOICE -->|2. Create Account| REGISTER_INPUT[/Enter Registration Information/]
+    ACCOUNT_CHOICE -->|3. Back| MAIN
+    ACCOUNT_CHOICE -->|Invalid| ACCOUNT_ERROR[/Display Invalid Choice/]
+
+    ACCOUNT_ERROR --> ACCOUNT
+
+    LOGIN_INPUT --> LOGIN_CHECK{Credentials Valid?}
 
     LOGIN_CHECK -->|Yes| USER_MENU
-    LOGIN_CHECK -->|No| LOGIN_ERROR[/Display Login Error or Cancel Result/]
+    LOGIN_CHECK -->|No| LOGIN_ERROR[/Display Login Error/]
     LOGIN_ERROR --> ACCOUNT
 
-    ACCOUNT_CHOICE -->|2. Create Account| REGISTER_INPUT[/Enter Registration Information/]
-    REGISTER_INPUT --> REGISTER_PROCESS[Validate and Register User]
-    REGISTER_PROCESS --> REGISTER_RESULT[/Display Registration Result/]
+    REGISTER_INPUT --> REGISTER_VALIDATE[Validate Registration Information]
+    REGISTER_VALIDATE --> REGISTER_CHECK{Registration Valid?}
+
+    REGISTER_CHECK -->|Yes| REGISTER_SAVE[Save New User Account]
+    REGISTER_CHECK -->|No| REGISTER_ERROR[/Display Validation Error/]
+
+    REGISTER_ERROR --> REGISTER_INPUT
+    REGISTER_SAVE --> REGISTER_RESULT[/Display Registration Result/]
     REGISTER_RESULT --> ACCOUNT
 
-    ACCOUNT_CHOICE -->|3. Back| MAIN
-    ACCOUNT_CHOICE -->|Invalid Choice| ACCOUNT_ERROR[/Display Invalid Choice/]
-    ACCOUNT_ERROR --> ACCOUNT
+    %% USER MENU
 
     USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
 
     USER_MENU --> USER_CHOICE{User Menu Choice}
 
     USER_CHOICE -->|1| SITE_MENU
-    USER_CHOICE -->|2| ARTIFACT_MENU
+    USER_CHOICE -->|2| ART_MENU
     USER_CHOICE -->|3| CLASS_MENU
     USER_CHOICE -->|4| AGE_MENU
     USER_CHOICE -->|5| TEAM_MENU
     USER_CHOICE -->|6| PRES_MENU
     USER_CHOICE -->|7. Log Out| ACCOUNT
-    USER_CHOICE -->|Invalid Choice| USER_ERROR[/Display Invalid Choice/]
+    USER_CHOICE -->|Invalid| USER_ERROR[/Display Invalid Choice/]
+
     USER_ERROR --> USER_MENU
 
     %% EXCAVATION SITE MANAGEMENT
 
-    SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Excavation Site<br/>2. View All Excavation Sites<br/>3. Search Excavation Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to Main Menu/]
+    SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
 
-    SITE_MENU --> SITE_CHOICE{Site Management Choice}
+    SITE_MENU --> SITE_CHOICE{Site Choice}
 
     SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
     SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
@@ -297,7 +281,7 @@ flowchart TD
     SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
     SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
     SITE_CHOICE -->|6| USER_MENU
-    SITE_CHOICE -->|Invalid Choice| SITE_ERROR[/Display Invalid Choice/]
+    SITE_CHOICE -->|Invalid| SITE_ERROR[/Display Invalid Choice/]
 
     SITE_REGISTER --> SITE_MENU
     SITE_VIEW --> SITE_MENU
@@ -308,28 +292,28 @@ flowchart TD
 
     %% ARTIFACT DISCOVERY AND CATALOGUING
 
-    ARTIFACT_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to Main Menu/]
+    ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
 
-    ARTIFACT_MENU --> ARTIFACT_CHOICE{Artifact Management Choice}
+    ART_MENU --> ART_CHOICE{Artifact Choice}
 
-    ARTIFACT_CHOICE -->|1| ART_REGISTER[Register New Artifact]
-    ARTIFACT_CHOICE -->|2| ART_VIEW[View All Artifacts]
-    ARTIFACT_CHOICE -->|3| ART_SEARCH[Search Artifact]
-    ARTIFACT_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
-    ARTIFACT_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
-    ARTIFACT_CHOICE -->|6| USER_MENU
-    ARTIFACT_CHOICE -->|Invalid Choice| ART_ERROR[/Display Invalid Choice/]
+    ART_CHOICE -->|1| ART_REGISTER[Register New Artifact]
+    ART_CHOICE -->|2| ART_VIEW[View All Artifacts]
+    ART_CHOICE -->|3| ART_SEARCH[Search Artifact]
+    ART_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
+    ART_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
+    ART_CHOICE -->|6| USER_MENU
+    ART_CHOICE -->|Invalid| ART_ERROR[/Display Invalid Choice/]
 
-    ART_REGISTER --> ARTIFACT_MENU
-    ART_VIEW --> ARTIFACT_MENU
-    ART_SEARCH --> ARTIFACT_MENU
-    ART_UPDATE --> ARTIFACT_MENU
-    ART_DELETE --> ARTIFACT_MENU
-    ART_ERROR --> ARTIFACT_MENU
+    ART_REGISTER --> ART_MENU
+    ART_VIEW --> ART_MENU
+    ART_SEARCH --> ART_MENU
+    ART_UPDATE --> ART_MENU
+    ART_DELETE --> ART_MENU
+    ART_ERROR --> ART_MENU
 
     %% ARTIFACT CLASSIFICATION
 
-    CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View All Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to Main Menu/]
+    CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
 
     CLASS_MENU --> CLASS_CHOICE{Classification Choice}
 
@@ -339,7 +323,7 @@ flowchart TD
     CLASS_CHOICE -->|4| CLASS_UPDATE[Update Classification]
     CLASS_CHOICE -->|5| CLASS_DELETE[Delete Classification]
     CLASS_CHOICE -->|6| USER_MENU
-    CLASS_CHOICE -->|Invalid Choice| CLASS_ERROR[/Display Invalid Choice/]
+    CLASS_CHOICE -->|Invalid| CLASS_ERROR[/Display Invalid Choice/]
 
     CLASS_ADD --> CLASS_MENU
     CLASS_VIEW --> CLASS_MENU
@@ -350,32 +334,44 @@ flowchart TD
 
     %% ARTIFACT AGE ESTIMATION
 
-    AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View All Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to Main Menu/]
+    AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
 
     AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
 
-    AGE_CHOICE -->|1| AGE_TYPE{Is the Artifact Registered?}
-
-    AGE_TYPE -->|Registered| AGE_REGISTERED_ID[/Enter Registered Artifact ID/]
-    AGE_REGISTERED_ID --> AGE_REGISTERED_CHECK{Artifact ID Found?}
-    AGE_REGISTERED_CHECK -->|Yes| AGE_RETRIEVE[Retrieve Stored Artifact Information]
-    AGE_REGISTERED_CHECK -->|No| AGE_NOT_FOUND[/Display Artifact Not Found/]
-    AGE_NOT_FOUND --> AGE_TYPE
-
-    AGE_TYPE -->|Unregistered| AGE_UNREGISTERED_INPUT[/Enter Artifact Name and Description/]
-
-    AGE_RETRIEVE --> AGE_PROCESS[Process Artifact Information<br/>Using Historical Period References]
-    AGE_UNREGISTERED_INPUT --> AGE_PROCESS
-    AGE_PROCESS --> AGE_RESULT[/Automatically Determine and Display Estimated Historical Period and Age/]
-    AGE_RESULT --> AGE_SAVE[Save Age Estimation Record]
-    AGE_SAVE --> AGE_MENU
-
+    AGE_CHOICE -->|1| AGE_TYPE{Artifact Type?}
     AGE_CHOICE -->|2| AGE_VIEW[View All Age Estimates]
     AGE_CHOICE -->|3| AGE_SEARCH[Search Age Estimate]
     AGE_CHOICE -->|4| AGE_UPDATE[Update Age Estimate]
     AGE_CHOICE -->|5| AGE_DELETE[Delete Age Estimate]
     AGE_CHOICE -->|6| USER_MENU
-    AGE_CHOICE -->|Invalid Choice| AGE_ERROR[/Display Invalid Choice/]
+    AGE_CHOICE -->|Invalid| AGE_ERROR[/Display Invalid Choice/]
+
+    %% REGISTERED ARTIFACT PATH
+
+    AGE_TYPE -->|Registered| AGE_ID[/Enter Registered Artifact ID/]
+    AGE_ID --> ID_CHECK{Artifact ID Found?}
+
+    ID_CHECK -->|Yes| GET_ARTIFACT[Retrieve Registered Artifact Information]
+    ID_CHECK -->|No| ID_NOT_FOUND[/Display Artifact Not Found/]
+
+    ID_NOT_FOUND --> AGE_TYPE
+
+    %% UNREGISTERED ARTIFACT PATH
+
+    AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
+
+    %% BOTH PATHS CONVERGE
+
+    GET_ARTIFACT --> AGE_PROCESS
+    NEW_ARTIFACT --> AGE_PROCESS
+
+    AGE_PROCESS[Process Artifact Information<br/>Compare Keywords with Historical Period References]
+
+    AGE_PROCESS --> AUTO_ESTIMATE[Automatically Determine Estimated Historical Period and Age]
+
+    AUTO_ESTIMATE --> AGE_RESULT[/Display Age Estimation Result/]
+    AGE_RESULT --> AGE_SAVE[Save Age Estimation Record]
+    AGE_SAVE --> AGE_MENU
 
     AGE_VIEW --> AGE_MENU
     AGE_SEARCH --> AGE_MENU
@@ -387,17 +383,17 @@ flowchart TD
 
     TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
 
-    TEAM_MENU --> TEAM_CHOICE{Team Management Choice}
+    TEAM_MENU --> TEAM_CHOICE{Team Choice}
 
-    TEAM_CHOICE -->|1| TEAM_REGISTER[Register Team Member]
+    TEAM_CHOICE -->|1| TEAM_ADD[Register Team Member]
     TEAM_CHOICE -->|2| TEAM_VIEW[View Team Members]
     TEAM_CHOICE -->|3| TEAM_SEARCH[Search Team Member]
     TEAM_CHOICE -->|4| TEAM_UPDATE[Update Team Member]
     TEAM_CHOICE -->|5| TEAM_DELETE[Delete Team Member]
     TEAM_CHOICE -->|6| USER_MENU
-    TEAM_CHOICE -->|Invalid Choice| TEAM_ERROR[/Display Invalid Choice/]
+    TEAM_CHOICE -->|Invalid| TEAM_ERROR[/Display Invalid Choice/]
 
-    TEAM_REGISTER --> TEAM_MENU
+    TEAM_ADD --> TEAM_MENU
     TEAM_VIEW --> TEAM_MENU
     TEAM_SEARCH --> TEAM_MENU
     TEAM_UPDATE --> TEAM_MENU
@@ -406,17 +402,17 @@ flowchart TD
 
     %% PRESERVATION MANAGEMENT
 
-    PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View All Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to Main Menu/]
+    PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
 
-    PRES_MENU --> PRES_CHOICE{Preservation Management Choice}
+    PRES_MENU --> PRES_CHOICE{Preservation Choice}
 
     PRES_CHOICE -->|1| PRES_ADD[Add Preservation Record]
-    PRES_CHOICE -->|2| PRES_VIEW[View All Preservation Records]
+    PRES_CHOICE -->|2| PRES_VIEW[View Preservation Records]
     PRES_CHOICE -->|3| PRES_SEARCH[Search Preservation Record]
     PRES_CHOICE -->|4| PRES_UPDATE[Update Preservation Record]
     PRES_CHOICE -->|5| PRES_DELETE[Delete Preservation Record]
     PRES_CHOICE -->|6| USER_MENU
-    PRES_CHOICE -->|Invalid Choice| PRES_ERROR[/Display Invalid Choice/]
+    PRES_CHOICE -->|Invalid| PRES_ERROR[/Display Invalid Choice/]
 
     PRES_ADD --> PRES_MENU
     PRES_VIEW --> PRES_MENU
@@ -425,14 +421,53 @@ flowchart TD
     PRES_DELETE --> PRES_MENU
     PRES_ERROR --> PRES_MENU
 
-    %% ADMIN ACCESS
+    %% PAGE CONNECTOR TO ADMIN PAGE
 
-    ADMIN_LOGIN[/Enter Admin Username and Password/]
+    CONNECT_A -.->|Continue on Page 2| CONNECT_A
+
+    %% STYLING
+
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+    classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+    class START,END terminal;
+    class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE,SITE_CHOICE,ART_CHOICE,CLASS_CHOICE,AGE_CHOICE,AGE_TYPE,ID_CHECK,TEAM_CHOICE,PRES_CHOICE decision;
+    class CONNECT_A connector;
+</pre>
+</section>
+
+<!-- ===================================================== -->
+<!-- PAGE 2: ADMIN ACCESS                                  -->
+<!-- ===================================================== -->
+
+<section class="page" id="page2">
+
+    <div class="page-heading">
+        PAGE 2 - ADMIN ACCESS
+    </div>
+
+    <div class="page-description">
+        Administrative navigation, records, reports, restoration and museum management
+    </div>
+
+<pre class="mermaid">
+flowchart TD
+
+    %% CONNECTOR FROM PAGE 1
+
+    CONNECT_A((A)) --> ADMIN_LOGIN[/Enter Admin Username and Password/]
+
     ADMIN_LOGIN --> ADMIN_CHECK{Admin Credentials Correct?}
 
     ADMIN_CHECK -->|Yes| ADMIN_MENU
     ADMIN_CHECK -->|No| ADMIN_ERROR[/Display Invalid Admin Credentials/]
-    ADMIN_ERROR --> MAIN
+
+    ADMIN_ERROR --> CONNECT_B((B))
+
+    %% ADMIN MENU
 
     ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
 
@@ -441,9 +476,11 @@ flowchart TD
     ADMIN_CHOICE -->|1| TRACK_MENU
     ADMIN_CHOICE -->|2| REPORT_MENU
     ADMIN_CHOICE -->|3| RESTORE_MENU
-    ADMIN_CHOICE -->|4. Log Out| MAIN
-    ADMIN_CHOICE -->|Invalid Choice| ADMIN_MENU_ERROR[/Display Invalid Choice/]
+    ADMIN_CHOICE -->|4. Log Out| LOGOUT[/Display Logout Message/]
+    ADMIN_CHOICE -->|Invalid| ADMIN_MENU_ERROR[/Display Invalid Choice/]
+
     ADMIN_MENU_ERROR --> ADMIN_MENU
+    LOGOUT --> CONNECT_B
 
     %% TRACKING AND RECORDS
 
@@ -457,7 +494,7 @@ flowchart TD
     TRACK_CHOICE -->|4| TRACK_AGE[View Age Estimation Records]
     TRACK_CHOICE -->|5| TRACK_PRES[View Preservation Records]
     TRACK_CHOICE -->|6| ADMIN_MENU
-    TRACK_CHOICE -->|Invalid Choice| TRACK_ERROR[/Display Invalid Choice/]
+    TRACK_CHOICE -->|Invalid| TRACK_ERROR[/Display Invalid Choice/]
 
     TRACK_SITES --> TRACK_MENU
     TRACK_ARTIFACTS --> TRACK_MENU
@@ -477,7 +514,7 @@ flowchart TD
     REPORT_CHOICE -->|3| REPORT_ARTIFACTS[Generate Artifact Inventory Report]
     REPORT_CHOICE -->|4| REPORT_ACTIVITY[Generate Activity Report]
     REPORT_CHOICE -->|5| ADMIN_MENU
-    REPORT_CHOICE -->|Invalid Choice| REPORT_ERROR[/Display Invalid Choice/]
+    REPORT_CHOICE -->|Invalid| REPORT_ERROR[/Display Invalid Choice/]
 
     REPORT_SUMMARY --> REPORT_MENU
     REPORT_SITES --> REPORT_MENU
@@ -487,56 +524,67 @@ flowchart TD
 
     %% RESTORATION AND MUSEUM MANAGEMENT
 
-    RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/><br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+    RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
 
-    RESTORE_MENU --> RESTORE_CHOICE{Facility or Transfer Choice}
+    RESTORE_MENU --> RESTORE_CHOICE{Restoration Choice}
 
     RESTORE_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
     RESTORE_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
-    RESTORE_CHOICE -->|3| FAC_SEARCH_INPUT[/Enter Facility or Museum ID or Search Details/]
-    RESTORE_CHOICE -->|4| FAC_UPDATE_INPUT[/Enter Facility or Museum ID to Update/]
-    RESTORE_CHOICE -->|5| FAC_DELETE_INPUT[/Enter Facility or Museum ID to Delete/]
+    RESTORE_CHOICE -->|3| FAC_SEARCH[/Enter Facility or Museum Search Details/]
+    RESTORE_CHOICE -->|4| FAC_UPDATE_SEARCH[/Enter Facility Record to Update/]
+    RESTORE_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
     RESTORE_CHOICE -->|6| TRANSFER_ADD[Record Artifact Transfer]
     RESTORE_CHOICE -->|7| TRANSFER_VIEW[View All Artifact Transfers]
-    RESTORE_CHOICE -->|8| TRANSFER_SEARCH_INPUT[/Enter Artifact Transfer ID or Search Details/]
+    RESTORE_CHOICE -->|8| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
     RESTORE_CHOICE -->|9| ADMIN_MENU
-    RESTORE_CHOICE -->|Invalid Choice| RESTORE_ERROR[/Display Invalid Choice/]
+    RESTORE_CHOICE -->|Invalid| RESTORE_ERROR[/Display Invalid Choice/]
 
-    %% FACILITY AND MUSEUM SEARCH
+    %% FACILITY SEARCH
 
-    FAC_SEARCH_INPUT --> FAC_SEARCH_CHECK{Facility or Museum Found?}
-    FAC_SEARCH_CHECK -->|Yes| FAC_SEARCH_RESULT[/Display Facility or Museum Information/]
-    FAC_SEARCH_CHECK -->|No| FAC_SEARCH_ERROR[/Display Record Not Found/]
-    FAC_SEARCH_RESULT --> RESTORE_MENU
-    FAC_SEARCH_ERROR --> RESTORE_MENU
+    FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
 
-    %% FACILITY AND MUSEUM UPDATE
+    FAC_FOUND -->|Yes| FAC_DISPLAY[/Display Facility Information/]
+    FAC_FOUND -->|No| FAC_NOT_FOUND[/Display Record Not Found/]
 
-    FAC_UPDATE_INPUT --> FAC_UPDATE_CHECK{Facility or Museum Found?}
-    FAC_UPDATE_CHECK -->|Yes| FAC_UPDATE_PROCESS[Update Facility Information]
-    FAC_UPDATE_CHECK -->|No| FAC_UPDATE_ERROR[/Display Record Not Found/]
-    FAC_UPDATE_PROCESS --> RESTORE_MENU
+    FAC_DISPLAY --> RESTORE_MENU
+    FAC_NOT_FOUND --> RESTORE_MENU
+
+    %% FACILITY UPDATE
+
+    FAC_UPDATE_SEARCH --> FAC_UPDATE_FOUND{Facility Record Found?}
+
+    FAC_UPDATE_FOUND -->|Yes| FAC_UPDATE_INPUT[/Enter Updated Facility Information/]
+    FAC_UPDATE_FOUND -->|No| FAC_UPDATE_ERROR[/Display Record Not Found/]
+
+    FAC_UPDATE_INPUT --> FAC_UPDATE_SAVE[Save Updated Facility Information]
+    FAC_UPDATE_SAVE --> RESTORE_MENU
     FAC_UPDATE_ERROR --> RESTORE_MENU
 
-    %% FACILITY AND MUSEUM DELETE
+    %% FACILITY DELETE
 
-    FAC_DELETE_INPUT --> FAC_DELETE_CHECK{Facility or Museum Found?}
-    FAC_DELETE_CHECK -->|Yes| FAC_DELETE_CONFIRM{Confirm Deletion?}
-    FAC_DELETE_CHECK -->|No| FAC_DELETE_ERROR[/Display Record Not Found/]
-    FAC_DELETE_CONFIRM -->|Yes| FAC_DELETE_PROCESS[Delete Facility Record]
-    FAC_DELETE_CONFIRM -->|No| RESTORE_MENU
-    FAC_DELETE_PROCESS --> RESTORE_MENU
+    FAC_DELETE_SEARCH --> FAC_DELETE_FOUND{Facility Record Found?}
+
+    FAC_DELETE_FOUND -->|Yes| FAC_CONFIRM{Confirm Deletion?}
+    FAC_DELETE_FOUND -->|No| FAC_DELETE_ERROR[/Display Record Not Found/]
+
+    FAC_CONFIRM -->|Yes| FAC_DELETE[Delete Facility Record]
+    FAC_CONFIRM -->|No| RESTORE_MENU
+
+    FAC_DELETE --> FAC_DELETE_RESULT[/Display Deletion Result/]
+    FAC_DELETE_RESULT --> RESTORE_MENU
     FAC_DELETE_ERROR --> RESTORE_MENU
 
     %% ARTIFACT TRANSFER SEARCH
 
-    TRANSFER_SEARCH_INPUT --> TRANSFER_SEARCH_CHECK{Transfer Record Found?}
-    TRANSFER_SEARCH_CHECK -->|Yes| TRANSFER_SEARCH_RESULT[/Display Artifact Transfer Information/]
-    TRANSFER_SEARCH_CHECK -->|No| TRANSFER_SEARCH_ERROR[/Display Record Not Found/]
-    TRANSFER_SEARCH_RESULT --> RESTORE_MENU
-    TRANSFER_SEARCH_ERROR --> RESTORE_MENU
+    TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
 
-    %% OTHER OPERATIONS
+    TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
+    TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
+
+    TRANSFER_DISPLAY --> RESTORE_MENU
+    TRANSFER_NOT_FOUND --> RESTORE_MENU
+
+    %% OTHER RESTORATION ACTIONS
 
     FAC_REGISTER --> RESTORE_MENU
     FAC_VIEW --> RESTORE_MENU
@@ -544,75 +592,52 @@ flowchart TD
     TRANSFER_VIEW --> RESTORE_MENU
     RESTORE_ERROR --> RESTORE_MENU
 
+    %% CONNECTOR BACK TO PAGE 1
+
+    CONNECT_B((B)) --> MAIN_MENU_RETURN[/Return to Main Menu on Page 1/]
+
     %% STYLING
 
-    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
     classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
     classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
     classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+    classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
-    class START,END terminal;
-
-    class AGE_REGISTERED_ID,AGE_UNREGISTERED_INPUT,AGE_RESULT,AGE_NOT_FOUND,FAC_SEARCH_INPUT,FAC_SEARCH_RESULT,FAC_SEARCH_ERROR,FAC_UPDATE_INPUT,FAC_UPDATE_ERROR,FAC_DELETE_INPUT,FAC_DELETE_ERROR,TRANSFER_SEARCH_INPUT,TRANSFER_SEARCH_RESULT,TRANSFER_SEARCH_ERROR io;
-
-    class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,ADMIN_CHECK,USER_CHOICE,SITE_CHOICE,ARTIFACT_CHOICE,CLASS_CHOICE,AGE_CHOICE,AGE_TYPE,AGE_REGISTERED_CHECK,TEAM_CHOICE,PRES_CHOICE,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE,FAC_SEARCH_CHECK,FAC_UPDATE_CHECK,FAC_DELETE_CHECK,FAC_DELETE_CONFIRM,TRANSFER_SEARCH_CHECK decision;
-
-    class SITE_REGISTER,SITE_VIEW,SITE_SEARCH,SITE_UPDATE,SITE_DELETE,ART_REGISTER,ART_VIEW,ART_SEARCH,ART_UPDATE,ART_DELETE,CLASS_ADD,CLASS_VIEW,CLASS_SEARCH,CLASS_UPDATE,CLASS_DELETE,AGE_RETRIEVE,AGE_PROCESS,AGE_SAVE,AGE_VIEW,AGE_SEARCH,AGE_UPDATE,AGE_DELETE,TEAM_REGISTER,TEAM_VIEW,TEAM_SEARCH,TEAM_UPDATE,TEAM_DELETE,PRES_ADD,PRES_VIEW,PRES_SEARCH,PRES_UPDATE,PRES_DELETE,TRACK_SITES,TRACK_ARTIFACTS,TRACK_CLASS,TRACK_AGE,TRACK_PRES,REPORT_SUMMARY,REPORT_SITES,REPORT_ARTIFACTS,REPORT_ACTIVITY,FAC_REGISTER,FAC_VIEW,FAC_UPDATE_PROCESS,FAC_DELETE_PROCESS,TRANSFER_ADD,TRANSFER_VIEW process;
-
+    class ADMIN_CHECK,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
+    class CONNECT_A,CONNECT_B connector;
 </pre>
-</div>
+</section>
 
 <div class="note">
-    <strong>Flowchart Symbols:</strong><br>
+    <strong>Flowchart Symbols</strong><br>
     Oval = Start or End<br>
     Parallelogram = Input or Output<br>
     Rectangle = Process<br>
     Diamond = Decision<br>
-    Arrows = Direction of program flow
-    <br><br>
-    <strong>Note:</strong> This flowchart is based on the supplied pseudocode.
-</div>
+    Circle = Connector between pages<br>
+    Arrows = Direction of program flow<br><br>
 
-<!-- FULL SCREEN VIEWER -->
-
-<div class="viewer" id="viewer">
-
-    <div class="viewer-header">
-        <div class="viewer-title">FLOWCHART VIEWER</div>
-
-        <div class="viewer-controls">
-            <button onclick="zoomIn()">＋</button>
-            <button onclick="zoomOut()">－</button>
-            <button onclick="fitToScreen()">Fit to Screen</button>
-            <button onclick="resetView()">Reset View</button>
-            <button class="close-button" onclick="closeViewer()">Close</button>
-        </div>
-    </div>
-
-    <div class="viewer-viewport" id="viewerViewport">
-        <div class="viewer-content" id="viewerContent"></div>
-    </div>
-
-    <div class="viewer-footer">
-        Drag to move the flowchart • Use + and − to zoom • Fit to Screen to view everything
-    </div>
+    <strong>Page Connectors:</strong><br>
+    A = Main Menu Admin Access on Page 1 continues to Admin Login on Page 2.<br>
+    B = Admin logout or unsuccessful admin login returns to the Main Menu on Page 1.
 </div>
 
 <script>
-
 mermaid.initialize({
     startOnLoad: true,
     theme: "base",
+    securityLevel: "loose",
     flowchart: {
         htmlLabels: true,
         curve: "linear",
-        nodeSpacing: 35,
-        rankSpacing: 45,
-        useMaxWidth: false
+        nodeSpacing: 25,
+        rankSpacing: 30,
+        useMaxWidth: true
     },
     themeVariables: {
         fontFamily: "Arial",
-        fontSize: "13px",
+        fontSize: "14px",
         primaryColor: "#e0f2fe",
         primaryBorderColor: "#0284c7",
         lineColor: "#475569",
@@ -621,314 +646,43 @@ mermaid.initialize({
     }
 });
 
-/* VIEWER VARIABLES */
+/* DOWNLOAD A PAGE AS SVG */
 
-let zoom = 1;
-let positionX = 0;
-let positionY = 0;
+async function downloadPage(pageNumber) {
+    const section = document.getElementById("page" + pageNumber);
+    const svg = section.querySelector(".mermaid svg");
 
-let diagramWidth = 0;
-let diagramHeight = 0;
+    if (!svg) {
+        alert("The flowchart is still loading. Please try again.");
+        return;
+    }
 
-let isDragging = false;
-let lastPointerX = 0;
-let lastPointerY = 0;
+    const clone = svg.cloneNode(true);
+    const viewBox = svg.getAttribute("viewBox");
 
-/* WAIT FOR MERMAID */
+    if (viewBox) {
+        clone.setAttribute("viewBox", viewBox);
+    }
 
-function waitForDiagram() {
-    return new Promise((resolve, reject) => {
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
 
-        const existing = document.querySelector(".mermaid svg");
-
-        if (existing) {
-            resolve(existing);
-            return;
-        }
-
-        const diagram = document.querySelector(".mermaid");
-
-        const observer = new MutationObserver(() => {
-
-            const svg = diagram.querySelector("svg");
-
-            if (svg) {
-                observer.disconnect();
-                resolve(svg);
-            }
-
-        });
-
-        observer.observe(diagram, {
-            childList: true,
-            subtree: true
-        });
-
-        setTimeout(() => {
-            observer.disconnect();
-            reject(new Error("Flowchart is still loading."));
-        }, 15000);
-
+    const svgText = new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([svgText], {
+        type: "image/svg+xml;charset=utf-8"
     });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = pageNumber === 1
+        ? "Archaeological-System-User-Flowchart.svg"
+        : "Archaeological-System-Admin-Flowchart.svg";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
 }
-
-/* OPEN FULL SCREEN VIEWER */
-
-async function openViewer() {
-
-    const viewer = document.getElementById("viewer");
-    const content = document.getElementById("viewerContent");
-
-    viewer.classList.add("active");
-
-    try {
-
-        const originalSVG = await waitForDiagram();
-
-        content.innerHTML = "";
-
-        const clone = originalSVG.cloneNode(true);
-        const viewBox = originalSVG.viewBox.baseVal;
-
-        diagramWidth = viewBox.width || originalSVG.getBBox().width;
-        diagramHeight = viewBox.height || originalSVG.getBBox().height;
-
-        clone.setAttribute("width", diagramWidth);
-        clone.setAttribute("height", diagramHeight);
-
-        clone.style.maxWidth = "none";
-        clone.style.width = diagramWidth + "px";
-        clone.style.height = diagramHeight + "px";
-
-        content.appendChild(clone);
-
-        fitToScreen();
-
-    } catch (error) {
-
-        console.error(error);
-        alert("The flowchart could not be loaded. Please refresh the page.");
-        closeViewer();
-
-    }
-}
-
-/* CLOSE VIEWER */
-
-function closeViewer() {
-    document.getElementById("viewer").classList.remove("active");
-}
-
-/* UPDATE POSITION AND ZOOM */
-
-function updateViewer() {
-
-    const content = document.getElementById("viewerContent");
-
-    content.style.transform =
-        `translate(${positionX}px, ${positionY}px) scale(${zoom})`;
-
-}
-
-/* FIT ENTIRE FLOWCHART TO SCREEN */
-
-function fitToScreen() {
-
-    if (!diagramWidth || !diagramHeight) return;
-
-    const viewport = document.getElementById("viewerViewport");
-
-    const availableWidth = viewport.clientWidth - 30;
-    const availableHeight = viewport.clientHeight - 30;
-
-    zoom = Math.min(
-        availableWidth / diagramWidth,
-        availableHeight / diagramHeight
-    );
-
-    zoom = Math.min(zoom, 1);
-
-    positionX = (viewport.clientWidth - diagramWidth * zoom) / 2;
-    positionY = (viewport.clientHeight - diagramHeight * zoom) / 2;
-
-    updateViewer();
-
-}
-
-/* ZOOM IN */
-
-function zoomIn() {
-    zoom = Math.min(zoom * 1.2, 4);
-    updateViewer();
-}
-
-/* ZOOM OUT */
-
-function zoomOut() {
-    zoom = Math.max(zoom / 1.2, 0.05);
-    updateViewer();
-}
-
-/* RESET VIEW */
-
-function resetView() {
-    fitToScreen();
-}
-
-/* DRAG TO MOVE */
-
-const viewport = document.getElementById("viewerViewport");
-
-viewport.addEventListener("pointerdown", function(event) {
-
-    if (event.target.closest("button")) return;
-
-    isDragging = true;
-
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-
-    viewport.classList.add("dragging");
-    viewport.setPointerCapture(event.pointerId);
-
-});
-
-viewport.addEventListener("pointermove", function(event) {
-
-    if (!isDragging) return;
-
-    const differenceX = event.clientX - lastPointerX;
-    const differenceY = event.clientY - lastPointerY;
-
-    positionX += differenceX;
-    positionY += differenceY;
-
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-
-    updateViewer();
-
-});
-
-function stopDragging() {
-    isDragging = false;
-    viewport.classList.remove("dragging");
-}
-
-viewport.addEventListener("pointerup", stopDragging);
-viewport.addEventListener("pointercancel", stopDragging);
-
-/* MOUSE WHEEL ZOOM */
-
-viewport.addEventListener("wheel", function(event) {
-
-    event.preventDefault();
-
-    if (event.deltaY < 0) {
-        zoomIn();
-    } else {
-        zoomOut();
-    }
-
-}, { passive: false });
-
-/* KEYBOARD CONTROLS */
-
-document.addEventListener("keydown", function(event) {
-
-    const viewer = document.getElementById("viewer");
-
-    if (!viewer.classList.contains("active")) return;
-
-    if (event.key === "Escape") closeViewer();
-    if (event.key === "+") zoomIn();
-    if (event.key === "-") zoomOut();
-
-});
-
-/* PNG DOWNLOAD */
-
-async function downloadPNG() {
-
-    const button = document.getElementById("pngButton");
-
-    button.disabled = true;
-    button.textContent = "Preparing PNG...";
-
-    let url = null;
-
-    try {
-
-        const svg = await waitForDiagram();
-
-        const clone = svg.cloneNode(true);
-        const viewBox = svg.viewBox.baseVal;
-
-        const width = viewBox.width || svg.getBBox().width;
-        const height = viewBox.height || svg.getBBox().height;
-
-        clone.setAttribute("width", width);
-        clone.setAttribute("height", height);
-        clone.style.maxWidth = "none";
-
-        const svgData = new XMLSerializer().serializeToString(clone);
-
-        const blob = new Blob([svgData], {
-            type: "image/svg+xml;charset=utf-8"
-        });
-
-        url = URL.createObjectURL(blob);
-
-        const image = new Image();
-
-        await new Promise((resolve, reject) => {
-            image.onload = resolve;
-            image.onerror = reject;
-            image.src = url;
-        });
-
-        const scale = 1.5;
-        const canvas = document.createElement("canvas");
-
-        canvas.width = width * scale;
-        canvas.height = height * scale;
-
-        const context = canvas.getContext("2d");
-
-        context.fillStyle = "#ffffff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-
-        context.scale(scale, scale);
-        context.drawImage(image, 0, 0, width, height);
-
-        const link = document.createElement("a");
-
-        link.download = "Archaeological-System-Flowchart.png";
-        link.href = canvas.toDataURL("image/png");
-
-        link.click();
-
-    } catch (error) {
-
-        console.error(error);
-        alert("PNG download failed. Please try again.");
-
-    } finally {
-
-        if (url) URL.revokeObjectURL(url);
-
-        button.disabled = false;
-        button.textContent = "Download as PNG";
-
-    }
-}
-
-/* PDF DOWNLOAD */
-
-function downloadPDF() {
-    window.print();
-}
-
 </script>
 
 </body>
