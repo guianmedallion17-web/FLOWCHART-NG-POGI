@@ -179,10 +179,11 @@ button:disabled {
     font-size: 12px;
 }
 
+
 @media print {
     @page {
-        size: A3 landscape;
-        margin: 8mm;
+        size: 8.5in 14in;
+        margin: 0.25in;
     }
 
     body {
@@ -192,11 +193,13 @@ button:disabled {
     }
 
     h1 {
-        font-size: 18px;
+        font-size: 14px;
+        margin: 0 0 4px;
     }
 
     .subtitle {
-        font-size: 11px;
+        font-size: 9px;
+        margin-bottom: 8px;
     }
 
     .toolbar,
@@ -209,19 +212,23 @@ button:disabled {
         border: none;
         overflow: visible;
         padding: 0;
+        width: 100%;
     }
 
     .mermaid {
-        min-width: 0;
+        min-width: 0 !important;
         width: 100%;
         display: block;
     }
 
     .mermaid svg {
-        max-width: none !important;
+        display: block;
+        width: 100% !important;
         height: auto !important;
+        max-width: 100% !important;
     }
 }
+
 </style>
 </head>
 
