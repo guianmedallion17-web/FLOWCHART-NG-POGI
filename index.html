@@ -5,289 +5,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Archaeological Management System Flowchart</title>
-
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    margin:0;
+    padding:20px;
+    font-family:Arial,sans-serif;
+    background:#f1f5f9;
+    color:#1e293b;
 }
 
-h1 {
-    text-align: center;
-    color: #172554;
-}
-
-.subtitle {
-    text-align: center;
-    line-height: 1.5;
-    margin-bottom: 20px;
-}
+h1 { text-align:center; color:#172554; }
+.subtitle { text-align:center; line-height:1.5; margin-bottom:20px; }
 
 .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin: 20px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:20px;
 }
 
 button {
-    border: none;
-    border-radius: 7px;
-    padding: 12px 18px;
-    background: #1e40af;
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
+    border:none;
+    border-radius:7px;
+    padding:12px 18px;
+    background:#1e40af;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-button:hover {
-    background: #1e3a8a;
-}
+button:hover { background:#1e3a8a; }
+button:disabled { opacity:.6; cursor:not-allowed; }
 
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.pages {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
+.pages { display:flex; flex-direction:column; gap:25px; }
 
 .page {
-    background: white;
-    width: 8.5in;
-    min-height: 11in;
-    margin: auto;
-    padding: 0.45in;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    background:white;
+    width:8.5in;
+    min-height:11in;
+    margin:auto;
+    padding:.45in;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
 }
 
 .page-header {
-    text-align: center;
-    border-bottom: 2px solid #1e40af;
-    padding-bottom: 10px;
-    margin-bottom: 15px;
+    text-align:center;
+    border-bottom:2px solid #1e40af;
+    padding-bottom:10px;
+    margin-bottom:15px;
 }
 
-.page-header h2 {
-    margin: 0;
-    font-size: 20px;
-    color: #172554;
-}
-
-.page-header p {
-    font-size: 12px;
-    margin: 5px 0 0;
-    color: #64748b;
-}
+.page-header h2 { margin:0; font-size:20px; color:#172554; }
+.page-header p { font-size:12px; margin:5px 0 0; color:#64748b; }
 
 .diagram {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    overflow: visible;
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    overflow:visible;
 }
 
-.diagram .mermaid {
-    width: 100%;
-    text-align: center;
-}
-
-.diagram svg {
-    max-width: 100%;
-    height: auto;
-}
+.diagram .mermaid { width:100%; text-align:center; }
+.diagram svg { max-width:100%; height:auto; }
 
 .page-number {
-    margin-top: auto;
-    text-align: center;
-    font-size: 10px;
-    color: #64748b;
-    padding-top: 10px;
+    margin-top:auto;
+    text-align:center;
+    font-size:10px;
+    color:#64748b;
+    padding-top:10px;
 }
 
 .note {
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 15px;
-    background: white;
-    border-left: 4px solid #0284c7;
-    line-height: 1.6;
+    max-width:900px;
+    margin:25px auto;
+    padding:15px;
+    background:white;
+    border-left:4px solid #0284c7;
+    line-height:1.6;
 }
 
 /* VIEWER */
 
 .viewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #e2e8f0;
-    flex-direction: column;
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#e2e8f0;
+    flex-direction:column;
 }
 
-.viewer.active {
-    display: flex;
-}
+.viewer.active { display:flex; }
 
 .viewer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    background: #172554;
-    color: white;
-    padding: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    background:#172554;
+    color:white;
+    padding:12px;
 }
 
-.viewer-controls {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.viewer-controls button {
-    background: #334155;
-    padding: 9px 12px;
-}
-
-.viewer-controls .close {
-    background: #dc2626;
-}
+.viewer-controls { display:flex; gap:6px; flex-wrap:wrap; }
+.viewer-controls button { background:#334155; padding:9px 12px; }
+.viewer-controls .close { background:#dc2626; }
 
 .viewer-viewport {
-    flex: 1;
-    position: relative;
-    overflow: auto;
-    background: #e2e8f0;
-    cursor: grab;
+    flex:1;
+    position:relative;
+    overflow:auto;
+    background:#e2e8f0;
+    cursor:grab;
+    touch-action:none;
 }
 
 .viewer-content {
-    transform-origin: top left;
-    width: max-content;
-    padding: 20px;
+    transform-origin:top left;
+    width:max-content;
+    padding:20px;
 }
 
-.viewer-content svg {
-    display: block;
-    max-width: none !important;
-}
+.viewer-content svg { display:block; max-width:none !important; }
 
 .viewer-footer {
-    background: #172554;
-    color: white;
-    padding: 10px;
-    text-align: center;
-    font-size: 12px;
+    background:#172554;
+    color:white;
+    padding:10px;
+    text-align:center;
+    font-size:12px;
 }
 
 /* PRINT */
 
 @media print {
-
     @page {
-        size: letter portrait;
-        margin: 0.35in;
+        size:letter portrait;
+        margin:.35in;
     }
 
-    body {
-        padding: 0;
-        margin: 0;
-        background: white;
-    }
+    body { padding:0; margin:0; background:white; }
 
-    h1,
-    .subtitle,
-    .toolbar,
-    .note,
-    .viewer {
-        display: none !important;
-    }
+    h1,.subtitle,.toolbar,.note,.viewer { display:none !important; }
 
-    .pages {
-        display: block;
-        gap: 0;
-    }
+    .pages { display:block; }
 
     .page {
-        width: 100%;
-        min-height: 0;
-        height: 10.3in;
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-        overflow: hidden;
-
-        page-break-after: always;
-        break-after: page;
-
-        display: flex;
-        flex-direction: column;
+        width:100%;
+        min-height:0;
+        height:10.3in;
+        padding:0;
+        margin:0;
+        box-shadow:none;
+        overflow:hidden;
+        page-break-after:always;
+        break-after:page;
+        display:flex;
+        flex-direction:column;
     }
 
     .page:last-child {
-        page-break-after: auto;
-        break-after: auto;
+        page-break-after:auto;
+        break-after:auto;
     }
 
-    .page-header {
-        margin-bottom: 12px;
-    }
-
-    .page-header h2 {
-        font-size: 15px;
-    }
-
-    .page-header p {
-        font-size: 9px;
-    }
+    .page-header { margin-bottom:12px; }
+    .page-header h2 { font-size:15px; }
+    .page-header p { font-size:9px; }
 
     .diagram {
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        flex:1;
+        min-height:0;
+        overflow:hidden;
+        display:flex;
+        justify-content:center;
+        align-items:center;
     }
 
     .diagram .mermaid {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        width:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
     }
 
     .diagram svg {
-        width: auto !important;
-        height: auto !important;
-        max-width: 100% !important;
-        max-height: 9.3in !important;
-        display: block;
+        width:auto !important;
+        height:auto !important;
+        max-width:100% !important;
+        max-height:9.3in !important;
+        display:block;
     }
 
-    .page-number {
-        font-size: 8px;
-        padding-top: 5px;
-    }
+    .page-number { font-size:8px; padding-top:5px; }
 }
 </style>
 </head>
@@ -295,48 +216,44 @@ button:disabled {
 <body>
 
 <h1>SYSTEM FLOWCHART</h1>
-
 <p class="subtitle">
 Development of an Artifact Cataloguing and Cultural Heritage
 Management System for Archaeological Excavations
 </p>
 
 <div class="toolbar">
-    <button onclick="openViewer()">Full Screen Viewer</button>
-    <button onclick="downloadPNG()">Download PNG</button>
-    <button onclick="downloadPDF()">Download PDF</button>
-    <button onclick="window.print()">Print</button>
+<button onclick="openViewer()">Full Screen Viewer</button>
+<button onclick="downloadPNG()">Download PNG</button>
+<button onclick="downloadPDF()">Download PDF</button>
+<button onclick="window.print()">Print</button>
 </div>
 
 <div class="pages">
 
 <!-- PAGE 1 -->
-
 <section class="page">
 <div class="page-header">
 <h2>MAIN MENU AND USER ACCESS</h2>
 <p>System Entry, Authentication and User Navigation</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
     A([START]) --> B[/Display System Title/]
-    B --> C[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+    B --> C[/MAIN MENU<br/><br/>1. User Access<br/><br/>2. Admin Access<br/><br/>3. Exit System/]
     C --> D{Main Menu Choice}
 
-    D -->|1| E[/USER ACCESS<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+    D -->|1| E[/USER ACCESS<br/><br/>1. Log In<br/><br/>2. Create Account<br/><br/>3. Back/]
     D -->|2| ADMIN[Admin Login]
     D -->|3| F[/Display Exit Message/]
     D -->|Invalid| G[/Display Invalid Choice/]
     G --> C
-
     F --> H([END])
 
     E --> I{User Access Choice}
     I -->|1| J[/Enter Username and Password/]
     J --> K{Credentials Valid?}
-    K -->|Yes| L[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
+    K -->|Yes| L[/USER MENU<br/><br/>1. Excavation Site Management<br/><br/>2. Artifact Discovery and Cataloguing<br/><br/>3. Artifact Classification<br/><br/>4. Artifact Age Estimation<br/><br/>5. Excavation Team Management<br/><br/>6. Preservation Management<br/><br/>7. Log Out/]
     K -->|No| M[/Display Login Error/]
     M --> E
 
@@ -366,23 +283,23 @@ flowchart TD
 
     class A,H terminal;
     class D,I,K,P,U decision;
+    class B,F,G,M,N,R,S,T,AB io;
+    class O,Q,V,W,X,Y,Z,AA process;
 </pre>
 </div>
 <div class="page-number">Page 1</div>
 </section>
 
 <!-- PAGE 2 -->
-
 <section class="page">
 <div class="page-header">
 <h2>EXCAVATION SITE MANAGEMENT</h2>
 <p>Registration, Viewing, Searching, Updating and Deleting Sites</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
+    A([START]) --> B[/EXCAVATION SITE MANAGEMENT<br/><br/>1. Register Site<br/><br/>2. View All Sites<br/><br/>3. Search Site<br/><br/>4. Update Site<br/><br/>5. Delete Site<br/><br/>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Site Information/]
@@ -439,23 +356,23 @@ flowchart TD
 
     class A,AL terminal;
     class C,F,N,S,W,AF,AH decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,X,AD,AG,AB,AC,AJ,AK,AM io;
+    class E,G,J,M,R,V,AA,AE,AI process;
 </pre>
 </div>
 <div class="page-number">Page 2</div>
 </section>
 
 <!-- PAGE 3 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ARTIFACT DISCOVERY AND CATALOGUING</h2>
 <p>Artifact Registration and Record Management</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/ARTIFACT MANAGEMENT<br/>1. Register Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
+    A([START]) --> B[/ARTIFACT MANAGEMENT<br/><br/>1. Register Artifact<br/><br/>2. View All Artifacts<br/><br/>3. Search Artifact<br/><br/>4. Update Artifact<br/><br/>5. Delete Artifact<br/><br/>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact Information/]
@@ -512,23 +429,23 @@ flowchart TD
 
     class A,AJ terminal;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
+    class E,G,J,M,R,V,X,AC,AG process;
 </pre>
 </div>
 <div class="page-number">Page 3</div>
 </section>
 
 <!-- PAGE 4 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ARTIFACT CLASSIFICATION</h2>
 <p>Classification Record Management</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/CLASSIFICATION MANAGEMENT<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
+    A([START]) --> B[/CLASSIFICATION MANAGEMENT<br/><br/>1. Classify Artifact<br/><br/>2. View Classifications<br/><br/>3. Search Classification<br/><br/>4. Update Classification<br/><br/>5. Delete Classification<br/><br/>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact and Classification Information/]
@@ -585,26 +502,26 @@ flowchart TD
 
     class A,AJ terminal;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
+    class E,G,J,M,R,V,X,AC,AG process;
 </pre>
 </div>
 <div class="page-number">Page 4</div>
 </section>
 
 <!-- PAGE 5 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ARTIFACT AGE ESTIMATION</h2>
 <p>Registered and Unregistered Artifact Estimation</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/AGE ESTIMATION MENU<br/>1. Estimate Artifact Age<br/>2. View Estimates<br/>3. Search Estimate<br/>4. Update Estimate<br/>5. Delete Estimate<br/>6. Return to User Menu/]
+    A([START]) --> B[/AGE ESTIMATION MENU<br/><br/>1. Estimate Artifact Age<br/><br/>2. View Estimates<br/><br/>3. Search Estimate<br/><br/>4. Update Estimate<br/><br/>5. Delete Estimate<br/><br/>6. Return to User Menu/]
     B --> C{Choice}
 
-    C -->|1| D[/Choose Artifact Source<br/>1. Registered Artifact<br/>2. Unregistered Artifact/]
+    C -->|1| D[/Choose Artifact Source<br/><br/>1. Registered Artifact<br/><br/>2. Unregistered Artifact/]
     D --> E{Artifact Source?}
 
     E -->|Registered| F[/Enter Artifact ID/]
@@ -623,15 +540,13 @@ flowchart TD
 
     I --> P[Analyze Artifact Information]
     N --> P
-
-    P --> Q[Compare Information with Historical References]
+    P --> Q[Compare with Historical References]
     Q --> R{Estimation Possible?}
     R -->|Yes| S[Determine Estimated Period and Age]
     S --> T[/Display Estimation Result and Notes/]
     T --> U[Save Age Estimation Record]
     U --> V[/Display Save Result/]
     V --> B
-
     R -->|No| W[/Display Unable to Estimate/]
     W --> B
 
@@ -680,23 +595,23 @@ flowchart TD
 
     class A,AX terminal;
     class C,E,H,M,R,AB,AG,AK,AR,AT decision;
+    class B,D,F,J,K,O,T,V,W,X,Y,Z,AC,AD,AE,AH,AI,AM,AN,AO,AP,AS,AV,AW,AY io;
+    class G,I,L,N,P,Q,S,U,AA,AF,AJ,AL,AQ,AU process;
 </pre>
 </div>
 <div class="page-number">Page 5</div>
 </section>
 
 <!-- PAGE 6 -->
-
 <section class="page">
 <div class="page-header">
 <h2>EXCAVATION TEAM MANAGEMENT</h2>
 <p>Team Member Record Management</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
+    A([START]) --> B[/TEAM MANAGEMENT<br/><br/>1. Register Team Member<br/><br/>2. View Team Members<br/><br/>3. Search Team Member<br/><br/>4. Update Team Member<br/><br/>5. Delete Team Member<br/><br/>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Team Member Information/]
@@ -753,23 +668,23 @@ flowchart TD
 
     class A,AJ terminal;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
+    class E,G,J,M,R,V,X,AC,AG process;
 </pre>
 </div>
 <div class="page-number">Page 6</div>
 </section>
 
 <!-- PAGE 7 -->
-
 <section class="page">
 <div class="page-header">
 <h2>PRESERVATION MANAGEMENT</h2>
 <p>Preservation Record Management</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/PRESERVATION MANAGEMENT<br/>1. Add Record<br/>2. View All Records<br/>3. Search Record<br/>4. Update Record<br/>5. Delete Record<br/>6. Return to User Menu/]
+    A([START]) --> B[/PRESERVATION MANAGEMENT<br/><br/>1. Add Record<br/><br/>2. View All Records<br/><br/>3. Search Record<br/><br/>4. Update Record<br/><br/>5. Delete Record<br/><br/>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Preservation Information/]
@@ -826,27 +741,25 @@ flowchart TD
 
     class A,AJ terminal;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
+    class E,G,J,M,R,V,X,AC,AG process;
 </pre>
 </div>
 <div class="page-number">Page 7</div>
 </section>
 
 <!-- PAGE 8 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ADMIN ACCESS</h2>
 <p>Admin Authentication and Navigation</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
     A([START]) --> B[/Enter Admin Username and Password/]
     B --> C{Admin Credentials Correct?}
-
-    C -->|Yes| D[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
-
+    C -->|Yes| D[/ADMIN MENU<br/><br/>1. Tracking and Records<br/><br/>2. Reports<br/><br/>3. Restoration and Museum Management<br/><br/>4. Log Out/]
     C -->|No| E[/Display Invalid Credentials/]
     E --> F{Try Again?}
     F -->|Yes| B
@@ -862,25 +775,24 @@ flowchart TD
 
     class A,G terminal;
     class C,F,H decision;
+    class B,D,E,L io;
+    class I,J,K process;
 </pre>
 </div>
 <div class="page-number">Page 8</div>
 </section>
 
 <!-- PAGE 9 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ADMIN TRACKING AND RECORDS</h2>
 <p>Record Monitoring and Retrieval</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/TRACKING AND RECORDS<br/>1. Excavation Site Records<br/>2. Artifact Records<br/>3. Classification Records<br/>4. Age Estimation Records<br/>5. Preservation Records<br/>6. Team Member Records<br/>7. Artifact Transfer Records<br/>8. Back to Admin Menu/]
-
-    B --> C{Choice}
+    A([START]) --> B[/TRACKING AND RECORDS<br/><br/>1. Excavation Site Records<br/><br/>2. Artifact Records<br/><br/>3. Classification Records<br/><br/>4. Age Estimation Records<br/><br/>5. Preservation Records<br/><br/>6. Team Member Records<br/><br/>7. Artifact Transfer Records<br/><br/>8. Back to Admin Menu/]
+    B --> C{Tracking Choice}
 
     C -->|1| D[Retrieve Site Records]
     C -->|2| E[Retrieve Artifact Records]
@@ -912,23 +824,23 @@ flowchart TD
 
     class A,K terminal;
     class C decision;
+    class B,L,M,N,O,P,Q,R,S io;
+    class D,E,F,G,H,I,J process;
 </pre>
 </div>
 <div class="page-number">Page 9</div>
 </section>
 
 <!-- PAGE 10 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ADMIN REPORTS</h2>
 <p>System Summary, Site, Artifact and Activity Reports</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+    A([START]) --> B[/REPORTS<br/><br/>1. System Summary Report<br/><br/>2. Excavation Site Report<br/><br/>3. Artifact Inventory Report<br/><br/>4. Activity Report<br/><br/>5. Return to Admin Menu/]
     B --> C{Report Choice}
 
     C -->|1| D[Generate System Summary]
@@ -948,29 +860,28 @@ flowchart TD
     K --> B
 
     C -->|5| L([RETURN TO ADMIN MENU])
-
     C -->|Invalid| M[/Display Invalid Choice/]
     M --> B
 
     class A,L terminal;
     class C decision;
+    class B,E,G,I,K,M io;
+    class D,F,H,J process;
 </pre>
 </div>
 <div class="page-number">Page 10</div>
 </section>
 
 <!-- PAGE 11 -->
-
 <section class="page">
 <div class="page-header">
 <h2>FACILITY AND MUSEUM MANAGEMENT</h2>
 <p>Registration, Search, Update and Delete</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT<br/>1. Register Facility<br/>2. View All Facilities<br/>3. Search Facility<br/>4. Update Facility<br/>5. Delete Facility<br/>6. Artifact Transfers<br/>7. Return to Admin Menu/]
+    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT<br/><br/>1. Register Facility<br/><br/>2. View All Facilities<br/><br/>3. Search Facility<br/><br/>4. Update Facility<br/><br/>5. Delete Facility<br/><br/>6. Artifact Transfers<br/><br/>7. Return to Admin Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Facility Information/]
@@ -1028,23 +939,24 @@ flowchart TD
 
     class A,AK terminal;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AL io;
+    class E,G,J,M,R,V,X,AC,AG process;
+    class AJ process;
 </pre>
 </div>
 <div class="page-number">Page 11</div>
 </section>
 
 <!-- PAGE 12 -->
-
 <section class="page">
 <div class="page-header">
 <h2>ARTIFACT TRANSFER MANAGEMENT</h2>
 <p>Transfer Recording, Viewing and Searching</p>
 </div>
-
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT<br/>1. Record Transfer<br/>2. View All Transfers<br/>3. Search Transfer<br/>4. Return to Facility Menu/]
+    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT<br/><br/>1. Record Transfer<br/><br/>2. View All Transfers<br/><br/>3. Search Transfer<br/><br/>4. Return to Facility Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact and Transfer Information/]
@@ -1085,6 +997,8 @@ flowchart TD
 
     class A,W terminal;
     class C,F,I,L,T decision;
+    class B,D,G,J,M,O,Q,R,U,V,X io;
+    class E,H,K,N,P,S process;
 </pre>
 </div>
 <div class="page-number">Page 12</div>
@@ -1098,18 +1012,14 @@ Oval = Start or End<br>
 Parallelogram = Input or Output<br>
 Rectangle = Process<br>
 Diamond = Decision<br>
-Arrows = Direction of program flow
-<br><br>
-<strong>Printing:</strong> Select Letter, Portrait, and 100% scale initially.
-The flowchart is divided into separate pages.
+Arrows = Direction of program flow<br><br>
+<strong>Printing:</strong> Letter portrait, 100% scale initially.
 </div>
 
 <!-- FULL SCREEN VIEWER -->
-
 <div class="viewer" id="viewer">
     <div class="viewer-header">
         <div>FLOWCHART VIEWER</div>
-
         <div class="viewer-controls">
             <button onclick="zoomIn()">+</button>
             <button onclick="zoomOut()">-</button>
@@ -1118,275 +1028,312 @@ The flowchart is divided into separate pages.
             <button class="close" onclick="closeViewer()">Close</button>
         </div>
     </div>
-
     <div class="viewer-viewport" id="viewerViewport">
         <div class="viewer-content" id="viewerContent"></div>
     </div>
-
     <div class="viewer-footer">
-        Scroll or drag to move • + and - to zoom • Fit to Screen
+        Drag to move • + and - to zoom • Fit to Screen
     </div>
 </div>
 
 <script>
 mermaid.initialize({
-    startOnLoad: false,
-    theme: "base",
-    securityLevel: "loose",
-    flowchart: {
-        htmlLabels: true,
-        curve: "linear",
-        nodeSpacing: 35,
-        rankSpacing: 45,
-        padding: 15,
-        useMaxWidth: true
+    startOnLoad:false,
+    theme:"base",
+    securityLevel:"loose",
+    flowchart:{
+        htmlLabels:true,
+        curve:"linear",
+        nodeSpacing:40,
+        rankSpacing:50,
+        padding:18,
+        useMaxWidth:true
     },
-    themeVariables: {
-        fontFamily: "Arial",
-        fontSize: "15px",
-        primaryColor: "#e0f2fe",
-        primaryBorderColor: "#0284c7",
-        lineColor: "#475569",
-        secondaryColor: "#fef3c7",
-        tertiaryColor: "#dcfce7"
+    themeVariables:{
+        fontFamily:"Arial",
+        fontSize:"16px",
+        primaryColor:"#e0f2fe",
+        primaryBorderColor:"#0284c7",
+        lineColor:"#475569",
+        secondaryColor:"#fef3c7",
+        tertiaryColor:"#dcfce7"
     }
 });
 
-let zoom = 1;
-let positionX = 0;
-let positionY = 0;
+/* CONTRAST COLORS FOR FLOWCHART SYMBOLS */
 
-let isDragging = false;
-let lastPointerX = 0;
-let lastPointerY = 0;
-
-let viewerSVG = null;
-let viewerWidth = 0;
-let viewerHeight = 0;
+const colorStyles = `
+<style>
+.node rect,
+.node polygon,
+.node path {
+    stroke-width:2px;
+}
+</style>`;
 
 async function renderDiagrams() {
-    const diagrams = document.querySelectorAll(".mermaid");
+    const diagrams=document.querySelectorAll(".mermaid");
 
-    for (let i = 0; i < diagrams.length; i++) {
-        const element = diagrams[i];
-        const code = element.textContent.trim();
+    for(let i=0;i<diagrams.length;i++){
+        const element=diagrams[i];
+        const code=element.textContent.trim();
 
-        try {
-            const result = await mermaid.render("diagram_" + i, code);
-            element.innerHTML = result.svg;
-        } catch (error) {
-            element.innerHTML =
-                "<p style='color:red'>Diagram rendering failed.</p>";
+        try{
+            const result=await mermaid.render("diagram_"+i,code);
+            element.innerHTML=result.svg;
+
+            const svg=element.querySelector("svg");
+
+            if(svg){
+                const defs=document.createElementNS(
+                    "http://www.w3.org/2000/svg","defs"
+                );
+
+                const style=document.createElementNS(
+                    "http://www.w3.org/2000/svg","style"
+                );
+
+                style.textContent=`
+                    .node.terminal rect,
+                    .node.terminal path,
+                    .node.terminal polygon {
+                        fill:#dbeafe !important;
+                        stroke:#1d4ed8 !important;
+                        stroke-width:3px !important;
+                    }
+
+                    .node.process rect,
+                    .node.process path,
+                    .node.process polygon {
+                        fill:#e0f2fe !important;
+                        stroke:#0284c7 !important;
+                        stroke-width:2px !important;
+                    }
+
+                    .node.decision rect,
+                    .node.decision path,
+                    .node.decision polygon {
+                        fill:#fef3c7 !important;
+                        stroke:#d97706 !important;
+                        stroke-width:2px !important;
+                    }
+
+                    .node.io rect,
+                    .node.io path,
+                    .node.io polygon {
+                        fill:#dcfce7 !important;
+                        stroke:#16a34a !important;
+                        stroke-width:2px !important;
+                    }
+
+                    .node text,
+                    .node .label {
+                        color:#1e293b !important;
+                        fill:#1e293b !important;
+                    }
+                `;
+
+                defs.appendChild(style);
+                svg.insertBefore(defs,svg.firstChild);
+            }
+        }catch(error){
+            element.innerHTML="<p style='color:red'>Diagram rendering failed.</p>";
             console.error(error);
         }
     }
 }
 
-function getSVG() {
-    return document.querySelector(".page .mermaid svg");
-}
+/* VIEWER */
 
-function openViewer() {
-    const svg = getSVG();
+let zoom=1;
+let positionX=0;
+let positionY=0;
+let isDragging=false;
+let lastPointerX=0;
+let lastPointerY=0;
+let viewerWidth=0;
+let viewerHeight=0;
 
-    if (!svg) {
-        alert("The flowchart is not ready. Please refresh the page.");
+function openViewer(){
+    const svg=document.querySelector(".page .mermaid svg");
+
+    if(!svg){
+        alert("The flowchart is not ready.");
         return;
     }
 
-    viewerSVG = svg.cloneNode(true);
+    const clone=svg.cloneNode(true);
+    const viewBox=svg.viewBox.baseVal;
 
-    const viewBox = svg.viewBox.baseVal;
+    viewerWidth=viewBox.width||svg.getBBox().width;
+    viewerHeight=viewBox.height||svg.getBBox().height;
 
-    viewerWidth = viewBox.width || svg.getBBox().width;
-    viewerHeight = viewBox.height || svg.getBBox().height;
+    clone.setAttribute("width",viewerWidth);
+    clone.setAttribute("height",viewerHeight);
+    clone.style.maxWidth="none";
 
-    viewerSVG.setAttribute("width", viewerWidth);
-    viewerSVG.setAttribute("height", viewerHeight);
-    viewerSVG.style.maxWidth = "none";
-
-    document.getElementById("viewerContent").innerHTML = "";
-    document.getElementById("viewerContent").appendChild(viewerSVG);
+    const content=document.getElementById("viewerContent");
+    content.innerHTML="";
+    content.appendChild(clone);
 
     document.getElementById("viewer").classList.add("active");
-
     fitToScreen();
 }
 
-function closeViewer() {
+function closeViewer(){
     document.getElementById("viewer").classList.remove("active");
 }
 
-function updateViewer() {
-    const content = document.getElementById("viewerContent");
-
-    content.style.transform =
-        `translate(${positionX}px, ${positionY}px) scale(${zoom})`;
+function updateViewer(){
+    document.getElementById("viewerContent").style.transform=
+        `translate(${positionX}px,${positionY}px) scale(${zoom})`;
 }
 
-function fitToScreen() {
-    if (!viewerWidth || !viewerHeight) return;
+function fitToScreen(){
+    if(!viewerWidth||!viewerHeight)return;
 
-    const viewport = document.getElementById("viewerViewport");
+    const viewport=document.getElementById("viewerViewport");
 
-    const availableWidth = viewport.clientWidth - 40;
-    const availableHeight = viewport.clientHeight - 40;
-
-    zoom = Math.min(
-        availableWidth / viewerWidth,
-        availableHeight / viewerHeight
+    zoom=Math.min(
+        (viewport.clientWidth-40)/viewerWidth,
+        (viewport.clientHeight-40)/viewerHeight
     );
 
-    zoom = Math.min(zoom, 1);
-
-    positionX = 20;
-    positionY = 20;
+    zoom=Math.min(zoom,1);
+    positionX=20;
+    positionY=20;
 
     updateViewer();
 }
 
-function zoomIn() {
-    zoom = Math.min(zoom * 1.2, 4);
+function zoomIn(){
+    zoom=Math.min(zoom*1.2,4);
     updateViewer();
 }
 
-function zoomOut() {
-    zoom = Math.max(zoom / 1.2, 0.05);
+function zoomOut(){
+    zoom=Math.max(zoom/1.2,.05);
     updateViewer();
 }
 
-function resetView() {
+function resetView(){
     fitToScreen();
 }
 
-const viewport = document.getElementById("viewerViewport");
+const viewport=document.getElementById("viewerViewport");
 
-viewport.addEventListener("pointerdown", function(event) {
-    if (event.target.closest("button")) return;
+viewport.addEventListener("pointerdown",function(event){
+    if(event.target.closest("button"))return;
 
-    isDragging = true;
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
+    isDragging=true;
+    lastPointerX=event.clientX;
+    lastPointerY=event.clientY;
 
     viewport.setPointerCapture(event.pointerId);
 });
 
-viewport.addEventListener("pointermove", function(event) {
-    if (!isDragging) return;
+viewport.addEventListener("pointermove",function(event){
+    if(!isDragging)return;
 
-    positionX += event.clientX - lastPointerX;
-    positionY += event.clientY - lastPointerY;
+    positionX+=event.clientX-lastPointerX;
+    positionY+=event.clientY-lastPointerY;
 
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
+    lastPointerX=event.clientX;
+    lastPointerY=event.clientY;
 
     updateViewer();
 });
 
-function stopDragging() {
-    isDragging = false;
-}
+function stopDragging(){isDragging=false;}
 
-viewport.addEventListener("pointerup", stopDragging);
-viewport.addEventListener("pointercancel", stopDragging);
+viewport.addEventListener("pointerup",stopDragging);
+viewport.addEventListener("pointercancel",stopDragging);
 
-viewport.addEventListener("wheel", function(event) {
-    if (!document.getElementById("viewer").classList.contains("active"))
-        return;
+viewport.addEventListener("wheel",function(event){
+    if(!document.getElementById("viewer").classList.contains("active"))return;
 
     event.preventDefault();
 
-    if (event.deltaY < 0) zoomIn();
+    if(event.deltaY<0)zoomIn();
     else zoomOut();
-}, { passive: false });
+},{passive:false});
 
-document.addEventListener("keydown", function(event) {
-    if (!document.getElementById("viewer").classList.contains("active"))
-        return;
+document.addEventListener("keydown",function(event){
+    if(!document.getElementById("viewer").classList.contains("active"))return;
 
-    if (event.key === "Escape") closeViewer();
-    if (event.key === "+") zoomIn();
-    if (event.key === "-") zoomOut();
+    if(event.key==="Escape")closeViewer();
+    if(event.key==="+")zoomIn();
+    if(event.key==="-")zoomOut();
 });
 
 /* PNG EXPORT */
 
-async function downloadPNG() {
-    const button = document.querySelector(".toolbar button:nth-child(2)");
+async function downloadPNG(){
+    const button=document.querySelector(".toolbar button:nth-child(2)");
 
-    button.disabled = true;
-    button.textContent = "Preparing PNG...";
+    button.disabled=true;
+    button.textContent="Preparing PNG...";
 
-    try {
-        const svg = getSVG();
+    try{
+        const svg=document.querySelector(".page .mermaid svg");
 
-        if (!svg) throw new Error("Diagram not available.");
+        if(!svg)throw new Error("Diagram not available.");
 
-        const clone = svg.cloneNode(true);
-        const viewBox = svg.viewBox.baseVal;
+        const clone=svg.cloneNode(true);
+        const viewBox=svg.viewBox.baseVal;
 
-        const width = viewBox.width || svg.getBBox().width;
-        const height = viewBox.height || svg.getBBox().height;
+        const width=viewBox.width||svg.getBBox().width;
+        const height=viewBox.height||svg.getBBox().height;
 
-        clone.setAttribute("width", width);
-        clone.setAttribute("height", height);
+        clone.setAttribute("width",width);
+        clone.setAttribute("height",height);
+        clone.style.maxWidth="none";
 
-        clone.style.maxWidth = "none";
+        const svgData=new XMLSerializer().serializeToString(clone);
+        const blob=new Blob([svgData],{type:"image/svg+xml;charset=utf-8"});
+        const url=URL.createObjectURL(blob);
 
-        const svgData = new XMLSerializer().serializeToString(clone);
+        try{
+            const image=new Image();
 
-        const blob = new Blob([svgData], {
-            type: "image/svg+xml;charset=utf-8"
-        });
-
-        const url = URL.createObjectURL(blob);
-
-        try {
-            const image = new Image();
-
-            await new Promise((resolve, reject) => {
-                image.onload = resolve;
-                image.onerror = reject;
-                image.src = url;
+            await new Promise((resolve,reject)=>{
+                image.onload=resolve;
+                image.onerror=reject;
+                image.src=url;
             });
 
-            const scale = 2;
-            const canvas = document.createElement("canvas");
+            const scale=2;
+            const canvas=document.createElement("canvas");
 
-            canvas.width = width * scale;
-            canvas.height = height * scale;
+            canvas.width=width*scale;
+            canvas.height=height*scale;
 
-            const context = canvas.getContext("2d");
+            const context=canvas.getContext("2d");
 
-            context.fillStyle = "#ffffff";
-            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle="#ffffff";
+            context.fillRect(0,0,canvas.width,canvas.height);
+            context.scale(scale,scale);
+            context.drawImage(image,0,0,width,height);
 
-            context.scale(scale, scale);
-            context.drawImage(image, 0, 0, width, height);
-
-            const link = document.createElement("a");
-
-            link.download = "Archaeological-System-Flowchart.png";
-            link.href = canvas.toDataURL("image/png");
-
+            const link=document.createElement("a");
+            link.download="Archaeological-System-Flowchart.png";
+            link.href=canvas.toDataURL("image/png");
             link.click();
 
-        } finally {
+        }finally{
             URL.revokeObjectURL(url);
         }
 
-    } catch (error) {
+    }catch(error){
         console.error(error);
         alert("PNG export failed. Try printing to PDF instead.");
     }
 
-    button.disabled = false;
-    button.textContent = "Download PNG";
+    button.disabled=false;
+    button.textContent="Download PNG";
 }
 
-/* PDF */
-
-function downloadPDF() {
+function downloadPDF(){
     window.print();
 }
 
