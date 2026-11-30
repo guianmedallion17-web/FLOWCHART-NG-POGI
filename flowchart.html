@@ -260,319 +260,290 @@ Management System for Archaeological Excavations
 
 flowchart TD
 
-    A([START]) --> B[/Display System Title/]
-    B --> C[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
-    C --> D{Main Menu Choice}
+    START([START]) --> TITLE[/Display System Title/]
+    TITLE --> MAIN[/MAIN MENU<br/>1. USER ACCESS<br/>2. ADMIN ACCESS<br/>3. EXIT SYSTEM/]
+    MAIN --> MAIN_CHOICE{Main Menu Choice}
 
-    D -->|1. User Access| U1[/USER ACCOUNT MENU<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
-    U1 --> U2{User Account Choice}
+    MAIN_CHOICE -->|1| ACCOUNT
+    MAIN_CHOICE -->|2| ADMIN_LOGIN
+    MAIN_CHOICE -->|3| EXIT_MSG
+    MAIN_CHOICE -->|Invalid Choice| MAIN_ERROR[/Display Invalid Choice/]
+    MAIN_ERROR --> MAIN
 
-    U2 -->|1. Log In| U3[/Enter Username and Password/]
-    U3 --> U4[Validate User Credentials]
-    U4 --> U5{Credentials Valid?}
-    U5 -->|No| U6[/Display Login Error/]
-    U6 --> U1
-    U5 -->|Yes| UM
+    EXIT_MSG[/Display Exit Message/] --> END([END])
 
-    U2 -->|2. Create Account| U7[/Enter Registration Information/]
-    U7 --> U8[Validate and Register User]
-    U8 --> U9[/Display Registration Result/]
-    U9 --> U1
+    %% USER ACCOUNT ACCESS
 
-    U2 -->|3. Back| C
+    subgraph USER_ACCESS["USER ACCESS"]
 
-    D -->|2. Admin Access| AD0[/Enter Admin Username and Password/]
-    AD0 --> AD1{Credentials Correct?}
-    AD1 -->|No| AD2[/Display Invalid Credentials/]
-    AD2 --> C
-    AD1 -->|Yes| AM
+        ACCOUNT[/USER ACCOUNT<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+        ACCOUNT --> ACCOUNT_CHOICE{User Account Choice}
 
-    D -->|3. Exit| X[/Display Exiting System/]
-    X --> Z([END])
+        ACCOUNT_CHOICE -->|1. Log In| LOGIN_INPUT[/Enter Username and Password/]
+        LOGIN_INPUT --> LOGIN_CHECK{User Credentials Valid?}
 
-    D -->|Invalid Choice| IV[/Display Invalid Choice/]
-    IV --> C
+        LOGIN_CHECK -->|Yes| USER_MENU
+        LOGIN_CHECK -->|No| LOGIN_ERROR[/Display Login Error or Cancel Result/]
+        LOGIN_ERROR --> ACCOUNT
 
-    subgraph USER["USER ACCESS"]
-        UM[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
-        UM --> UC{Select User Module}
+        ACCOUNT_CHOICE -->|2. Create Account| REGISTER_INPUT[/Enter Registration Information/]
+        REGISTER_INPUT --> REGISTER_PROCESS[Validate and Register User]
+        REGISTER_PROCESS --> REGISTER_RESULT[/Display Registration Result/]
+        REGISTER_RESULT --> ACCOUNT
 
-        UC -->|1| S1[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
-        S1 --> S2{Site Option}
-        S2 -->|1| S3[/Enter Site Information/]
-        S3 --> S4[Validate Information and Generate Site ID]
-        S4 --> S5{Valid Information?}
-        S5 -->|Yes| S6[Save Site Record]
-        S5 -->|No| S7[/Display Validation Error/]
-        S6 --> S1
-        S7 --> S1
-        S2 -->|2| S8[/Display All Site Records/]
-        S2 -->|3| S9[/Enter Site ID and Search/]
-        S9 --> S10{Site Found?}
-        S10 -->|Yes| S11[/Display Site Record/]
-        S10 -->|No| S12[/Display Site Not Found/]
-        S11 --> S1
-        S12 --> S1
-        S2 -->|4| S13[/Search Site to Update/]
-        S13 --> S14{Site Found?}
-        S14 -->|Yes| S15[Update and Save Site Information]
-        S14 -->|No| S16[/Display Site Not Found/]
-        S15 --> S1
-        S16 --> S1
-        S2 -->|5| S17[/Search Site to Delete/]
-        S17 --> S18{Site Found?}
-        S18 -->|Yes| S19[/Confirm Deletion/]
-        S18 -->|No| S20[/Display Site Not Found/]
-        S19 --> S21[Delete Site Record]
-        S21 --> S1
-        S20 --> S1
-        S8 --> S1
-        S2 -->|6| UM
+        ACCOUNT_CHOICE -->|3. Back| MAIN
+        ACCOUNT_CHOICE -->|Invalid Choice| ACCOUNT_ERROR[/Display Invalid Choice/]
+        ACCOUNT_ERROR --> ACCOUNT
 
-        UC -->|2| AR1[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register Artifact<br/>2. View Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
-        AR1 --> AR2{Artifact Option}
-        AR2 -->|1| AR3[/Enter Artifact Information and Site ID/]
-        AR3 --> AR4[Validate Information and Check Site]
-        AR4 --> AR5{Information Valid and Site Exists?}
-        AR5 -->|Yes| AR6[Generate Artifact ID and Save Record]
-        AR5 -->|No| AR7[/Display Validation Error/]
-        AR6 --> AR1
-        AR7 --> AR1
-        AR2 -->|2| AR8[/Display All Artifact Records/]
-        AR2 -->|3| AR9[/Enter Artifact ID and Search/]
-        AR9 --> AR10{Artifact Found?}
-        AR10 -->|Yes| AR11[/Display Artifact Record/]
-        AR10 -->|No| AR12[/Display Artifact Not Found/]
-        AR11 --> AR1
-        AR12 --> AR1
-        AR2 -->|4| AR13[/Search Artifact to Update/]
-        AR13 --> AR14{Artifact Found?}
-        AR14 -->|Yes| AR15[Update and Save Artifact Information]
-        AR14 -->|No| AR16[/Display Artifact Not Found/]
-        AR15 --> AR1
-        AR16 --> AR1
-        AR2 -->|5| AR17[/Search Artifact to Delete/]
-        AR17 --> AR18{Artifact Found?}
-        AR18 -->|Yes| AR19[/Confirm Deletion/]
-        AR18 -->|No| AR20[/Display Artifact Not Found/]
-        AR19 --> AR21[Delete Artifact Record]
-        AR21 --> AR1
-        AR20 --> AR1
-        AR8 --> AR1
-        AR2 -->|6| UM
+        USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
 
-        UC -->|3| CL1[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
-        CL1 --> CL2{Classification Option}
-        CL2 -->|1| CL3[/Enter Artifact ID and Classification Details/]
-        CL3 --> CL4[Check Artifact and Validate Classification]
-        CL4 --> CL5{Valid Classification?}
-        CL5 -->|Yes| CL6[Save Classification Record]
-        CL5 -->|No| CL7[/Display Error/]
-        CL6 --> CL1
-        CL7 --> CL1
-        CL2 -->|2| CL8[/Display All Classifications/]
-        CL2 -->|3| CL9[/Search Classification/]
-        CL9 --> CL10{Record Found?}
-        CL10 -->|Yes| CL11[/Display Classification/]
-        CL10 -->|No| CL12[/Display Not Found/]
-        CL11 --> CL1
-        CL12 --> CL1
-        CL2 -->|4| CL13[/Search Classification to Update/]
-        CL13 --> CL14{Record Found?}
-        CL14 -->|Yes| CL15[Update and Save Classification]
-        CL14 -->|No| CL16[/Display Not Found/]
-        CL15 --> CL1
-        CL16 --> CL1
-        CL2 -->|5| CL17[/Search Classification to Delete/]
-        CL17 --> CL18{Record Found?}
-        CL18 -->|Yes| CL19[/Confirm Deletion/]
-        CL18 -->|No| CL20[/Display Not Found/]
-        CL19 --> CL21[Delete Classification Record]
-        CL21 --> CL1
-        CL20 --> CL1
-        CL8 --> CL1
-        CL2 -->|6| UM
+        USER_MENU --> USER_CHOICE{User Menu Choice}
 
-        UC -->|4| AG1[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
-        AG1 --> AG2{Age Estimation Option}
-        AG2 -->|1| AG3[/Enter Artifact Details/]
-        AG3 --> AG4[Process Details Using Predefined Historical Period Rules]
-        AG4 --> AG5{Can Age Be Estimated?}
-        AG5 -->|Yes| AG6[Calculate Estimated Age and Period]
-        AG5 -->|No| AG7[/Display Estimation Message/]
-        AG6 --> AG8[Save Age Estimation Record]
-        AG8 --> AG1
-        AG7 --> AG1
-        AG2 -->|2| AG9[/Display All Age Estimates/]
-        AG2 -->|3| AG10[/Search Age Estimate/]
-        AG10 --> AG11{Record Found?}
-        AG11 -->|Yes| AG12[/Display Age Estimate/]
-        AG11 -->|No| AG13[/Display Not Found/]
-        AG12 --> AG1
-        AG13 --> AG1
-        AG2 -->|4| AG14[/Search Age Estimate to Update/]
-        AG14 --> AG15{Record Found?}
-        AG15 -->|Yes| AG16[Update and Save Age Estimate]
-        AG15 -->|No| AG17[/Display Not Found/]
-        AG16 --> AG1
-        AG17 --> AG1
-        AG2 -->|5| AG18[/Search Age Estimate to Delete/]
-        AG18 --> AG19{Record Found?}
-        AG19 -->|Yes| AG20[/Confirm Deletion/]
-        AG19 -->|No| AG21[/Display Not Found/]
-        AG20 --> AG22[Delete Age Estimate Record]
-        AG22 --> AG1
-        AG21 --> AG1
-        AG9 --> AG1
-        AG2 -->|6| UM
+        USER_CHOICE -->|1| SITE_MENU
+        USER_CHOICE -->|2| ARTIFACT_MENU
+        USER_CHOICE -->|3| CLASS_MENU
+        USER_CHOICE -->|4| AGE_MENU
+        USER_CHOICE -->|5| TEAM_MENU
+        USER_CHOICE -->|6| PRES_MENU
+        USER_CHOICE -->|7. Log Out| ACCOUNT
+        USER_CHOICE -->|Invalid Choice| USER_ERROR[/Display Invalid Choice/]
+        USER_ERROR --> USER_MENU
 
-        UC -->|5| T1[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
-        T1 --> T2{Team Option}
-        T2 -->|1| T3[/Enter Member Information and Site ID/]
-        T3 --> T4[Validate Information and Check Site]
-        T4 --> T5{Valid Information and Site Exists?}
-        T5 -->|Yes| T6[Generate Member ID and Save Record]
-        T5 -->|No| T7[/Display Error/]
-        T6 --> T1
-        T7 --> T1
-        T2 -->|2| T8[/Display All Team Members/]
-        T2 -->|3| T9[/Search Team Member/]
-        T9 --> T10{Member Found?}
-        T10 -->|Yes| T11[/Display Team Member/]
-        T10 -->|No| T12[/Display Not Found/]
-        T11 --> T1
-        T12 --> T1
-        T2 -->|4| T13[/Search Team Member to Update/]
-        T13 --> T14{Member Found?}
-        T14 -->|Yes| T15[Update and Save Member Information]
-        T14 -->|No| T16[/Display Not Found/]
-        T15 --> T1
-        T16 --> T1
-        T2 -->|5| T17[/Search Team Member to Delete/]
-        T17 --> T18{Member Found?}
-        T18 -->|Yes| T19[/Confirm Deletion/]
-        T18 -->|No| T20[/Display Not Found/]
-        T19 --> T21[Delete Team Member Record]
-        T21 --> T1
-        T20 --> T1
-        T8 --> T1
-        T2 -->|6| UM
+        %% EXCAVATION SITE MANAGEMENT
 
-        UC -->|6| P1[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
-        P1 --> P2{Preservation Option}
-        P2 -->|1| P3[/Enter Artifact ID and Preservation Details/]
-        P3 --> P4[Validate Details and Check Artifact]
-        P4 --> P5{Valid Information and Artifact Exists?}
-        P5 -->|Yes| P6[Save Preservation Record]
-        P5 -->|No| P7[/Display Error/]
-        P6 --> P1
-        P7 --> P1
-        P2 -->|2| P8[/Display All Preservation Records/]
-        P2 -->|3| P9[/Search Preservation Record/]
-        P9 --> P10{Record Found?}
-        P10 -->|Yes| P11[/Display Preservation Record/]
-        P10 -->|No| P12[/Display Not Found/]
-        P11 --> P1
-        P12 --> P1
-        P2 -->|4| P13[/Search Preservation Record to Update/]
-        P13 --> P14{Record Found?}
-        P14 -->|Yes| P15[Update and Save Preservation Record]
-        P14 -->|No| P16[/Display Not Found/]
-        P15 --> P1
-        P16 --> P1
-        P2 -->|5| P17[/Search Preservation Record to Delete/]
-        P17 --> P18{Record Found?}
-        P18 -->|Yes| P19[/Confirm Deletion/]
-        P18 -->|No| P20[/Display Not Found/]
-        P19 --> P21[Delete Preservation Record]
-        P21 --> P1
-        P20 --> P1
-        P8 --> P1
-        P2 -->|6| UM
+        SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Excavation Site<br/>2. View All Excavation Sites<br/>3. Search Excavation Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to Main Menu/]
 
-        UC -->|7. Log Out| C
+        SITE_MENU --> SITE_CHOICE{Site Management Choice}
+
+        SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
+        SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
+        SITE_CHOICE -->|3| SITE_SEARCH[Search Excavation Site]
+        SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
+        SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
+        SITE_CHOICE -->|6| USER_MENU
+        SITE_CHOICE -->|Invalid Choice| SITE_ERROR[/Display Invalid Choice/]
+
+        SITE_REGISTER --> SITE_MENU
+        SITE_VIEW --> SITE_MENU
+        SITE_SEARCH --> SITE_MENU
+        SITE_UPDATE --> SITE_MENU
+        SITE_DELETE --> SITE_MENU
+        SITE_ERROR --> SITE_MENU
+
+        %% ARTIFACT DISCOVERY AND CATALOGUING
+
+        ARTIFACT_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to Main Menu/]
+
+        ARTIFACT_MENU --> ARTIFACT_CHOICE{Artifact Management Choice}
+
+        ARTIFACT_CHOICE -->|1| ART_REGISTER[Register New Artifact]
+        ARTIFACT_CHOICE -->|2| ART_VIEW[View All Artifacts]
+        ARTIFACT_CHOICE -->|3| ART_SEARCH[Search Artifact]
+        ARTIFACT_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
+        ARTIFACT_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
+        ARTIFACT_CHOICE -->|6| USER_MENU
+        ARTIFACT_CHOICE -->|Invalid Choice| ART_ERROR[/Display Invalid Choice/]
+
+        ART_REGISTER --> ARTIFACT_MENU
+        ART_VIEW --> ARTIFACT_MENU
+        ART_SEARCH --> ARTIFACT_MENU
+        ART_UPDATE --> ARTIFACT_MENU
+        ART_DELETE --> ARTIFACT_MENU
+        ART_ERROR --> ARTIFACT_MENU
+
+        %% ARTIFACT CLASSIFICATION
+
+        CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View All Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to Main Menu/]
+
+        CLASS_MENU --> CLASS_CHOICE{Classification Choice}
+
+        CLASS_CHOICE -->|1| CLASS_ADD[Classify Artifact]
+        CLASS_CHOICE -->|2| CLASS_VIEW[View All Classifications]
+        CLASS_CHOICE -->|3| CLASS_SEARCH[Search Classification]
+        CLASS_CHOICE -->|4| CLASS_UPDATE[Update Classification]
+        CLASS_CHOICE -->|5| CLASS_DELETE[Delete Classification]
+        CLASS_CHOICE -->|6| USER_MENU
+        CLASS_CHOICE -->|Invalid Choice| CLASS_ERROR[/Display Invalid Choice/]
+
+        CLASS_ADD --> CLASS_MENU
+        CLASS_VIEW --> CLASS_MENU
+        CLASS_SEARCH --> CLASS_MENU
+        CLASS_UPDATE --> CLASS_MENU
+        CLASS_DELETE --> CLASS_MENU
+        CLASS_ERROR --> CLASS_MENU
+
+        %% ARTIFACT AGE ESTIMATION
+
+        AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View All Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to Main Menu/]
+
+        AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
+
+        AGE_CHOICE -->|1| AGE_INPUT[/Enter Artifact Information/]
+        AGE_INPUT --> AGE_PROCESS[Process Artifact Information<br/>Using Historical Period References]
+        AGE_PROCESS --> AGE_RESULT[/Display Age Estimation Result/]
+        AGE_RESULT --> AGE_SAVE[Save Age Estimation Record]
+        AGE_SAVE --> AGE_MENU
+
+        AGE_CHOICE -->|2| AGE_VIEW[View All Age Estimates]
+        AGE_CHOICE -->|3| AGE_SEARCH[Search Age Estimate]
+        AGE_CHOICE -->|4| AGE_UPDATE[Update Age Estimate]
+        AGE_CHOICE -->|5| AGE_DELETE[Delete Age Estimate]
+        AGE_CHOICE -->|6| USER_MENU
+        AGE_CHOICE -->|Invalid Choice| AGE_ERROR[/Display Invalid Choice/]
+
+        AGE_VIEW --> AGE_MENU
+        AGE_SEARCH --> AGE_MENU
+        AGE_UPDATE --> AGE_MENU
+        AGE_DELETE --> AGE_MENU
+        AGE_ERROR --> AGE_MENU
+
+        %% EXCAVATION TEAM MANAGEMENT
+
+        TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
+
+        TEAM_MENU --> TEAM_CHOICE{Team Management Choice}
+
+        TEAM_CHOICE -->|1| TEAM_REGISTER[Register Team Member]
+        TEAM_CHOICE -->|2| TEAM_VIEW[View Team Members]
+        TEAM_CHOICE -->|3| TEAM_SEARCH[Search Team Member]
+        TEAM_CHOICE -->|4| TEAM_UPDATE[Update Team Member]
+        TEAM_CHOICE -->|5| TEAM_DELETE[Delete Team Member]
+        TEAM_CHOICE -->|6| USER_MENU
+        TEAM_CHOICE -->|Invalid Choice| TEAM_ERROR[/Display Invalid Choice/]
+
+        TEAM_REGISTER --> TEAM_MENU
+        TEAM_VIEW --> TEAM_MENU
+        TEAM_SEARCH --> TEAM_MENU
+        TEAM_UPDATE --> TEAM_MENU
+        TEAM_DELETE --> TEAM_MENU
+        TEAM_ERROR --> TEAM_MENU
+
+        %% PRESERVATION MANAGEMENT
+
+        PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View All Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to Main Menu/]
+
+        PRES_MENU --> PRES_CHOICE{Preservation Management Choice}
+
+        PRES_CHOICE -->|1| PRES_ADD[Add Preservation Record]
+        PRES_CHOICE -->|2| PRES_VIEW[View All Preservation Records]
+        PRES_CHOICE -->|3| PRES_SEARCH[Search Preservation Record]
+        PRES_CHOICE -->|4| PRES_UPDATE[Update Preservation Record]
+        PRES_CHOICE -->|5| PRES_DELETE[Delete Preservation Record]
+        PRES_CHOICE -->|6| USER_MENU
+        PRES_CHOICE -->|Invalid Choice| PRES_ERROR[/Display Invalid Choice/]
+
+        PRES_ADD --> PRES_MENU
+        PRES_VIEW --> PRES_MENU
+        PRES_SEARCH --> PRES_MENU
+        PRES_UPDATE --> PRES_MENU
+        PRES_DELETE --> PRES_MENU
+        PRES_ERROR --> PRES_MENU
+
     end
 
-    subgraph ADMIN["ADMIN ACCESS"]
-        AM[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
-        AM --> AC{Admin Option}
+    %% ADMIN ACCESS
 
-        AC -->|1| TR1[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
-        TR1 --> TR2{Tracking Option}
-        TR2 -->|1| TR3[/Display Excavation Site Records/]
-        TR2 -->|2| TR4[/Display Artifact Catalogue/]
-        TR2 -->|3| TR5[/Display Classification Records/]
-        TR2 -->|4| TR6[/Display Age Estimation Records/]
-        TR2 -->|5| TR7[/Display Preservation Records/]
-        TR3 --> TR1
-        TR4 --> TR1
-        TR5 --> TR1
-        TR6 --> TR1
-        TR7 --> TR1
-        TR2 -->|6| AM
+    subgraph ADMIN_ACCESS["ADMIN ACCESS"]
 
-        AC -->|2| RP1[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
-        RP1 --> RP2{Report Option}
-        RP2 -->|1| RP3[Generate System Summary]
-        RP2 -->|2| RP4[Generate Excavation Site Report]
-        RP2 -->|3| RP5[Generate Artifact Inventory Report]
-        RP2 -->|4| RP6[Generate Activity Report]
-        RP3 --> RP1
-        RP4 --> RP1
-        RP5 --> RP1
-        RP6 --> RP1
-        RP2 -->|5| AM
+        ADMIN_LOGIN[/Enter Admin Username and Password/]
+        ADMIN_LOGIN --> ADMIN_CHECK{Admin Credentials Correct?}
 
-        AC -->|3| R1[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
-        R1 --> R2{Facility or Transfer Option}
-        R2 -->|1| R3[/Enter Facility or Museum Information/]
-        R3 --> R4[Validate and Save Facility Record]
-        R4 --> R1
-        R2 -->|2| R5[/Display All Facilities and Museums/]
-        R2 -->|3| R6[/Search Facility or Museum/]
-        R6 --> R7{Facility Found?}
-        R7 -->|Yes| R8[/Display Facility Record/]
-        R7 -->|No| R9[/Display Not Found/]
-        R8 --> R1
-        R9 --> R1
-        R2 -->|4| R10[/Search Facility to Update/]
-        R10 --> R11{Facility Found?}
-        R11 -->|Yes| R12[Update and Save Facility Information]
-        R11 -->|No| R13[/Display Not Found/]
-        R12 --> R1
-        R13 --> R1
-        R2 -->|5| R14[/Search Facility to Delete/]
-        R14 --> R15{Facility Found?}
-        R15 -->|Yes| R16[/Confirm Deletion/]
-        R15 -->|No| R17[/Display Not Found/]
-        R16 --> R18[Delete Facility Record]
-        R18 --> R1
-        R17 --> R1
-        R2 -->|6| R19[/Enter Artifact and Facility Transfer Details/]
-        R19 --> R20[Validate Transfer Information]
-        R20 --> R1
-        R2 -->|7| R21[/Display All Artifact Transfers/]
-        R2 -->|8| R22[/Search Artifact Transfer/]
-        R22 --> R23{Transfer Found?}
-        R23 -->|Yes| R24[/Display Transfer Record/]
-        R23 -->|No| R25[/Display Not Found/]
-        R24 --> R1
-        R25 --> R1
-        R5 --> R1
-        R21 --> R1
-        R2 -->|9| AM
+        ADMIN_CHECK -->|Yes| ADMIN_MENU
+        ADMIN_CHECK -->|No| ADMIN_ERROR[/Display Invalid Admin Credentials/]
+        ADMIN_ERROR --> MAIN
 
-        AC -->|4. Log Out| C
+        ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
+
+        ADMIN_MENU --> ADMIN_CHOICE{Admin Menu Choice}
+
+        ADMIN_CHOICE -->|1| TRACK_MENU
+        ADMIN_CHOICE -->|2| REPORT_MENU
+        ADMIN_CHOICE -->|3| RESTORE_MENU
+        ADMIN_CHOICE -->|4. Log Out| MAIN
+        ADMIN_CHOICE -->|Invalid Choice| ADMIN_MENU_ERROR[/Display Invalid Choice/]
+        ADMIN_MENU_ERROR --> ADMIN_MENU
+
+        %% TRACKING AND RECORDS
+
+        TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
+
+        TRACK_MENU --> TRACK_CHOICE{Tracking Choice}
+
+        TRACK_CHOICE -->|1| TRACK_SITES[View Excavation Site Records]
+        TRACK_CHOICE -->|2| TRACK_ARTIFACTS[View Artifact Catalogue]
+        TRACK_CHOICE -->|3| TRACK_CLASS[View Classification Records]
+        TRACK_CHOICE -->|4| TRACK_AGE[View Age Estimation Records]
+        TRACK_CHOICE -->|5| TRACK_PRES[View Preservation Records]
+        TRACK_CHOICE -->|6| ADMIN_MENU
+        TRACK_CHOICE -->|Invalid Choice| TRACK_ERROR[/Display Invalid Choice/]
+
+        TRACK_SITES --> TRACK_MENU
+        TRACK_ARTIFACTS --> TRACK_MENU
+        TRACK_CLASS --> TRACK_MENU
+        TRACK_AGE --> TRACK_MENU
+        TRACK_PRES --> TRACK_MENU
+        TRACK_ERROR --> TRACK_MENU
+
+        %% REPORTS
+
+        REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+
+        REPORT_MENU --> REPORT_CHOICE{Report Choice}
+
+        REPORT_CHOICE -->|1| REPORT_SUMMARY[Generate System Summary Report]
+        REPORT_CHOICE -->|2| REPORT_SITES[Generate Excavation Site Report]
+        REPORT_CHOICE -->|3| REPORT_ARTIFACTS[Generate Artifact Inventory Report]
+        REPORT_CHOICE -->|4| REPORT_ACTIVITY[Generate Activity Report]
+        REPORT_CHOICE -->|5| ADMIN_MENU
+        REPORT_CHOICE -->|Invalid Choice| REPORT_ERROR[/Display Invalid Choice/]
+
+        REPORT_SUMMARY --> REPORT_MENU
+        REPORT_SITES --> REPORT_MENU
+        REPORT_ARTIFACTS --> REPORT_MENU
+        REPORT_ACTIVITY --> REPORT_MENU
+        REPORT_ERROR --> REPORT_MENU
+
+        %% RESTORATION AND MUSEUM MANAGEMENT
+
+        RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/><br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+
+        RESTORE_MENU --> RESTORE_CHOICE{Facility or Transfer Choice}
+
+        RESTORE_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
+        RESTORE_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
+        RESTORE_CHOICE -->|3| FAC_SEARCH[Search Facility or Museum]
+        RESTORE_CHOICE -->|4| FAC_UPDATE[Update Facility Information]
+        RESTORE_CHOICE -->|5| FAC_DELETE[Delete Facility Record]
+        RESTORE_CHOICE -->|6| TRANSFER_ADD[Record Artifact Transfer]
+        RESTORE_CHOICE -->|7| TRANSFER_VIEW[View All Artifact Transfers]
+        RESTORE_CHOICE -->|8| TRANSFER_SEARCH[Search Artifact Transfer]
+        RESTORE_CHOICE -->|9| ADMIN_MENU
+        RESTORE_CHOICE -->|Invalid Choice| RESTORE_ERROR[/Display Invalid Choice/]
+
+        FAC_REGISTER --> RESTORE_MENU
+        FAC_VIEW --> RESTORE_MENU
+        FAC_SEARCH --> RESTORE_MENU
+        FAC_UPDATE --> RESTORE_MENU
+        FAC_DELETE --> RESTORE_MENU
+        TRANSFER_ADD --> RESTORE_MENU
+        TRANSFER_VIEW --> RESTORE_MENU
+        TRANSFER_SEARCH --> RESTORE_MENU
+        RESTORE_ERROR --> RESTORE_MENU
+
     end
+
+    %% STYLING
 
     classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
     classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
     classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
     classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
 
-    class A,Z terminal;
-    class D,U2,U5,AD1,UC,AC,S2,S5,S10,S14,S18,AR2,AR5,AR10,AR14,AR18,CL2,CL5,CL10,CL14,CL18,AG2,AG5,AG11,AG15,AG19,T2,T5,T10,T14,T18,P2,P5,P10,P14,P18,TR2,RP2,R2,R7,R11,R15,R23 decision;
+    class START,END terminal;
 
+    class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,ADMIN_CHECK,USER_CHOICE,SITE_CHOICE,ARTIFACT_CHOICE,CLASS_CHOICE,AGE_CHOICE,TEAM_CHOICE,PRES_CHOICE,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE decision;
+
+    class SITE_REGISTER,SITE_VIEW,SITE_SEARCH,SITE_UPDATE,SITE_DELETE,ART_REGISTER,ART_VIEW,ART_SEARCH,ART_UPDATE,ART_DELETE,CLASS_ADD,CLASS_VIEW,CLASS_SEARCH,CLASS_UPDATE,CLASS_DELETE,AGE_PROCESS,AGE_SAVE,AGE_VIEW,AGE_SEARCH,AGE_UPDATE,AGE_DELETE,TEAM_REGISTER,TEAM_VIEW,TEAM_SEARCH,TEAM_UPDATE,TEAM_DELETE,PRES_ADD,PRES_VIEW,PRES_SEARCH,PRES_UPDATE,PRES_DELETE,TRACK_SITES,TRACK_ARTIFACTS,TRACK_CLASS,TRACK_AGE,TRACK_PRES,REPORT_SUMMARY,REPORT_SITES,REPORT_ARTIFACTS,REPORT_ACTIVITY,FAC_REGISTER,FAC_VIEW,FAC_SEARCH,FAC_UPDATE,FAC_DELETE,TRANSFER_ADD,TRANSFER_VIEW,TRANSFER_SEARCH process;
 </pre>
 
 
