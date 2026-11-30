@@ -16,22 +16,23 @@
 body {
     margin: 0;
     padding: 25px;
-    background: #f1f5f9;
-    font-family: Arial, sans-serif;
+    background: #e2e8f0;
     color: #1e293b;
+    font-family: Arial, sans-serif;
 }
 
 h1 {
     text-align: center;
     color: #172554;
-    margin-bottom: 6px;
+    font-size: 26px;
+    margin-bottom: 5px;
 }
 
 .subtitle {
     text-align: center;
     color: #475569;
+    font-size: 14px;
     line-height: 1.5;
-    margin-bottom: 20px;
 }
 
 .toolbar {
@@ -39,7 +40,7 @@ h1 {
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin: 20px auto;
+    margin: 22px auto;
 }
 
 button {
@@ -58,33 +59,33 @@ button:hover {
 
 .page {
     background: white;
-    max-width: 1400px;
+    width: 8.5in;
+    min-height: 11in;
     margin: 25px auto;
-    padding: 25px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    overflow: auto;
+    padding: 0.35in;
+    box-shadow: 0 2px 12px #94a3b8;
+    overflow: hidden;
 }
 
 .page-heading {
     text-align: center;
-    color: #172554;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
+    color: #172554;
     margin-bottom: 5px;
 }
 
 .page-description {
     text-align: center;
+    font-size: 11px;
     color: #64748b;
-    font-size: 13px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .mermaid {
     display: flex;
     justify-content: center;
-    min-width: 0;
+    width: 100%;
 }
 
 .mermaid svg {
@@ -93,32 +94,32 @@ button:hover {
 }
 
 .note {
-    max-width: 1100px;
+    max-width: 900px;
     margin: 25px auto;
     padding: 15px;
     background: white;
     border-left: 4px solid #0284c7;
-    line-height: 1.6;
     font-size: 13px;
+    line-height: 1.7;
 }
 
 /* PRINT SETTINGS */
 
 @media print {
     @page {
-        size: 14in 8.5in;
-        margin: 0.2in;
+        size: letter portrait;
+        margin: 0.3in;
     }
 
     html, body {
-        width: 100%;
         margin: 0;
         padding: 0;
+        width: 100%;
         background: white;
     }
 
     h1 {
-        font-size: 15pt;
+        font-size: 14pt;
         margin: 0 0 3pt;
     }
 
@@ -134,45 +135,46 @@ button:hover {
 
     .page {
         width: 100%;
-        height: 8.05in;
-        max-width: none;
+        height: 10.35in;
+        min-height: 0;
         margin: 0;
         padding: 0.05in;
+        box-shadow: none;
         border: none;
-        border-radius: 0;
         overflow: hidden;
-        page-break-after: always;
+
         break-after: page;
+        page-break-after: always;
     }
 
     .page:last-of-type {
-        page-break-after: auto;
         break-after: auto;
+        page-break-after: auto;
     }
 
     .page-heading {
         font-size: 12pt;
-        margin: 0 0 2pt;
+        margin-bottom: 3pt;
     }
 
     .page-description {
-        font-size: 7pt;
-        margin: 0 0 5pt;
+        font-size: 7.5pt;
+        margin-bottom: 8pt;
     }
 
     .mermaid {
-        display: block;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
         width: 100%;
-        min-width: 0;
-        text-align: center;
     }
 
     .mermaid svg {
-        display: inline-block;
+        display: block;
         width: auto !important;
         height: auto !important;
         max-width: 100% !important;
-        max-height: 7.45in !important;
+        max-height: 9.65in !important;
     }
 }
 </style>
@@ -189,438 +191,479 @@ Management System for Archaeological Excavations
 
 <div class="toolbar">
     <button onclick="window.print()">Print / Save as PDF</button>
-    <button onclick="downloadPage(1)">Download User Page as SVG</button>
-    <button onclick="downloadPage(2)">Download Admin Page as SVG</button>
 </div>
 
-<!-- ===================================================== -->
-<!-- PAGE 1: MAIN MENU AND USER ACCESS                     -->
-<!-- ===================================================== -->
+<!-- ================================================== -->
+<!-- PAGE 1: MAIN MENU AND FIRST USER FUNCTIONS         -->
+<!-- ================================================== -->
 
 <section class="page" id="page1">
 
-    <div class="page-heading">
-        PAGE 1 - MAIN MENU AND USER ACCESS
-    </div>
+<div class="page-heading">
+PAGE 1 - MAIN MENU AND USER ACCESS
+</div>
 
-    <div class="page-description">
-        Main system navigation and all user functions
-    </div>
+<div class="page-description">
+System entry, account access, excavation site management, and artifact cataloguing
+</div>
 
 <pre class="mermaid">
 flowchart TD
 
-    START([START]) --> TITLE[/Display System Title/]
-    TITLE --> MAIN[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+START([START]) --> TITLE[/Display System Title/]
 
-    MAIN --> MAIN_CHOICE{Main Menu Choice}
+TITLE --> MAIN[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
 
-    MAIN_CHOICE -->|1| ACCOUNT
-    MAIN_CHOICE -->|2| CONNECT_A((A))
-    MAIN_CHOICE -->|3| EXIT[/Display Exit Message/]
-    MAIN_CHOICE -->|Invalid| MAIN_ERROR[/Display Invalid Choice/]
+MAIN --> MAIN_CHOICE{Main Menu Choice}
 
-    MAIN_ERROR --> MAIN
-    EXIT --> END([END])
+MAIN_CHOICE -->|1| ACCOUNT
+MAIN_CHOICE -->|2| C((C))
+MAIN_CHOICE -->|3| EXIT[/Display Exit Message/]
+MAIN_CHOICE -->|Invalid| MAIN_ERROR[/Display Invalid Choice/]
 
-    %% USER ACCOUNT
+MAIN_ERROR --> MAIN
+EXIT --> END([END])
 
-    ACCOUNT[/USER ACCOUNT<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+%% USER ACCOUNT
 
-    ACCOUNT --> ACCOUNT_CHOICE{Account Choice}
+ACCOUNT[/USER ACCOUNT<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
 
-    ACCOUNT_CHOICE -->|1. Log In| LOGIN_INPUT[/Enter Username and Password/]
-    ACCOUNT_CHOICE -->|2. Create Account| REGISTER_INPUT[/Enter Registration Information/]
-    ACCOUNT_CHOICE -->|3. Back| MAIN
-    ACCOUNT_CHOICE -->|Invalid| ACCOUNT_ERROR[/Display Invalid Choice/]
+ACCOUNT --> ACCOUNT_CHOICE{Account Choice}
 
-    ACCOUNT_ERROR --> ACCOUNT
+ACCOUNT_CHOICE -->|1| LOGIN_INPUT[/Enter Username and Password/]
+ACCOUNT_CHOICE -->|2| REGISTER_INPUT[/Enter Registration Information/]
+ACCOUNT_CHOICE -->|3| MAIN
+ACCOUNT_CHOICE -->|Invalid| ACCOUNT_ERROR[/Display Invalid Choice/]
 
-    LOGIN_INPUT --> LOGIN_CHECK{Credentials Valid?}
+ACCOUNT_ERROR --> ACCOUNT
 
-    LOGIN_CHECK -->|Yes| USER_MENU
-    LOGIN_CHECK -->|No| LOGIN_ERROR[/Display Login Error/]
-    LOGIN_ERROR --> ACCOUNT
+LOGIN_INPUT --> LOGIN_CHECK{Credentials Valid?}
 
-    REGISTER_INPUT --> REGISTER_VALIDATE[Validate Registration Information]
-    REGISTER_VALIDATE --> REGISTER_CHECK{Registration Valid?}
+LOGIN_CHECK -->|Yes| USER_MENU
+LOGIN_CHECK -->|No| LOGIN_ERROR[/Display Login Error/]
 
-    REGISTER_CHECK -->|Yes| REGISTER_SAVE[Save New User Account]
-    REGISTER_CHECK -->|No| REGISTER_ERROR[/Display Validation Error/]
+LOGIN_ERROR --> ACCOUNT
 
-    REGISTER_ERROR --> REGISTER_INPUT
-    REGISTER_SAVE --> REGISTER_RESULT[/Display Registration Result/]
-    REGISTER_RESULT --> ACCOUNT
+REGISTER_INPUT --> REGISTER_VALIDATE[Validate Registration Information]
 
-    %% USER MENU
+REGISTER_VALIDATE --> REGISTER_CHECK{Registration Valid?}
 
-    USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
+REGISTER_CHECK -->|Yes| REGISTER_SAVE[Save New User Account]
+REGISTER_CHECK -->|No| REGISTER_ERROR[/Display Validation Error/]
 
-    USER_MENU --> USER_CHOICE{User Menu Choice}
+REGISTER_ERROR --> REGISTER_INPUT
+REGISTER_SAVE --> REGISTER_RESULT[/Display Registration Result/]
 
-    USER_CHOICE -->|1| SITE_MENU
-    USER_CHOICE -->|2| ART_MENU
-    USER_CHOICE -->|3| CLASS_MENU
-    USER_CHOICE -->|4| AGE_MENU
-    USER_CHOICE -->|5| TEAM_MENU
-    USER_CHOICE -->|6| PRES_MENU
-    USER_CHOICE -->|7. Log Out| ACCOUNT
-    USER_CHOICE -->|Invalid| USER_ERROR[/Display Invalid Choice/]
+REGISTER_RESULT --> ACCOUNT
 
-    USER_ERROR --> USER_MENU
+%% USER MENU
 
-    %% EXCAVATION SITE MANAGEMENT
+USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
 
-    SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
+USER_MENU --> USER_CHOICE{User Menu Choice}
 
-    SITE_MENU --> SITE_CHOICE{Site Choice}
+USER_CHOICE -->|1| SITE_MENU
+USER_CHOICE -->|2| ART_MENU
+USER_CHOICE -->|3| A3((A3))
+USER_CHOICE -->|4| A4((A4))
+USER_CHOICE -->|5| A5((A5))
+USER_CHOICE -->|6| A6((A6))
+USER_CHOICE -->|7. Log Out| ACCOUNT
+USER_CHOICE -->|Invalid| USER_ERROR[/Display Invalid Choice/]
 
-    SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
-    SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
-    SITE_CHOICE -->|3| SITE_SEARCH[Search Excavation Site]
-    SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
-    SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
-    SITE_CHOICE -->|6| USER_MENU
-    SITE_CHOICE -->|Invalid| SITE_ERROR[/Display Invalid Choice/]
+USER_ERROR --> USER_MENU
 
-    SITE_REGISTER --> SITE_MENU
-    SITE_VIEW --> SITE_MENU
-    SITE_SEARCH --> SITE_MENU
-    SITE_UPDATE --> SITE_MENU
-    SITE_DELETE --> SITE_MENU
-    SITE_ERROR --> SITE_MENU
+%% EXCAVATION SITE MANAGEMENT
 
-    %% ARTIFACT DISCOVERY AND CATALOGUING
+SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to User Menu/]
 
-    ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
+SITE_MENU --> SITE_CHOICE{Site Choice}
 
-    ART_MENU --> ART_CHOICE{Artifact Choice}
+SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
+SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
+SITE_CHOICE -->|3| SITE_SEARCH[Search Excavation Site]
+SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
+SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
+SITE_CHOICE -->|6| USER_MENU
+SITE_CHOICE -->|Invalid| SITE_ERROR[/Display Invalid Choice/]
 
-    ART_CHOICE -->|1| ART_REGISTER[Register New Artifact]
-    ART_CHOICE -->|2| ART_VIEW[View All Artifacts]
-    ART_CHOICE -->|3| ART_SEARCH[Search Artifact]
-    ART_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
-    ART_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
-    ART_CHOICE -->|6| USER_MENU
-    ART_CHOICE -->|Invalid| ART_ERROR[/Display Invalid Choice/]
+SITE_REGISTER --> SITE_MENU
+SITE_VIEW --> SITE_MENU
+SITE_SEARCH --> SITE_MENU
+SITE_UPDATE --> SITE_MENU
+SITE_DELETE --> SITE_MENU
+SITE_ERROR --> SITE_MENU
 
-    ART_REGISTER --> ART_MENU
-    ART_VIEW --> ART_MENU
-    ART_SEARCH --> ART_MENU
-    ART_UPDATE --> ART_MENU
-    ART_DELETE --> ART_MENU
-    ART_ERROR --> ART_MENU
+%% ARTIFACT DISCOVERY AND CATALOGUING
 
-    %% ARTIFACT CLASSIFICATION
+ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to User Menu/]
 
-    CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
+ART_MENU --> ART_CHOICE{Artifact Choice}
 
-    CLASS_MENU --> CLASS_CHOICE{Classification Choice}
+ART_CHOICE -->|1| ART_REGISTER[Register New Artifact]
+ART_CHOICE -->|2| ART_VIEW[View All Artifacts]
+ART_CHOICE -->|3| ART_SEARCH[Search Artifact]
+ART_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
+ART_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
+ART_CHOICE -->|6| USER_MENU
+ART_CHOICE -->|Invalid| ART_ERROR[/Display Invalid Choice/]
 
-    CLASS_CHOICE -->|1| CLASS_ADD[Classify Artifact]
-    CLASS_CHOICE -->|2| CLASS_VIEW[View All Classifications]
-    CLASS_CHOICE -->|3| CLASS_SEARCH[Search Classification]
-    CLASS_CHOICE -->|4| CLASS_UPDATE[Update Classification]
-    CLASS_CHOICE -->|5| CLASS_DELETE[Delete Classification]
-    CLASS_CHOICE -->|6| USER_MENU
-    CLASS_CHOICE -->|Invalid| CLASS_ERROR[/Display Invalid Choice/]
+ART_REGISTER --> ART_MENU
+ART_VIEW --> ART_MENU
+ART_SEARCH --> ART_MENU
+ART_UPDATE --> ART_MENU
+ART_DELETE --> ART_MENU
+ART_ERROR --> ART_MENU
 
-    CLASS_ADD --> CLASS_MENU
-    CLASS_VIEW --> CLASS_MENU
-    CLASS_SEARCH --> CLASS_MENU
-    CLASS_UPDATE --> CLASS_MENU
-    CLASS_DELETE --> CLASS_MENU
-    CLASS_ERROR --> CLASS_MENU
+%% CONNECTORS FROM OTHER PAGES
 
-    %% ARTIFACT AGE ESTIMATION
+B3((B3)) --> USER_MENU
+B4((B4)) --> USER_MENU
+B5((B5)) --> USER_MENU
+B6((B6)) --> USER_MENU
 
-    AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
+%% ADMIN CONNECTORS
 
-    AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
+D((D)) --> MAIN
 
-    AGE_CHOICE -->|1| AGE_TYPE{Artifact Type?}
-    AGE_CHOICE -->|2| AGE_VIEW[View All Age Estimates]
-    AGE_CHOICE -->|3| AGE_SEARCH[Search Age Estimate]
-    AGE_CHOICE -->|4| AGE_UPDATE[Update Age Estimate]
-    AGE_CHOICE -->|5| AGE_DELETE[Delete Age Estimate]
-    AGE_CHOICE -->|6| USER_MENU
-    AGE_CHOICE -->|Invalid| AGE_ERROR[/Display Invalid Choice/]
+%% STYLING
 
-    %% REGISTERED ARTIFACT PATH
+classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:2.5px,color:#581c87;
 
-    AGE_TYPE -->|Registered| AGE_ID[/Enter Registered Artifact ID/]
-    AGE_ID --> ID_CHECK{Artifact ID Found?}
-
-    ID_CHECK -->|Yes| GET_ARTIFACT[Retrieve Registered Artifact Information]
-    ID_CHECK -->|No| ID_NOT_FOUND[/Display Artifact Not Found/]
-
-    ID_NOT_FOUND --> AGE_TYPE
-
-    %% UNREGISTERED ARTIFACT PATH
-
-    AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
-
-    %% BOTH PATHS CONVERGE
-
-    GET_ARTIFACT --> AGE_PROCESS
-    NEW_ARTIFACT --> AGE_PROCESS
-
-    AGE_PROCESS[Process Artifact Information<br/>Compare Keywords with Historical Period References]
-
-    AGE_PROCESS --> AUTO_ESTIMATE[Automatically Determine Estimated Historical Period and Age]
-
-    AUTO_ESTIMATE --> AGE_RESULT[/Display Age Estimation Result/]
-    AGE_RESULT --> AGE_SAVE[Save Age Estimation Record]
-    AGE_SAVE --> AGE_MENU
-
-    AGE_VIEW --> AGE_MENU
-    AGE_SEARCH --> AGE_MENU
-    AGE_UPDATE --> AGE_MENU
-    AGE_DELETE --> AGE_MENU
-    AGE_ERROR --> AGE_MENU
-
-    %% EXCAVATION TEAM MANAGEMENT
-
-    TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
-
-    TEAM_MENU --> TEAM_CHOICE{Team Choice}
-
-    TEAM_CHOICE -->|1| TEAM_ADD[Register Team Member]
-    TEAM_CHOICE -->|2| TEAM_VIEW[View Team Members]
-    TEAM_CHOICE -->|3| TEAM_SEARCH[Search Team Member]
-    TEAM_CHOICE -->|4| TEAM_UPDATE[Update Team Member]
-    TEAM_CHOICE -->|5| TEAM_DELETE[Delete Team Member]
-    TEAM_CHOICE -->|6| USER_MENU
-    TEAM_CHOICE -->|Invalid| TEAM_ERROR[/Display Invalid Choice/]
-
-    TEAM_ADD --> TEAM_MENU
-    TEAM_VIEW --> TEAM_MENU
-    TEAM_SEARCH --> TEAM_MENU
-    TEAM_UPDATE --> TEAM_MENU
-    TEAM_DELETE --> TEAM_MENU
-    TEAM_ERROR --> TEAM_MENU
-
-    %% PRESERVATION MANAGEMENT
-
-    PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
-
-    PRES_MENU --> PRES_CHOICE{Preservation Choice}
-
-    PRES_CHOICE -->|1| PRES_ADD[Add Preservation Record]
-    PRES_CHOICE -->|2| PRES_VIEW[View Preservation Records]
-    PRES_CHOICE -->|3| PRES_SEARCH[Search Preservation Record]
-    PRES_CHOICE -->|4| PRES_UPDATE[Update Preservation Record]
-    PRES_CHOICE -->|5| PRES_DELETE[Delete Preservation Record]
-    PRES_CHOICE -->|6| USER_MENU
-    PRES_CHOICE -->|Invalid| PRES_ERROR[/Display Invalid Choice/]
-
-    PRES_ADD --> PRES_MENU
-    PRES_VIEW --> PRES_MENU
-    PRES_SEARCH --> PRES_MENU
-    PRES_UPDATE --> PRES_MENU
-    PRES_DELETE --> PRES_MENU
-    PRES_ERROR --> PRES_MENU
-
-    %% PAGE CONNECTOR TO ADMIN PAGE
-
-    CONNECT_A -.->|Continue on Page 2| CONNECT_A
-
-    %% STYLING
-
-    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
-    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
-    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
-    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
-    classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
-
-    class START,END terminal;
-    class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE,SITE_CHOICE,ART_CHOICE,CLASS_CHOICE,AGE_CHOICE,AGE_TYPE,ID_CHECK,TEAM_CHOICE,PRES_CHOICE decision;
-    class CONNECT_A connector;
+class START,END terminal;
+class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE,SITE_CHOICE,ART_CHOICE decision;
+class C,D,A3,A4,A5,A6,B3,B4,B5,B6 connector;
 </pre>
 </section>
 
-<!-- ===================================================== -->
-<!-- PAGE 2: ADMIN ACCESS                                  -->
-<!-- ===================================================== -->
+<!-- ================================================== -->
+<!-- PAGE 2: REMAINING USER FUNCTIONS                   -->
+<!-- ================================================== -->
 
 <section class="page" id="page2">
 
-    <div class="page-heading">
-        PAGE 2 - ADMIN ACCESS
-    </div>
+<div class="page-heading">
+PAGE 2 - REMAINING USER FUNCTIONS
+</div>
 
-    <div class="page-description">
-        Administrative navigation, records, reports, restoration and museum management
-    </div>
+<div class="page-description">
+Artifact classification, age estimation, excavation team, and preservation management
+</div>
 
 <pre class="mermaid">
 flowchart TD
 
-    %% CONNECTOR FROM PAGE 1
+%% CLASSIFICATION
 
-    CONNECT_A((A)) --> ADMIN_LOGIN[/Enter Admin Username and Password/]
+A3((A3)) --> CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View All Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
 
-    ADMIN_LOGIN --> ADMIN_CHECK{Admin Credentials Correct?}
+CLASS_MENU --> CLASS_CHOICE{Classification Choice}
 
-    ADMIN_CHECK -->|Yes| ADMIN_MENU
-    ADMIN_CHECK -->|No| ADMIN_ERROR[/Display Invalid Admin Credentials/]
+CLASS_CHOICE -->|1| CLASS_ADD[Classify Artifact]
+CLASS_CHOICE -->|2| CLASS_VIEW[View All Classifications]
+CLASS_CHOICE -->|3| CLASS_SEARCH[Search Classification]
+CLASS_CHOICE -->|4| CLASS_UPDATE[Update Classification]
+CLASS_CHOICE -->|5| CLASS_DELETE[Delete Classification]
+CLASS_CHOICE -->|6| B3((B3))
+CLASS_CHOICE -->|Invalid| CLASS_ERROR[/Display Invalid Choice/]
 
-    ADMIN_ERROR --> CONNECT_B((B))
+CLASS_ADD --> CLASS_MENU
+CLASS_VIEW --> CLASS_MENU
+CLASS_SEARCH --> CLASS_MENU
+CLASS_UPDATE --> CLASS_MENU
+CLASS_DELETE --> CLASS_MENU
+CLASS_ERROR --> CLASS_MENU
 
-    %% ADMIN MENU
+%% AGE ESTIMATION
 
-    ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
+A4((A4)) --> AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
 
-    ADMIN_MENU --> ADMIN_CHOICE{Admin Menu Choice}
+AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
 
-    ADMIN_CHOICE -->|1| TRACK_MENU
-    ADMIN_CHOICE -->|2| REPORT_MENU
-    ADMIN_CHOICE -->|3| RESTORE_MENU
-    ADMIN_CHOICE -->|4. Log Out| LOGOUT[/Display Logout Message/]
-    ADMIN_CHOICE -->|Invalid| ADMIN_MENU_ERROR[/Display Invalid Choice/]
+AGE_CHOICE -->|1| AGE_TYPE{Artifact Type?}
+AGE_CHOICE -->|2| AGE_VIEW[View All Age Estimates]
+AGE_CHOICE -->|3| AGE_SEARCH[Search Age Estimate]
+AGE_CHOICE -->|4| AGE_UPDATE[Update Age Estimate]
+AGE_CHOICE -->|5| AGE_DELETE[Delete Age Estimate]
+AGE_CHOICE -->|6| B4((B4))
+AGE_CHOICE -->|Invalid| AGE_ERROR[/Display Invalid Choice/]
 
-    ADMIN_MENU_ERROR --> ADMIN_MENU
-    LOGOUT --> CONNECT_B
+%% REGISTERED ARTIFACT
 
-    %% TRACKING AND RECORDS
+AGE_TYPE -->|Registered| AGE_ID[/Enter Registered Artifact ID/]
 
-    TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
+AGE_ID --> ID_CHECK{Artifact ID Found?}
 
-    TRACK_MENU --> TRACK_CHOICE{Tracking Choice}
+ID_CHECK -->|Yes| GET_ARTIFACT[Retrieve Registered Artifact Information]
 
-    TRACK_CHOICE -->|1| TRACK_SITES[View Excavation Site Records]
-    TRACK_CHOICE -->|2| TRACK_ARTIFACTS[View Artifact Catalogue]
-    TRACK_CHOICE -->|3| TRACK_CLASS[View Classification Records]
-    TRACK_CHOICE -->|4| TRACK_AGE[View Age Estimation Records]
-    TRACK_CHOICE -->|5| TRACK_PRES[View Preservation Records]
-    TRACK_CHOICE -->|6| ADMIN_MENU
-    TRACK_CHOICE -->|Invalid| TRACK_ERROR[/Display Invalid Choice/]
+ID_CHECK -->|No| ID_NOT_FOUND[/Display Artifact Not Found/]
 
-    TRACK_SITES --> TRACK_MENU
-    TRACK_ARTIFACTS --> TRACK_MENU
-    TRACK_CLASS --> TRACK_MENU
-    TRACK_AGE --> TRACK_MENU
-    TRACK_PRES --> TRACK_MENU
-    TRACK_ERROR --> TRACK_MENU
+ID_NOT_FOUND --> AGE_TYPE
 
-    %% REPORTS
+%% UNREGISTERED ARTIFACT
 
-    REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
 
-    REPORT_MENU --> REPORT_CHOICE{Report Choice}
+%% AUTOMATIC ESTIMATION
 
-    REPORT_CHOICE -->|1| REPORT_SUMMARY[Generate System Summary Report]
-    REPORT_CHOICE -->|2| REPORT_SITES[Generate Excavation Site Report]
-    REPORT_CHOICE -->|3| REPORT_ARTIFACTS[Generate Artifact Inventory Report]
-    REPORT_CHOICE -->|4| REPORT_ACTIVITY[Generate Activity Report]
-    REPORT_CHOICE -->|5| ADMIN_MENU
-    REPORT_CHOICE -->|Invalid| REPORT_ERROR[/Display Invalid Choice/]
+GET_ARTIFACT --> AGE_PROCESS
+NEW_ARTIFACT --> AGE_PROCESS
 
-    REPORT_SUMMARY --> REPORT_MENU
-    REPORT_SITES --> REPORT_MENU
-    REPORT_ARTIFACTS --> REPORT_MENU
-    REPORT_ACTIVITY --> REPORT_MENU
-    REPORT_ERROR --> REPORT_MENU
+AGE_PROCESS[Process Artifact Information<br/>Compare Keywords with Historical Period References]
 
-    %% RESTORATION AND MUSEUM MANAGEMENT
+AGE_PROCESS --> AUTO_ESTIMATE[Automatically Determine Estimated Historical Period and Age]
 
-    RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+AUTO_ESTIMATE --> AGE_RESULT[/Display Age Estimation Result/]
 
-    RESTORE_MENU --> RESTORE_CHOICE{Restoration Choice}
+AGE_RESULT --> AGE_SAVE[Save Age Estimation Record]
 
-    RESTORE_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
-    RESTORE_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
-    RESTORE_CHOICE -->|3| FAC_SEARCH[/Enter Facility or Museum Search Details/]
-    RESTORE_CHOICE -->|4| FAC_UPDATE_SEARCH[/Enter Facility Record to Update/]
-    RESTORE_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
-    RESTORE_CHOICE -->|6| TRANSFER_ADD[Record Artifact Transfer]
-    RESTORE_CHOICE -->|7| TRANSFER_VIEW[View All Artifact Transfers]
-    RESTORE_CHOICE -->|8| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
-    RESTORE_CHOICE -->|9| ADMIN_MENU
-    RESTORE_CHOICE -->|Invalid| RESTORE_ERROR[/Display Invalid Choice/]
+AGE_SAVE --> AGE_MENU
 
-    %% FACILITY SEARCH
+AGE_VIEW --> AGE_MENU
+AGE_SEARCH --> AGE_MENU
+AGE_UPDATE --> AGE_MENU
+AGE_DELETE --> AGE_MENU
+AGE_ERROR --> AGE_MENU
 
-    FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
+%% EXCAVATION TEAM MANAGEMENT
 
-    FAC_FOUND -->|Yes| FAC_DISPLAY[/Display Facility Information/]
-    FAC_FOUND -->|No| FAC_NOT_FOUND[/Display Record Not Found/]
+A5((A5)) --> TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
 
-    FAC_DISPLAY --> RESTORE_MENU
-    FAC_NOT_FOUND --> RESTORE_MENU
+TEAM_MENU --> TEAM_CHOICE{Team Choice}
 
-    %% FACILITY UPDATE
+TEAM_CHOICE -->|1| TEAM_ADD[Register Team Member]
+TEAM_CHOICE -->|2| TEAM_VIEW[View Team Members]
+TEAM_CHOICE -->|3| TEAM_SEARCH[Search Team Member]
+TEAM_CHOICE -->|4| TEAM_UPDATE[Update Team Member]
+TEAM_CHOICE -->|5| TEAM_DELETE[Delete Team Member]
+TEAM_CHOICE -->|6| B5((B5))
+TEAM_CHOICE -->|Invalid| TEAM_ERROR[/Display Invalid Choice/]
 
-    FAC_UPDATE_SEARCH --> FAC_UPDATE_FOUND{Facility Record Found?}
+TEAM_ADD --> TEAM_MENU
+TEAM_VIEW --> TEAM_MENU
+TEAM_SEARCH --> TEAM_MENU
+TEAM_UPDATE --> TEAM_MENU
+TEAM_DELETE --> TEAM_MENU
+TEAM_ERROR --> TEAM_MENU
 
-    FAC_UPDATE_FOUND -->|Yes| FAC_UPDATE_INPUT[/Enter Updated Facility Information/]
-    FAC_UPDATE_FOUND -->|No| FAC_UPDATE_ERROR[/Display Record Not Found/]
+%% PRESERVATION MANAGEMENT
 
-    FAC_UPDATE_INPUT --> FAC_UPDATE_SAVE[Save Updated Facility Information]
-    FAC_UPDATE_SAVE --> RESTORE_MENU
-    FAC_UPDATE_ERROR --> RESTORE_MENU
+A6((A6)) --> PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
 
-    %% FACILITY DELETE
+PRES_MENU --> PRES_CHOICE{Preservation Choice}
 
-    FAC_DELETE_SEARCH --> FAC_DELETE_FOUND{Facility Record Found?}
+PRES_CHOICE -->|1| PRES_ADD[Add Preservation Record]
+PRES_CHOICE -->|2| PRES_VIEW[View Preservation Records]
+PRES_CHOICE -->|3| PRES_SEARCH[Search Preservation Record]
+PRES_CHOICE -->|4| PRES_UPDATE[Update Preservation Record]
+PRES_CHOICE -->|5| PRES_DELETE[Delete Preservation Record]
+PRES_CHOICE -->|6| B6((B6))
+PRES_CHOICE -->|Invalid| PRES_ERROR[/Display Invalid Choice/]
 
-    FAC_DELETE_FOUND -->|Yes| FAC_CONFIRM{Confirm Deletion?}
-    FAC_DELETE_FOUND -->|No| FAC_DELETE_ERROR[/Display Record Not Found/]
+PRES_ADD --> PRES_MENU
+PRES_VIEW --> PRES_MENU
+PRES_SEARCH --> PRES_MENU
+PRES_UPDATE --> PRES_MENU
+PRES_DELETE --> PRES_MENU
+PRES_ERROR --> PRES_MENU
 
-    FAC_CONFIRM -->|Yes| FAC_DELETE[Delete Facility Record]
-    FAC_CONFIRM -->|No| RESTORE_MENU
+%% STYLING
 
-    FAC_DELETE --> FAC_DELETE_RESULT[/Display Deletion Result/]
-    FAC_DELETE_RESULT --> RESTORE_MENU
-    FAC_DELETE_ERROR --> RESTORE_MENU
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:2.5px,color:#581c87;
 
-    %% ARTIFACT TRANSFER SEARCH
+class CLASS_CHOICE,AGE_CHOICE,AGE_TYPE,ID_CHECK,TEAM_CHOICE,PRES_CHOICE decision;
+class A3,A4,A5,A6,B3,B4,B5,B6 connector;
+</pre>
+</section>
 
-    TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
+<!-- ================================================== -->
+<!-- PAGE 3: ADMIN ACCESS                               -->
+<!-- ================================================== -->
 
-    TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
-    TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
+<section class="page" id="page3">
 
-    TRANSFER_DISPLAY --> RESTORE_MENU
-    TRANSFER_NOT_FOUND --> RESTORE_MENU
+<div class="page-heading">
+PAGE 3 - ADMIN ACCESS
+</div>
 
-    %% OTHER RESTORATION ACTIONS
+<div class="page-description">
+Administrative login, tracking and records, reports, restoration, and museum management
+</div>
 
-    FAC_REGISTER --> RESTORE_MENU
-    FAC_VIEW --> RESTORE_MENU
-    TRANSFER_ADD --> RESTORE_MENU
-    TRANSFER_VIEW --> RESTORE_MENU
-    RESTORE_ERROR --> RESTORE_MENU
+<pre class="mermaid">
+flowchart TD
 
-    %% CONNECTOR BACK TO PAGE 1
+%% ADMIN LOGIN
 
-    CONNECT_B((B)) --> MAIN_MENU_RETURN[/Return to Main Menu on Page 1/]
+C((C)) --> ADMIN_LOGIN[/Enter Admin Username and Password/]
 
-    %% STYLING
+ADMIN_LOGIN --> ADMIN_CHECK{Admin Credentials Correct?}
 
-    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
-    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
-    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
-    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
-    classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+ADMIN_CHECK -->|Yes| ADMIN_MENU
+ADMIN_CHECK -->|No| ADMIN_ERROR[/Display Invalid Admin Credentials/]
 
-    class ADMIN_CHECK,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
-    class CONNECT_A,CONNECT_B connector;
+ADMIN_ERROR --> D((D))
+
+%% ADMIN MENU
+
+ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
+
+ADMIN_MENU --> ADMIN_CHOICE{Admin Menu Choice}
+
+ADMIN_CHOICE -->|1| TRACK_MENU
+ADMIN_CHOICE -->|2| REPORT_MENU
+ADMIN_CHOICE -->|3| RESTORE_MENU
+ADMIN_CHOICE -->|4. Log Out| LOGOUT[/Display Logout Message/]
+ADMIN_CHOICE -->|Invalid| ADMIN_MENU_ERROR[/Display Invalid Choice/]
+
+ADMIN_MENU_ERROR --> ADMIN_MENU
+LOGOUT --> D((D))
+
+%% TRACKING AND RECORDS
+
+TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
+
+TRACK_MENU --> TRACK_CHOICE{Tracking Choice}
+
+TRACK_CHOICE -->|1| TRACK_SITES[View Excavation Site Records]
+TRACK_CHOICE -->|2| TRACK_ARTIFACTS[View Artifact Catalogue]
+TRACK_CHOICE -->|3| TRACK_CLASS[View Classification Records]
+TRACK_CHOICE -->|4| TRACK_AGE[View Age Estimation Records]
+TRACK_CHOICE -->|5| TRACK_PRES[View Preservation Records]
+TRACK_CHOICE -->|6| ADMIN_MENU
+TRACK_CHOICE -->|Invalid| TRACK_ERROR[/Display Invalid Choice/]
+
+TRACK_SITES --> TRACK_MENU
+TRACK_ARTIFACTS --> TRACK_MENU
+TRACK_CLASS --> TRACK_MENU
+TRACK_AGE --> TRACK_MENU
+TRACK_PRES --> TRACK_MENU
+TRACK_ERROR --> TRACK_MENU
+
+%% REPORTS
+
+REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+
+REPORT_MENU --> REPORT_CHOICE{Report Choice}
+
+REPORT_CHOICE -->|1| REPORT_SUMMARY[Generate System Summary Report]
+REPORT_CHOICE -->|2| REPORT_SITES[Generate Excavation Site Report]
+REPORT_CHOICE -->|3| REPORT_ARTIFACTS[Generate Artifact Inventory Report]
+REPORT_CHOICE -->|4| REPORT_ACTIVITY[Generate Activity Report]
+REPORT_CHOICE -->|5| ADMIN_MENU
+REPORT_CHOICE -->|Invalid| REPORT_ERROR[/Display Invalid Choice/]
+
+REPORT_SUMMARY --> REPORT_MENU
+REPORT_SITES --> REPORT_MENU
+REPORT_ARTIFACTS --> REPORT_MENU
+REPORT_ACTIVITY --> REPORT_MENU
+REPORT_ERROR --> REPORT_MENU
+
+%% RESTORATION AND MUSEUM MANAGEMENT
+
+RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+
+RESTORE_MENU --> RESTORE_CHOICE{Restoration Choice}
+
+RESTORE_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
+RESTORE_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
+RESTORE_CHOICE -->|3| FAC_SEARCH[/Enter Facility or Museum Search Details/]
+RESTORE_CHOICE -->|4| FAC_UPDATE_SEARCH[/Enter Facility Record to Update/]
+RESTORE_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
+RESTORE_CHOICE -->|6| TRANSFER_ADD[Record Artifact Transfer]
+RESTORE_CHOICE -->|7| TRANSFER_VIEW[View All Artifact Transfers]
+RESTORE_CHOICE -->|8| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
+RESTORE_CHOICE -->|9| ADMIN_MENU
+RESTORE_CHOICE -->|Invalid| RESTORE_ERROR[/Display Invalid Choice/]
+
+%% FACILITY SEARCH
+
+FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
+
+FAC_FOUND -->|Yes| FAC_DISPLAY[/Display Facility Information/]
+FAC_FOUND -->|No| FAC_NOT_FOUND[/Display Record Not Found/]
+
+FAC_DISPLAY --> RESTORE_MENU
+FAC_NOT_FOUND --> RESTORE_MENU
+
+%% FACILITY UPDATE
+
+FAC_UPDATE_SEARCH --> FAC_UPDATE_FOUND{Facility Record Found?}
+
+FAC_UPDATE_FOUND -->|Yes| FAC_UPDATE_INPUT[/Enter Updated Facility Information/]
+FAC_UPDATE_FOUND -->|No| FAC_UPDATE_ERROR[/Display Record Not Found/]
+
+FAC_UPDATE_INPUT --> FAC_UPDATE_SAVE[Save Updated Facility Information]
+
+FAC_UPDATE_SAVE --> RESTORE_MENU
+FAC_UPDATE_ERROR --> RESTORE_MENU
+
+%% FACILITY DELETE
+
+FAC_DELETE_SEARCH --> FAC_DELETE_FOUND{Facility Record Found?}
+
+FAC_DELETE_FOUND -->|Yes| FAC_CONFIRM{Confirm Deletion?}
+FAC_DELETE_FOUND -->|No| FAC_DELETE_ERROR[/Display Record Not Found/]
+
+FAC_CONFIRM -->|Yes| FAC_DELETE[Delete Facility Record]
+FAC_CONFIRM -->|No| RESTORE_MENU
+
+FAC_DELETE --> FAC_DELETE_RESULT[/Display Deletion Result/]
+
+FAC_DELETE_RESULT --> RESTORE_MENU
+FAC_DELETE_ERROR --> RESTORE_MENU
+
+%% ARTIFACT TRANSFER SEARCH
+
+TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
+
+TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
+TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
+
+TRANSFER_DISPLAY --> RESTORE_MENU
+TRANSFER_NOT_FOUND --> RESTORE_MENU
+
+%% OTHER ACTIONS
+
+FAC_REGISTER --> RESTORE_MENU
+FAC_VIEW --> RESTORE_MENU
+TRANSFER_ADD --> RESTORE_MENU
+TRANSFER_VIEW --> RESTORE_MENU
+RESTORE_ERROR --> RESTORE_MENU
+
+%% STYLING
+
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:2.5px,color:#581c87;
+
+class ADMIN_CHECK,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
+class C,D connector;
 </pre>
 </section>
 
 <div class="note">
-    <strong>Flowchart Symbols</strong><br>
-    Oval = Start or End<br>
-    Parallelogram = Input or Output<br>
-    Rectangle = Process<br>
-    Diamond = Decision<br>
-    Circle = Connector between pages<br>
-    Arrows = Direction of program flow<br><br>
+<strong>FLOWCHART SYMBOLS</strong><br>
+Oval = Start or End<br>
+Parallelogram = Input or Output<br>
+Rectangle = Process<br>
+Diamond = Decision<br>
+Circle = Connector between pages<br>
+Arrows = Direction of program flow<br><br>
 
-    <strong>Page Connectors:</strong><br>
-    A = Main Menu Admin Access on Page 1 continues to Admin Login on Page 2.<br>
-    B = Admin logout or unsuccessful admin login returns to the Main Menu on Page 1.
+<strong>PAGE CONNECTORS</strong><br>
+A3, A4, A5, A6 = User Menu functions continued on Page 2.<br>
+B3, B4, B5, B6 = Return to User Menu on Page 1.<br>
+C = Main Menu Admin Access continues to Admin Login on Page 3.<br>
+D = Return to Main Menu on Page 1.
 </div>
 
 <script>
@@ -628,16 +671,18 @@ mermaid.initialize({
     startOnLoad: true,
     theme: "base",
     securityLevel: "loose",
+
     flowchart: {
         htmlLabels: true,
         curve: "linear",
-        nodeSpacing: 25,
-        rankSpacing: 30,
+        nodeSpacing: 22,
+        rankSpacing: 28,
         useMaxWidth: true
     },
+
     themeVariables: {
         fontFamily: "Arial",
-        fontSize: "14px",
+        fontSize: "15px",
         primaryColor: "#e0f2fe",
         primaryBorderColor: "#0284c7",
         lineColor: "#475569",
@@ -645,44 +690,6 @@ mermaid.initialize({
         tertiaryColor: "#dcfce7"
     }
 });
-
-/* DOWNLOAD A PAGE AS SVG */
-
-async function downloadPage(pageNumber) {
-    const section = document.getElementById("page" + pageNumber);
-    const svg = section.querySelector(".mermaid svg");
-
-    if (!svg) {
-        alert("The flowchart is still loading. Please try again.");
-        return;
-    }
-
-    const clone = svg.cloneNode(true);
-    const viewBox = svg.getAttribute("viewBox");
-
-    if (viewBox) {
-        clone.setAttribute("viewBox", viewBox);
-    }
-
-    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-
-    const svgText = new XMLSerializer().serializeToString(clone);
-    const blob = new Blob([svgText], {
-        type: "image/svg+xml;charset=utf-8"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = pageNumber === 1
-        ? "Archaeological-System-User-Flowchart.svg"
-        : "Archaeological-System-Admin-Flowchart.svg";
-
-    link.click();
-
-    URL.revokeObjectURL(url);
-}
 </script>
 
 </body>
