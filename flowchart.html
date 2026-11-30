@@ -255,241 +255,327 @@ Management System for Archaeological Excavations
 </div>
 
 <div class="diagram-container">
-
 <pre class="mermaid">
+    
 
 flowchart TD
 
     A([START]) --> B[/Display System Title/]
-    B --> C[/Display Role Selection<br/>1. User<br/>2. Admin<br/>3. Exit/]
-    C --> D{Role Choice}
+    B --> C[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+    C --> D{Main Menu Choice}
 
-    D -->|1. User| U1[/Display User Options<br/>1. Log In<br/>2. Create Account<br/>3. Exit/]
+    D -->|1. User Access| U1[/USER ACCOUNT MENU<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+    U1 --> U2{User Account Choice}
 
-    U1 --> U2{User Choice}
-
-    U2 -->|1 or 2| U3[/Input Username and Password/]
-    U3 --> U4[Validate Information]
-    U4 --> U5{Information Valid?}
-
-    U5 -->|No| U6[/Display Invalid Information/]
+    U2 -->|1. Log In| U3[/Enter Username and Password/]
+    U3 --> U4[Validate User Credentials]
+    U4 --> U5{Credentials Valid?}
+    U5 -->|No| U6[/Display Login Error/]
     U6 --> U1
+    U5 -->|Yes| UM
 
-    U5 -->|Yes| U7[/Display USER MENU/]
-    U2 -->|3. Exit| C
+    U2 -->|2. Create Account| U7[/Enter Registration Information/]
+    U7 --> U8[Validate and Register User]
+    U8 --> U9[/Display Registration Result/]
+    U9 --> U1
 
-    U7 --> U8[/Select User Module/]
-    U8 --> U9{User Choice}
+    U2 -->|3. Back| C
 
-    U9 -->|1| S1[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View Sites<br/>3. Update Site<br/>4. Delete Site/]
-
-    S1 --> S2{Site Choice}
-
-    S2 -->|Register| S3[/Input Site Information/]
-    S3 --> S4[Generate Site ID and Validate Information]
-    S4 --> S5{Valid Information?}
-    S5 -->|Yes| S6[Save Site Record]
-    S5 -->|No| S7[/Display Invalid Information/]
-    S6 --> S8[/Display Registration Success/]
-    S7 --> U7
-    S8 --> U7
-
-    S2 -->|View| S9[/Display All Site Records/]
-    S2 -->|Update| S10[/Input Site ID and Search Record/]
-    S2 -->|Delete| S11[/Input Site ID and Search Record/]
-
-    S10 --> S12{Record Exists?}
-    S12 -->|Yes| S13[Update Site Information and Save Changes]
-    S12 -->|No| S14[/Display Site Not Found/]
-    S13 --> U7
-    S14 --> U7
-
-    S11 --> S15{Record Exists?}
-    S15 -->|Yes| S16[/Confirm Deletion/]
-    S15 -->|No| S17[/Display Site Not Found/]
-    S16 --> S18[Delete Site Record]
-    S17 --> U7
-    S18 --> U7
-    S9 --> U7
-
-    U9 -->|2| AR1[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Add Artifact<br/>2. View Artifacts<br/>3. Update Artifact/]
-
-    AR1 --> AR2{Artifact Choice}
-    AR2 -->|Add| AR3[/Input Artifact Information and Site ID/]
-    AR3 --> AR4[Check Site ID and Validate Information]
-    AR4 --> AR5{Site Exists and Information Valid?}
-    AR5 -->|Yes| AR6[Generate Artifact ID and Save Record]
-    AR5 -->|No| AR7[/Display Invalid or Incomplete Information/]
-    AR6 --> AR8[/Display Cataloguing Success/]
-    AR7 --> U7
-    AR8 --> U7
-
-    AR2 -->|View| AR9[/Display All Artifact Records/]
-    AR2 -->|Update| AR10[/Input Artifact ID and Search Record/]
-    AR10 --> AR11{Record Exists?}
-    AR11 -->|Yes| AR12[Update Artifact Information and Save Changes]
-    AR11 -->|No| AR13[/Display Artifact Not Found/]
-    AR12 --> U7
-    AR13 --> U7
-    AR9 --> U7
-
-    U9 -->|3| CL1[/ARTIFACT CLASSIFICATION<br/>Input Artifact ID/]
-    CL1 --> CL2[Search Artifact Record]
-    CL2 --> CL3{Record Exists?}
-    CL3 -->|Yes| CL4[/Display Characteristics and Input Category and Material/]
-    CL4 --> CL5[Validate Classification]
-    CL5 --> CL6{Classification Valid?}
-    CL6 -->|Yes| CL7[Save Classification]
-    CL6 -->|No| CL8[/Display Invalid Classification/]
-    CL7 --> CL9[/Display Classification Success/]
-    CL3 -->|No| CL10[/Display Artifact Not Found/]
-    CL8 --> U7
-    CL9 --> U7
-    CL10 --> U7
-
-    U9 -->|4| AG1[/AGE ESTIMATION<br/>Input Artifact ID/]
-    AG1 --> AG2[Search Artifact Record]
-    AG2 --> AG3{Record Exists?}
-    AG3 -->|Yes| AG4[Retrieve Artifact Characteristics and Material Information]
-    AG4 --> AG5[Process Information Using Predefined Rules]
-    AG5 --> AG6[Determine Estimated Age and Historical Period]
-    AG6 --> AG7[Save Estimated Result]
-    AG7 --> AG8[/Display Estimated Age, Historical Period and System-Generated Estimate Only/]
-    AG3 -->|No| AG9[/Display Artifact Not Found/]
-    AG8 --> U7
-    AG9 --> U7
-
-    U9 -->|5| T1[/EXCAVATION TEAM MANAGEMENT<br/>1. Add Member<br/>2. View Members<br/>3. Update Member<br/>4. Remove Member/]
-
-    T1 --> T2{Team Choice}
-    T2 -->|Add| T3[/Input Member Information, Role and Site ID/]
-    T3 --> T4[Check Site ID]
-    T4 --> T5{Site Exists?}
-    T5 -->|Yes| T6[Generate Team Member ID and Save Record]
-    T5 -->|No| T7[/Display Invalid Site ID/]
-    T6 --> T8[/Display Registration Success/]
-    T7 --> U7
-    T8 --> U7
-
-    T2 -->|View| T9[/Display All Team Members/]
-    T2 -->|Update| T10[/Input Team Member ID and Search Record/]
-    T10 --> T11{Record Exists?}
-    T11 -->|Yes| T12[Update Team Information and Save Changes]
-    T11 -->|No| T13[/Display Team Member Not Found/]
-    T12 --> U7
-    T13 --> U7
-
-    T2 -->|Remove| T14[/Input Team Member ID and Search Record/]
-    T14 --> T15{Record Exists?}
-    T15 -->|Yes| T16[/Confirm Removal/]
-    T15 -->|No| T17[/Display Team Member Not Found/]
-    T16 --> T18[Remove Team Member Record]
-    T17 --> U7
-    T18 --> U7
-    T9 --> U7
-
-    U9 -->|6| P1[/PRESERVATION MANAGEMENT<br/>1. Add Record<br/>2. View Records<br/>3. Update Record/]
-
-    P1 --> P2{Preservation Choice}
-    P2 -->|Add| P3[/Input Artifact ID/]
-    P3 --> P4[Search Artifact Record]
-    P4 --> P5{Record Exists?}
-    P5 -->|Yes| P6[/Input Condition, Method, Description and Date/]
-    P6 --> P7[Validate Information]
-    P7 --> P8{Information Valid?}
-    P8 -->|Yes| P9[Save Preservation Record]
-    P8 -->|No| P10[/Display Invalid Information/]
-    P9 --> P11[/Display Record Saved Successfully/]
-    P5 -->|No| P12[/Display Artifact Not Found/]
-    P10 --> U7
-    P11 --> U7
-    P12 --> U7
-
-    P2 -->|View| P13[/Display All Preservation Records/]
-    P2 -->|Update| P14[/Input Preservation Record ID and Search Record/]
-    P14 --> P15{Record Exists?}
-    P15 -->|Yes| P16[Update Preservation Information and Save Changes]
-    P15 -->|No| P17[/Display Record Not Found/]
-    P16 --> U7
-    P17 --> U7
-    P13 --> U7
-
-    U9 -->|7. Back| C
-
-    D -->|2. Admin| AD1[/Display ADMIN MENU<br/>1. Tracking, Reports and Records<br/>2. Restoration and Museum Management<br/>3. Back/]
-
-    AD1 --> AD2{Admin Choice}
-
-    AD2 -->|1| TR1[/TRACKING, REPORTS AND RECORDS<br/>1. View Records<br/>2. Generate Reports/]
-    TR1 --> TR2{Tracking Choice}
-
-    TR2 -->|View Records| TR3[/Select Record Category<br/>1. Excavation Sites<br/>2. Excavation Teams<br/>3. Artifacts<br/>4. Preservation Records/]
-    TR3 --> TR4[Retrieve Selected Records]
-    TR4 --> TR5[/Display Selected Records/]
-    TR5 --> AD1
-
-    TR2 -->|Generate Reports| TR6[/Input Report Category/]
-    TR6 --> TR7[Retrieve Relevant Records and Process Information]
-    TR7 --> TR8[Generate Report]
-    TR8 --> TR9[/Display Report/]
-    TR9 --> AD1
-
-    AD2 -->|2| R1[/RESTORATION AND MUSEUM MANAGEMENT<br/>1. Add Restoration Record<br/>2. View Restoration Records<br/>3. Update Restoration Record<br/>4. Manage Museum Records/]
-
-    R1 --> R2{Restoration Choice}
-
-    R2 -->|Add| R3[/Input Artifact ID/]
-    R3 --> R4[Search Artifact Record]
-    R4 --> R5{Record Exists?}
-    R5 -->|Yes| R6[/Input Activity, Date, Description and Current Condition/]
-    R6 --> R7[Validate Information]
-    R7 --> R8{Information Valid?}
-    R8 -->|Yes| R9[Save Restoration Record]
-    R8 -->|No| R10[/Display Invalid Information/]
-    R9 --> R11[/Display Restoration Success/]
-    R5 -->|No| R12[/Display Artifact Not Found/]
-    R10 --> AD1
-    R11 --> AD1
-    R12 --> AD1
-
-    R2 -->|View| R13[/Display All Restoration Records/]
-    R13 --> AD1
-
-    R2 -->|Update| R14[/Input Restoration Record ID and Search Record/]
-    R14 --> R15{Record Exists?}
-    R15 -->|Yes| R16[Update Restoration Information and Save Changes]
-    R15 -->|No| R17[/Display Record Not Found/]
-    R16 --> AD1
-    R17 --> AD1
-
-    R2 -->|Manage Museum Records| R18[/Input Artifact ID/]
-    R18 --> R19[Search Artifact Record]
-    R19 --> R20{Record Exists?}
-    R20 -->|Yes| R21[/Input Museum Information/]
-    R21 --> R22[Save Museum Record]
-    R22 --> R23[/Display Museum Record Success/]
-    R20 -->|No| R24[/Display Artifact Not Found/]
-    R23 --> AD1
-    R24 --> AD1
-
-    AD2 -->|3. Back| C
+    D -->|2. Admin Access| AD0[/Enter Admin Username and Password/]
+    AD0 --> AD1{Credentials Correct?}
+    AD1 -->|No| AD2[/Display Invalid Credentials/]
+    AD2 --> C
+    AD1 -->|Yes| AM
 
     D -->|3. Exit| X[/Display Exiting System/]
     X --> Z([END])
 
-    D -->|Invalid Role| INV[/Display Invalid Role Selection/]
-    INV --> C
+    D -->|Invalid Choice| IV[/Display Invalid Choice/]
+    IV --> C
 
-    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554,font-weight:bold;
+    subgraph USER["USER ACCESS"]
+        UM[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
+        UM --> UC{Select User Module}
+
+        UC -->|1| S1[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
+        S1 --> S2{Site Option}
+        S2 -->|1| S3[/Enter Site Information/]
+        S3 --> S4[Validate Information and Generate Site ID]
+        S4 --> S5{Valid Information?}
+        S5 -->|Yes| S6[Save Site Record]
+        S5 -->|No| S7[/Display Validation Error/]
+        S6 --> S1
+        S7 --> S1
+        S2 -->|2| S8[/Display All Site Records/]
+        S2 -->|3| S9[/Enter Site ID and Search/]
+        S9 --> S10{Site Found?}
+        S10 -->|Yes| S11[/Display Site Record/]
+        S10 -->|No| S12[/Display Site Not Found/]
+        S11 --> S1
+        S12 --> S1
+        S2 -->|4| S13[/Search Site to Update/]
+        S13 --> S14{Site Found?}
+        S14 -->|Yes| S15[Update and Save Site Information]
+        S14 -->|No| S16[/Display Site Not Found/]
+        S15 --> S1
+        S16 --> S1
+        S2 -->|5| S17[/Search Site to Delete/]
+        S17 --> S18{Site Found?}
+        S18 -->|Yes| S19[/Confirm Deletion/]
+        S18 -->|No| S20[/Display Site Not Found/]
+        S19 --> S21[Delete Site Record]
+        S21 --> S1
+        S20 --> S1
+        S8 --> S1
+        S2 -->|6| UM
+
+        UC -->|2| AR1[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register Artifact<br/>2. View Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
+        AR1 --> AR2{Artifact Option}
+        AR2 -->|1| AR3[/Enter Artifact Information and Site ID/]
+        AR3 --> AR4[Validate Information and Check Site]
+        AR4 --> AR5{Information Valid and Site Exists?}
+        AR5 -->|Yes| AR6[Generate Artifact ID and Save Record]
+        AR5 -->|No| AR7[/Display Validation Error/]
+        AR6 --> AR1
+        AR7 --> AR1
+        AR2 -->|2| AR8[/Display All Artifact Records/]
+        AR2 -->|3| AR9[/Enter Artifact ID and Search/]
+        AR9 --> AR10{Artifact Found?}
+        AR10 -->|Yes| AR11[/Display Artifact Record/]
+        AR10 -->|No| AR12[/Display Artifact Not Found/]
+        AR11 --> AR1
+        AR12 --> AR1
+        AR2 -->|4| AR13[/Search Artifact to Update/]
+        AR13 --> AR14{Artifact Found?}
+        AR14 -->|Yes| AR15[Update and Save Artifact Information]
+        AR14 -->|No| AR16[/Display Artifact Not Found/]
+        AR15 --> AR1
+        AR16 --> AR1
+        AR2 -->|5| AR17[/Search Artifact to Delete/]
+        AR17 --> AR18{Artifact Found?}
+        AR18 -->|Yes| AR19[/Confirm Deletion/]
+        AR18 -->|No| AR20[/Display Artifact Not Found/]
+        AR19 --> AR21[Delete Artifact Record]
+        AR21 --> AR1
+        AR20 --> AR1
+        AR8 --> AR1
+        AR2 -->|6| UM
+
+        UC -->|3| CL1[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
+        CL1 --> CL2{Classification Option}
+        CL2 -->|1| CL3[/Enter Artifact ID and Classification Details/]
+        CL3 --> CL4[Check Artifact and Validate Classification]
+        CL4 --> CL5{Valid Classification?}
+        CL5 -->|Yes| CL6[Save Classification Record]
+        CL5 -->|No| CL7[/Display Error/]
+        CL6 --> CL1
+        CL7 --> CL1
+        CL2 -->|2| CL8[/Display All Classifications/]
+        CL2 -->|3| CL9[/Search Classification/]
+        CL9 --> CL10{Record Found?}
+        CL10 -->|Yes| CL11[/Display Classification/]
+        CL10 -->|No| CL12[/Display Not Found/]
+        CL11 --> CL1
+        CL12 --> CL1
+        CL2 -->|4| CL13[/Search Classification to Update/]
+        CL13 --> CL14{Record Found?}
+        CL14 -->|Yes| CL15[Update and Save Classification]
+        CL14 -->|No| CL16[/Display Not Found/]
+        CL15 --> CL1
+        CL16 --> CL1
+        CL2 -->|5| CL17[/Search Classification to Delete/]
+        CL17 --> CL18{Record Found?}
+        CL18 -->|Yes| CL19[/Confirm Deletion/]
+        CL18 -->|No| CL20[/Display Not Found/]
+        CL19 --> CL21[Delete Classification Record]
+        CL21 --> CL1
+        CL20 --> CL1
+        CL8 --> CL1
+        CL2 -->|6| UM
+
+        UC -->|4| AG1[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
+        AG1 --> AG2{Age Estimation Option}
+        AG2 -->|1| AG3[/Enter Artifact Details/]
+        AG3 --> AG4[Process Details Using Predefined Historical Period Rules]
+        AG4 --> AG5{Can Age Be Estimated?}
+        AG5 -->|Yes| AG6[Calculate Estimated Age and Period]
+        AG5 -->|No| AG7[/Display Estimation Message/]
+        AG6 --> AG8[Save Age Estimation Record]
+        AG8 --> AG1
+        AG7 --> AG1
+        AG2 -->|2| AG9[/Display All Age Estimates/]
+        AG2 -->|3| AG10[/Search Age Estimate/]
+        AG10 --> AG11{Record Found?}
+        AG11 -->|Yes| AG12[/Display Age Estimate/]
+        AG11 -->|No| AG13[/Display Not Found/]
+        AG12 --> AG1
+        AG13 --> AG1
+        AG2 -->|4| AG14[/Search Age Estimate to Update/]
+        AG14 --> AG15{Record Found?}
+        AG15 -->|Yes| AG16[Update and Save Age Estimate]
+        AG15 -->|No| AG17[/Display Not Found/]
+        AG16 --> AG1
+        AG17 --> AG1
+        AG2 -->|5| AG18[/Search Age Estimate to Delete/]
+        AG18 --> AG19{Record Found?}
+        AG19 -->|Yes| AG20[/Confirm Deletion/]
+        AG19 -->|No| AG21[/Display Not Found/]
+        AG20 --> AG22[Delete Age Estimate Record]
+        AG22 --> AG1
+        AG21 --> AG1
+        AG9 --> AG1
+        AG2 -->|6| UM
+
+        UC -->|5| T1[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
+        T1 --> T2{Team Option}
+        T2 -->|1| T3[/Enter Member Information and Site ID/]
+        T3 --> T4[Validate Information and Check Site]
+        T4 --> T5{Valid Information and Site Exists?}
+        T5 -->|Yes| T6[Generate Member ID and Save Record]
+        T5 -->|No| T7[/Display Error/]
+        T6 --> T1
+        T7 --> T1
+        T2 -->|2| T8[/Display All Team Members/]
+        T2 -->|3| T9[/Search Team Member/]
+        T9 --> T10{Member Found?}
+        T10 -->|Yes| T11[/Display Team Member/]
+        T10 -->|No| T12[/Display Not Found/]
+        T11 --> T1
+        T12 --> T1
+        T2 -->|4| T13[/Search Team Member to Update/]
+        T13 --> T14{Member Found?}
+        T14 -->|Yes| T15[Update and Save Member Information]
+        T14 -->|No| T16[/Display Not Found/]
+        T15 --> T1
+        T16 --> T1
+        T2 -->|5| T17[/Search Team Member to Delete/]
+        T17 --> T18{Member Found?}
+        T18 -->|Yes| T19[/Confirm Deletion/]
+        T18 -->|No| T20[/Display Not Found/]
+        T19 --> T21[Delete Team Member Record]
+        T21 --> T1
+        T20 --> T1
+        T8 --> T1
+        T2 -->|6| UM
+
+        UC -->|6| P1[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
+        P1 --> P2{Preservation Option}
+        P2 -->|1| P3[/Enter Artifact ID and Preservation Details/]
+        P3 --> P4[Validate Details and Check Artifact]
+        P4 --> P5{Valid Information and Artifact Exists?}
+        P5 -->|Yes| P6[Save Preservation Record]
+        P5 -->|No| P7[/Display Error/]
+        P6 --> P1
+        P7 --> P1
+        P2 -->|2| P8[/Display All Preservation Records/]
+        P2 -->|3| P9[/Search Preservation Record/]
+        P9 --> P10{Record Found?}
+        P10 -->|Yes| P11[/Display Preservation Record/]
+        P10 -->|No| P12[/Display Not Found/]
+        P11 --> P1
+        P12 --> P1
+        P2 -->|4| P13[/Search Preservation Record to Update/]
+        P13 --> P14{Record Found?}
+        P14 -->|Yes| P15[Update and Save Preservation Record]
+        P14 -->|No| P16[/Display Not Found/]
+        P15 --> P1
+        P16 --> P1
+        P2 -->|5| P17[/Search Preservation Record to Delete/]
+        P17 --> P18{Record Found?}
+        P18 -->|Yes| P19[/Confirm Deletion/]
+        P18 -->|No| P20[/Display Not Found/]
+        P19 --> P21[Delete Preservation Record]
+        P21 --> P1
+        P20 --> P1
+        P8 --> P1
+        P2 -->|6| UM
+
+        UC -->|7. Log Out| C
+    end
+
+    subgraph ADMIN["ADMIN ACCESS"]
+        AM[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
+        AM --> AC{Admin Option}
+
+        AC -->|1| TR1[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
+        TR1 --> TR2{Tracking Option}
+        TR2 -->|1| TR3[/Display Excavation Site Records/]
+        TR2 -->|2| TR4[/Display Artifact Catalogue/]
+        TR2 -->|3| TR5[/Display Classification Records/]
+        TR2 -->|4| TR6[/Display Age Estimation Records/]
+        TR2 -->|5| TR7[/Display Preservation Records/]
+        TR3 --> TR1
+        TR4 --> TR1
+        TR5 --> TR1
+        TR6 --> TR1
+        TR7 --> TR1
+        TR2 -->|6| AM
+
+        AC -->|2| RP1[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+        RP1 --> RP2{Report Option}
+        RP2 -->|1| RP3[Generate System Summary]
+        RP2 -->|2| RP4[Generate Excavation Site Report]
+        RP2 -->|3| RP5[Generate Artifact Inventory Report]
+        RP2 -->|4| RP6[Generate Activity Report]
+        RP3 --> RP1
+        RP4 --> RP1
+        RP5 --> RP1
+        RP6 --> RP1
+        RP2 -->|5| AM
+
+        AC -->|3| R1[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+        R1 --> R2{Facility or Transfer Option}
+        R2 -->|1| R3[/Enter Facility or Museum Information/]
+        R3 --> R4[Validate and Save Facility Record]
+        R4 --> R1
+        R2 -->|2| R5[/Display All Facilities and Museums/]
+        R2 -->|3| R6[/Search Facility or Museum/]
+        R6 --> R7{Facility Found?}
+        R7 -->|Yes| R8[/Display Facility Record/]
+        R7 -->|No| R9[/Display Not Found/]
+        R8 --> R1
+        R9 --> R1
+        R2 -->|4| R10[/Search Facility to Update/]
+        R10 --> R11{Facility Found?}
+        R11 -->|Yes| R12[Update and Save Facility Information]
+        R11 -->|No| R13[/Display Not Found/]
+        R12 --> R1
+        R13 --> R1
+        R2 -->|5| R14[/Search Facility to Delete/]
+        R14 --> R15{Facility Found?}
+        R15 -->|Yes| R16[/Confirm Deletion/]
+        R15 -->|No| R17[/Display Not Found/]
+        R16 --> R18[Delete Facility Record]
+        R18 --> R1
+        R17 --> R1
+        R2 -->|6| R19[/Enter Artifact and Facility Transfer Details/]
+        R19 --> R20[Validate Transfer Information]
+        R20 --> R1
+        R2 -->|7| R21[/Display All Artifact Transfers/]
+        R2 -->|8| R22[/Search Artifact Transfer/]
+        R22 --> R23{Transfer Found?}
+        R23 -->|Yes| R24[/Display Transfer Record/]
+        R23 -->|No| R25[/Display Not Found/]
+        R24 --> R1
+        R25 --> R1
+        R5 --> R1
+        R21 --> R1
+        R2 -->|9| AM
+
+        AC -->|4. Log Out| C
+    end
+
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
     classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
     classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
     classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
 
     class A,Z terminal;
-    class D,U2,U5,U9,S2,S5,S12,S15,AR2,AR5,AR11,CL3,CL6,AG3,T2,T5,T11,T15,P2,P5,P8,AD2,TR2,R2,R5,R8,R15,R20 decision;
-    class B,U4,S4,S6,S13,S18,AR4,AR6,AR12,CL2,CL5,CL7,AG2,AG4,AG5,AG6,AG7,T4,T6,T12,T18,P4,P7,P9,TR4,TR7,TR8,R4,R7,R9,R16,R19,R22 process;
+    class D,U2,U5,AD1,UC,AC,S2,S5,S10,S14,S18,AR2,AR5,AR10,AR14,AR18,CL2,CL5,CL10,CL14,CL18,AG2,AG5,AG11,AG15,AG19,T2,T5,T10,T14,T18,P2,P5,P10,P14,P18,TR2,RP2,R2,R7,R11,R15,R23 decision;
 
 </pre>
+
+
 
 </div>
 
