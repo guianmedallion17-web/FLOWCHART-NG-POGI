@@ -108,16 +108,6 @@ button:disabled {
     text-align: center;
 }
 
-.diagram .mermaid .nodeLabel,
-.diagram .mermaid .edgeLabel {
-    line-height: 1.35;
-    white-space: normal;
-}
-
-.diagram .mermaid .nodeLabel br {
-    display: block;
-}
-
 .diagram svg {
     max-width: 100%;
     height: auto;
@@ -299,7 +289,7 @@ button:disabled {
     }
 }
 
-/* PAGE 9: center the wider left-to-right record flow */
+/* PAGE 9 LAYOUT */
 
 .page:nth-of-type(9) .diagram {
     align-items: center;
@@ -348,10 +338,10 @@ Management System for Archaeological Excavations
 <pre class="mermaid">
 flowchart TD
     A([START]) --> B[/Display System Title/]
-    B --> C[/MAIN MENU<br>1. User Access<br>2. Admin Access<br>3. Exit System/]
+    B --> C[/MAIN MENU&lt;br/&gt;1. User Access&lt;br/&gt;2. Admin Access&lt;br/&gt;3. Exit System/]
     C --> D{Main Menu Choice}
 
-    D -->|1| E[/USER ACCESS<br>1. Log In<br>2. Create Account<br>3. Back/]
+    D -->|1| E[/USER ACCESS&lt;br/&gt;1. Log In&lt;br/&gt;2. Create Account&lt;br/&gt;3. Back/]
     D -->|2| ADMIN[Admin Login]
     D -->|3| F[/Display Exit Message/]
     D -->|Invalid| G[/Display Invalid Choice/]
@@ -362,7 +352,7 @@ flowchart TD
     E --> I{User Access Choice}
     I -->|1| J[/Enter Username and Password/]
     J --> K{Credentials Valid?}
-    K -->|Yes| L[/USER MENU<br>1. Excavation Site Management<br>2. Artifact Discovery and Cataloguing<br>3. Artifact Classification<br>4. Artifact Age Estimation<br>5. Excavation Team Management<br>6. Preservation Management<br>7. Log Out/]
+    K -->|Yes| L[/USER MENU&lt;br/&gt;1. Excavation Site Management&lt;br/&gt;2. Artifact Discovery and Cataloguing&lt;br/&gt;3. Artifact Classification&lt;br/&gt;4. Artifact Age Estimation&lt;br/&gt;5. Excavation Team Management&lt;br/&gt;6. Preservation Management&lt;br/&gt;7. Log Out/]
     K -->|No| M[/Display Login Error/]
     M --> E
 
@@ -390,8 +380,14 @@ flowchart TD
     U -->|Invalid| AB[/Display Invalid Choice/]
     AB --> L
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,H terminal;
+    class ADMIN,O,Q,V,W,X,Y,Z,AA process;
     class D,I,K,P,U decision;
+    class B,C,E,F,G,J,L,M,N,R,S,T,AB io;
 </pre>
 </div>
 <div class="page-number">Page 1</div>
@@ -408,7 +404,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/EXCAVATION SITE MANAGEMENT<br>1. Register Site<br>2. View All Sites<br>3. Search Site<br>4. Update Site<br>5. Delete Site<br>6. Return to User Menu/]
+    A([START]) --> B[/EXCAVATION SITE MANAGEMENT&lt;br/&gt;1. Register Site&lt;br/&gt;2. View All Sites&lt;br/&gt;3. Search Site&lt;br/&gt;4. Update Site&lt;br/&gt;5. Delete Site&lt;br/&gt;6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Site Information/]
@@ -463,8 +459,14 @@ flowchart TD
     C -->|Invalid| AM[/Display Invalid Choice/]
     AM --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AL terminal;
+    class E,G,J,M,R,V,AA,AE,AI process;
     class C,F,N,S,W,AF,AH decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,AB,AC,X,AD,AG,AJ,AK,AM io;
 </pre>
 </div>
 <div class="page-number">Page 2</div>
@@ -481,7 +483,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/ARTIFACT MANAGEMENT<br>1. Register Artifact<br>2. View All Artifacts<br>3. Search Artifact<br>4. Update Artifact<br>5. Delete Artifact<br>6. Return to User Menu/]
+    A([START]) --> B[/ARTIFACT MANAGEMENT&lt;br/&gt;1. Register Artifact&lt;br/&gt;2. View All Artifacts&lt;br/&gt;3. Search Artifact&lt;br/&gt;4. Update Artifact&lt;br/&gt;5. Delete Artifact&lt;br/&gt;6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact Information/]
@@ -536,8 +538,14 @@ flowchart TD
     C -->|Invalid| AK[/Display Invalid Choice/]
     AK --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AJ terminal;
+    class E,G,J,M,R,V,X,AC,AG process;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
 </pre>
 </div>
 <div class="page-number">Page 3</div>
@@ -554,7 +562,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/CLASSIFICATION MANAGEMENT<br>1. Classify Artifact<br>2. View Classifications<br>3. Search Classification<br>4. Update Classification<br>5. Delete Classification<br>6. Return to User Menu/]
+    A([START]) --> B[/CLASSIFICATION MANAGEMENT&lt;br/&gt;1. Classify Artifact&lt;br/&gt;2. View Classifications&lt;br/&gt;3. Search Classification&lt;br/&gt;4. Update Classification&lt;br/&gt;5. Delete Classification&lt;br/&gt;6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact and Classification Information/]
@@ -609,8 +617,14 @@ flowchart TD
     C -->|Invalid| AK[/Display Invalid Choice/]
     AK --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AJ terminal;
+    class E,G,J,M,R,V,X,AC,AG process;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
 </pre>
 </div>
 <div class="page-number">Page 4</div>
@@ -627,10 +641,10 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/AGE ESTIMATION MENU<br>1. Estimate Artifact Age<br>2. View Estimates<br>3. Search Estimate<br>4. Update Estimate<br>5. Delete Estimate<br>6. Return to User Menu/]
+    A([START]) --> B[/AGE ESTIMATION MENU&lt;br/&gt;1. Estimate Artifact Age&lt;br/&gt;2. View Estimates&lt;br/&gt;3. Search Estimate&lt;br/&gt;4. Update Estimate&lt;br/&gt;5. Delete Estimate&lt;br/&gt;6. Return to User Menu/]
     B --> C{Choice}
 
-    C -->|1| D[/Choose Artifact Source<br>1. Registered Artifact<br>2. Unregistered Artifact/]
+    C -->|1| D[/Choose Artifact Source&lt;br/&gt;1. Registered Artifact&lt;br/&gt;2. Unregistered Artifact/]
     D --> E{Artifact Source?}
 
     E -->|Registered| F[/Enter Artifact ID/]
@@ -704,8 +718,14 @@ flowchart TD
     C -->|Invalid| AY[/Display Invalid Choice/]
     AY --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AX terminal;
+    class G,I,L,N,P,Q,S,U,X,AA,AF,AJ,AL,AQ,AU process;
     class C,E,H,M,R,AB,AG,AK,AR,AT decision;
+    class B,D,F,J,K,O,T,V,W,Y,Z,AC,AD,AE,AH,AI,AM,AN,AO,AP,AS,AV,AW,AY io;
 </pre>
 </div>
 <div class="page-number">Page 5</div>
@@ -722,7 +742,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/TEAM MANAGEMENT<br>1. Register Team Member<br>2. View Team Members<br>3. Search Team Member<br>4. Update Team Member<br>5. Delete Team Member<br>6. Return to User Menu/]
+    A([START]) --> B[/TEAM MANAGEMENT&lt;br/&gt;1. Register Team Member&lt;br/&gt;2. View Team Members&lt;br/&gt;3. Search Team Member&lt;br/&gt;4. Update Team Member&lt;br/&gt;5. Delete Team Member&lt;br/&gt;6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Team Member Information/]
@@ -777,8 +797,14 @@ flowchart TD
     C -->|Invalid| AK[/Display Invalid Choice/]
     AK --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AJ terminal;
+    class E,G,J,M,R,V,X,AC,AG process;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
 </pre>
 </div>
 <div class="page-number">Page 6</div>
@@ -795,7 +821,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/PRESERVATION MANAGEMENT<br>1. Add Record<br>2. View All Records<br>3. Search Record<br>4. Update Record<br>5. Delete Record<br>6. Return to User Menu/]
+    A([START]) --> B[/PRESERVATION MANAGEMENT&lt;br/&gt;1. Add Record&lt;br/&gt;2. View All Records&lt;br/&gt;3. Search Record&lt;br/&gt;4. Update Record&lt;br/&gt;5. Delete Record&lt;br/&gt;6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Preservation Information/]
@@ -850,8 +876,14 @@ flowchart TD
     C -->|Invalid| AK[/Display Invalid Choice/]
     AK --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AJ terminal;
+    class E,G,J,M,R,V,X,AC,AG process;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AK io;
 </pre>
 </div>
 <div class="page-number">Page 7</div>
@@ -871,7 +903,7 @@ flowchart TD
     A([START]) --> B[/Enter Admin Username and Password/]
     B --> C{Admin Credentials Correct?}
 
-    C -->|Yes| D[/ADMIN MENU<br>1. Tracking and Records<br>2. Reports<br>3. Restoration and Museum Management<br>4. Log Out/]
+    C -->|Yes| D[/ADMIN MENU&lt;br/&gt;1. Tracking and Records&lt;br/&gt;2. Reports&lt;br/&gt;3. Restoration and Museum Management&lt;br/&gt;4. Log Out/]
 
     C -->|No| E[/Display Invalid Credentials/]
     E --> F{Try Again?}
@@ -886,8 +918,14 @@ flowchart TD
     H -->|Invalid| L[/Display Invalid Choice/]
     L --> D
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,G terminal;
+    class I,J,K process;
     class C,F,H decision;
+    class B,D,E,L io;
 </pre>
 </div>
 <div class="page-number">Page 8</div>
@@ -903,9 +941,10 @@ flowchart TD
 
 <div class="diagram">
 <pre class="mermaid">
-%%{init: {'flowchart': {'nodeSpacing': 48, 'rankSpacing': 62, 'padding': 18}}}%%
+%%{init: {'flowchart': {'nodeSpacing': 42, 'rankSpacing': 58, 'padding': 16}}}%%
 flowchart LR
-    A([START]) --> B[/TRACKING AND RECORDS<br>1. Excavation Site Records<br>2. Artifact Records<br>3. Classification Records<br>4. Age Estimation Records<br>5. Preservation Records<br>6. Team Member Records<br>7. Artifact Transfer Records<br>8. Back to Admin Menu/]
+    A([START]) --> B[/TRACKING AND RECORDS&lt;br/&gt;1. Excavation Site Records&lt;br/&gt;2. Artifact Records&lt;br/&gt;3. Classification Records&lt;br/&gt;4. Age Estimation Records&lt;br/&gt;5. Preservation Records&lt;br/&gt;6. Team Member Records&lt;br/&gt;7. Artifact Transfer Records&lt;br/&gt;8. Back to Admin Menu/]
+
     B --> C{Choice}
 
     C -->|1| D[Retrieve Site Records]
@@ -916,7 +955,6 @@ flowchart LR
     C -->|6| I[Retrieve Team Member Records]
     C -->|7| J[Retrieve Artifact Transfer Records]
     C -->|8| K([RETURN TO ADMIN MENU])
-    C -->|Invalid| S[/Display Invalid Choice/]
 
     D --> L[/Display Site Records/]
     E --> M[/Display Artifact Records/]
@@ -933,10 +971,18 @@ flowchart LR
     P --> B
     Q --> B
     R --> B
+
+    C -->|Invalid| S[/Display Invalid Choice/]
     S --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,K terminal;
+    class D,E,F,G,H,I,J process;
     class C decision;
+    class B,L,M,N,O,P,Q,R,S io;
 </pre>
 </div>
 <div class="page-number">Page 9</div>
@@ -953,7 +999,7 @@ flowchart LR
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/REPORTS<br>1. System Summary Report<br>2. Excavation Site Report<br>3. Artifact Inventory Report<br>4. Activity Report<br>5. Return to Admin Menu/]
+    A([START]) --> B[/REPORTS&lt;br/&gt;1. System Summary Report&lt;br/&gt;2. Excavation Site Report&lt;br/&gt;3. Artifact Inventory Report&lt;br/&gt;4. Activity Report&lt;br/&gt;5. Return to Admin Menu/]
     B --> C{Report Choice}
 
     C -->|1| D[Generate System Summary]
@@ -977,8 +1023,14 @@ flowchart TD
     C -->|Invalid| M[/Display Invalid Choice/]
     M --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,L terminal;
+    class D,F,H,J process;
     class C decision;
+    class B,E,G,I,K,M io;
 </pre>
 </div>
 <div class="page-number">Page 10</div>
@@ -995,7 +1047,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT<br>1. Register Facility<br>2. View All Facilities<br>3. Search Facility<br>4. Update Facility<br>5. Delete Facility<br>6. Artifact Transfers<br>7. Return to Admin Menu/]
+    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT&lt;br/&gt;1. Register Facility&lt;br/&gt;2. View All Facilities&lt;br/&gt;3. Search Facility&lt;br/&gt;4. Update Facility&lt;br/&gt;5. Delete Facility&lt;br/&gt;6. Artifact Transfers&lt;br/&gt;7. Return to Admin Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Facility Information/]
@@ -1051,8 +1103,14 @@ flowchart TD
     C -->|Invalid| AL[/Display Invalid Choice/]
     AL --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,AK terminal;
+    class E,G,J,M,R,V,X,AC,AG,AJ process;
     class C,F,N,S,W,AD,AF decision;
+    class B,D,H,I,K,L,O,P,Q,T,U,Y,Z,AA,AB,AE,AH,AI,AL io;
 </pre>
 </div>
 <div class="page-number">Page 11</div>
@@ -1069,7 +1127,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT<br>1. Record Transfer<br>2. View All Transfers<br>3. Search Transfer<br>4. Return to Facility Menu/]
+    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT&lt;br/&gt;1. Record Transfer&lt;br/&gt;2. View All Transfers&lt;br/&gt;3. Search Transfer&lt;br/&gt;4. Return to Facility Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact and Transfer Information/]
@@ -1108,8 +1166,14 @@ flowchart TD
     C -->|Invalid| X[/Display Invalid Choice/]
     X --> B
 
+    classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554;
+    classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
     class A,W terminal;
+    class E,H,K,N,P,S process;
     class C,F,I,L,T decision;
+    class B,D,G,J,M,O,Q,R,U,V,X io;
 </pre>
 </div>
 <div class="page-number">Page 12</div>
