@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,6 +106,16 @@ button:disabled {
 .diagram .mermaid {
     width: 100%;
     text-align: center;
+}
+
+.diagram .mermaid .nodeLabel,
+.diagram .mermaid .edgeLabel {
+    line-height: 1.35;
+    white-space: normal;
+}
+
+.diagram .mermaid .nodeLabel br {
+    display: block;
 }
 
 .diagram svg {
@@ -289,6 +298,23 @@ button:disabled {
         padding-top: 5px;
     }
 }
+
+/* PAGE 9: center the wider left-to-right record flow */
+
+.page:nth-of-type(9) .diagram {
+    align-items: center;
+}
+
+.page:nth-of-type(9) .diagram .mermaid {
+    width: 100%;
+}
+
+.page:nth-of-type(9) .diagram svg {
+    max-width: 100%;
+    max-height: 9.3in;
+    height: auto;
+}
+
 </style>
 </head>
 
@@ -322,10 +348,10 @@ Management System for Archaeological Excavations
 <pre class="mermaid">
 flowchart TD
     A([START]) --> B[/Display System Title/]
-    B --> C[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+    B --> C[/MAIN MENU<br>1. User Access<br>2. Admin Access<br>3. Exit System/]
     C --> D{Main Menu Choice}
 
-    D -->|1| E[/USER ACCESS<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+    D -->|1| E[/USER ACCESS<br>1. Log In<br>2. Create Account<br>3. Back/]
     D -->|2| ADMIN[Admin Login]
     D -->|3| F[/Display Exit Message/]
     D -->|Invalid| G[/Display Invalid Choice/]
@@ -336,7 +362,7 @@ flowchart TD
     E --> I{User Access Choice}
     I -->|1| J[/Enter Username and Password/]
     J --> K{Credentials Valid?}
-    K -->|Yes| L[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
+    K -->|Yes| L[/USER MENU<br>1. Excavation Site Management<br>2. Artifact Discovery and Cataloguing<br>3. Artifact Classification<br>4. Artifact Age Estimation<br>5. Excavation Team Management<br>6. Preservation Management<br>7. Log Out/]
     K -->|No| M[/Display Login Error/]
     M --> E
 
@@ -382,7 +408,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
+    A([START]) --> B[/EXCAVATION SITE MANAGEMENT<br>1. Register Site<br>2. View All Sites<br>3. Search Site<br>4. Update Site<br>5. Delete Site<br>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Site Information/]
@@ -455,7 +481,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/ARTIFACT MANAGEMENT<br/>1. Register Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
+    A([START]) --> B[/ARTIFACT MANAGEMENT<br>1. Register Artifact<br>2. View All Artifacts<br>3. Search Artifact<br>4. Update Artifact<br>5. Delete Artifact<br>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact Information/]
@@ -528,7 +554,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/CLASSIFICATION MANAGEMENT<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
+    A([START]) --> B[/CLASSIFICATION MANAGEMENT<br>1. Classify Artifact<br>2. View Classifications<br>3. Search Classification<br>4. Update Classification<br>5. Delete Classification<br>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact and Classification Information/]
@@ -601,10 +627,10 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/AGE ESTIMATION MENU<br/>1. Estimate Artifact Age<br/>2. View Estimates<br/>3. Search Estimate<br/>4. Update Estimate<br/>5. Delete Estimate<br/>6. Return to User Menu/]
+    A([START]) --> B[/AGE ESTIMATION MENU<br>1. Estimate Artifact Age<br>2. View Estimates<br>3. Search Estimate<br>4. Update Estimate<br>5. Delete Estimate<br>6. Return to User Menu/]
     B --> C{Choice}
 
-    C -->|1| D[/Choose Artifact Source<br/>1. Registered Artifact<br/>2. Unregistered Artifact/]
+    C -->|1| D[/Choose Artifact Source<br>1. Registered Artifact<br>2. Unregistered Artifact/]
     D --> E{Artifact Source?}
 
     E -->|Registered| F[/Enter Artifact ID/]
@@ -696,7 +722,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
+    A([START]) --> B[/TEAM MANAGEMENT<br>1. Register Team Member<br>2. View Team Members<br>3. Search Team Member<br>4. Update Team Member<br>5. Delete Team Member<br>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Team Member Information/]
@@ -769,7 +795,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/PRESERVATION MANAGEMENT<br/>1. Add Record<br/>2. View All Records<br/>3. Search Record<br/>4. Update Record<br/>5. Delete Record<br/>6. Return to User Menu/]
+    A([START]) --> B[/PRESERVATION MANAGEMENT<br>1. Add Record<br>2. View All Records<br>3. Search Record<br>4. Update Record<br>5. Delete Record<br>6. Return to User Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Preservation Information/]
@@ -845,7 +871,7 @@ flowchart TD
     A([START]) --> B[/Enter Admin Username and Password/]
     B --> C{Admin Credentials Correct?}
 
-    C -->|Yes| D[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
+    C -->|Yes| D[/ADMIN MENU<br>1. Tracking and Records<br>2. Reports<br>3. Restoration and Museum Management<br>4. Log Out/]
 
     C -->|No| E[/Display Invalid Credentials/]
     E --> F{Try Again?}
@@ -877,9 +903,9 @@ flowchart TD
 
 <div class="diagram">
 <pre class="mermaid">
-flowchart TD
-    A([START]) --> B[/TRACKING AND RECORDS<br/>1. Excavation Site Records<br/>2. Artifact Records<br/>3. Classification Records<br/>4. Age Estimation Records<br/>5. Preservation Records<br/>6. Team Member Records<br/>7. Artifact Transfer Records<br/>8. Back to Admin Menu/]
-
+%%{init: {'flowchart': {'nodeSpacing': 48, 'rankSpacing': 62, 'padding': 18}}}%%
+flowchart LR
+    A([START]) --> B[/TRACKING AND RECORDS<br>1. Excavation Site Records<br>2. Artifact Records<br>3. Classification Records<br>4. Age Estimation Records<br>5. Preservation Records<br>6. Team Member Records<br>7. Artifact Transfer Records<br>8. Back to Admin Menu/]
     B --> C{Choice}
 
     C -->|1| D[Retrieve Site Records]
@@ -890,6 +916,7 @@ flowchart TD
     C -->|6| I[Retrieve Team Member Records]
     C -->|7| J[Retrieve Artifact Transfer Records]
     C -->|8| K([RETURN TO ADMIN MENU])
+    C -->|Invalid| S[/Display Invalid Choice/]
 
     D --> L[/Display Site Records/]
     E --> M[/Display Artifact Records/]
@@ -906,8 +933,6 @@ flowchart TD
     P --> B
     Q --> B
     R --> B
-
-    C -->|Invalid| S[/Display Invalid Choice/]
     S --> B
 
     class A,K terminal;
@@ -928,7 +953,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+    A([START]) --> B[/REPORTS<br>1. System Summary Report<br>2. Excavation Site Report<br>3. Artifact Inventory Report<br>4. Activity Report<br>5. Return to Admin Menu/]
     B --> C{Report Choice}
 
     C -->|1| D[Generate System Summary]
@@ -970,7 +995,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT<br/>1. Register Facility<br/>2. View All Facilities<br/>3. Search Facility<br/>4. Update Facility<br/>5. Delete Facility<br/>6. Artifact Transfers<br/>7. Return to Admin Menu/]
+    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT<br>1. Register Facility<br>2. View All Facilities<br>3. Search Facility<br>4. Update Facility<br>5. Delete Facility<br>6. Artifact Transfers<br>7. Return to Admin Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Facility Information/]
@@ -1044,7 +1069,7 @@ flowchart TD
 <div class="diagram">
 <pre class="mermaid">
 flowchart TD
-    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT<br/>1. Record Transfer<br/>2. View All Transfers<br/>3. Search Transfer<br/>4. Return to Facility Menu/]
+    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT<br>1. Record Transfer<br>2. View All Transfers<br>3. Search Transfer<br>4. Return to Facility Menu/]
     B --> C{Choice}
 
     C -->|1| D[/Enter Artifact and Transfer Information/]
