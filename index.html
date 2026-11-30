@@ -24,14 +24,14 @@ body {
 h1 {
     text-align: center;
     color: #172554;
-    font-size: 26px;
+    font-size: 28px;
     margin-bottom: 5px;
 }
 
 .subtitle {
     text-align: center;
     color: #475569;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
 }
 
@@ -44,11 +44,12 @@ h1 {
 }
 
 button {
-    padding: 11px 17px;
+    padding: 12px 20px;
     border: none;
     border-radius: 6px;
     background: #1e40af;
     color: white;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -69,28 +70,60 @@ button:hover {
 
 .page-heading {
     text-align: center;
-    font-size: 18px;
+    font-size: 21px;
     font-weight: bold;
     color: #172554;
-    margin-bottom: 5px;
+    margin-bottom: 7px;
 }
 
 .page-description {
     text-align: center;
-    font-size: 11px;
+    font-size: 13px;
     color: #64748b;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+    line-height: 1.5;
 }
 
 .mermaid {
     display: flex;
     justify-content: center;
+    align-items: flex-start;
     width: 100%;
 }
 
 .mermaid svg {
-    max-width: 100%;
-    height: auto;
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Larger text and more room inside every shape */
+
+.mermaid .nodeLabel,
+.mermaid .edgeLabel {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+}
+
+.mermaid .label foreignObject {
+    overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle,
+.mermaid .node ellipse {
+    stroke-width: 2px;
+}
+
+.mermaid .edgePath path {
+    stroke-width: 2px;
+}
+
+.mermaid .edgeLabel {
+    background: white;
+    font-weight: bold;
 }
 
 .note {
@@ -108,10 +141,11 @@ button:hover {
 @media print {
     @page {
         size: letter portrait;
-        margin: 0.3in;
+        margin: 0.25in;
     }
 
-    html, body {
+    html,
+    body {
         margin: 0;
         padding: 0;
         width: 100%;
@@ -119,13 +153,13 @@ button:hover {
     }
 
     h1 {
-        font-size: 14pt;
+        font-size: 16pt;
         margin: 0 0 3pt;
     }
 
     .subtitle {
-        font-size: 8pt;
-        margin: 0 0 8pt;
+        font-size: 9pt;
+        margin: 0 0 7pt;
     }
 
     .toolbar,
@@ -135,10 +169,10 @@ button:hover {
 
     .page {
         width: 100%;
-        height: 10.35in;
+        height: 10.45in;
         min-height: 0;
         margin: 0;
-        padding: 0.05in;
+        padding: 0.04in;
         box-shadow: none;
         border: none;
         overflow: hidden;
@@ -153,28 +187,33 @@ button:hover {
     }
 
     .page-heading {
-        font-size: 12pt;
-        margin-bottom: 3pt;
+        font-size: 14pt;
+        margin-bottom: 4pt;
     }
 
     .page-description {
-        font-size: 7.5pt;
-        margin-bottom: 8pt;
+        font-size: 8.5pt;
+        margin-bottom: 9pt;
     }
 
     .mermaid {
+        width: 100%;
         display: flex;
         justify-content: center;
         align-items: flex-start;
-        width: 100%;
     }
 
     .mermaid svg {
         display: block;
-        width: auto !important;
+        width: 100% !important;
         height: auto !important;
         max-width: 100% !important;
-        max-height: 9.65in !important;
+        max-height: 9.75in !important;
+    }
+
+    .mermaid .nodeLabel,
+    .mermaid .edgeLabel {
+        font-size: 18px !important;
     }
 }
 </style>
@@ -224,8 +263,6 @@ MAIN_CHOICE -->|Invalid| MAIN_ERROR[/Display Invalid Choice/]
 MAIN_ERROR --> MAIN
 EXIT --> END([END])
 
-%% USER ACCOUNT
-
 ACCOUNT[/USER ACCOUNT<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
 
 ACCOUNT --> ACCOUNT_CHOICE{Account Choice}
@@ -256,8 +293,6 @@ REGISTER_SAVE --> REGISTER_RESULT[/Display Registration Result/]
 
 REGISTER_RESULT --> ACCOUNT
 
-%% USER MENU
-
 USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
 
 USER_MENU --> USER_CHOICE{User Menu Choice}
@@ -272,8 +307,6 @@ USER_CHOICE -->|7. Log Out| ACCOUNT
 USER_CHOICE -->|Invalid| USER_ERROR[/Display Invalid Choice/]
 
 USER_ERROR --> USER_MENU
-
-%% EXCAVATION SITE MANAGEMENT
 
 SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to User Menu/]
 
@@ -294,8 +327,6 @@ SITE_UPDATE --> SITE_MENU
 SITE_DELETE --> SITE_MENU
 SITE_ERROR --> SITE_MENU
 
-%% ARTIFACT DISCOVERY AND CATALOGUING
-
 ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to User Menu/]
 
 ART_MENU --> ART_CHOICE{Artifact Choice}
@@ -315,24 +346,18 @@ ART_UPDATE --> ART_MENU
 ART_DELETE --> ART_MENU
 ART_ERROR --> ART_MENU
 
-%% CONNECTORS FROM OTHER PAGES
-
 B3((B3)) --> USER_MENU
 B4((B4)) --> USER_MENU
 B5((B5)) --> USER_MENU
 B6((B6)) --> USER_MENU
 
-%% ADMIN CONNECTORS
-
 D((D)) --> MAIN
 
-%% STYLING
-
 classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:2.5px,color:#581c87;
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
 class START,END terminal;
 class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE,SITE_CHOICE,ART_CHOICE decision;
@@ -357,8 +382,6 @@ Artifact classification, age estimation, excavation team, and preservation manag
 <pre class="mermaid">
 flowchart TD
 
-%% CLASSIFICATION
-
 A3((A3)) --> CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View All Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
 
 CLASS_MENU --> CLASS_CHOICE{Classification Choice}
@@ -378,8 +401,6 @@ CLASS_UPDATE --> CLASS_MENU
 CLASS_DELETE --> CLASS_MENU
 CLASS_ERROR --> CLASS_MENU
 
-%% AGE ESTIMATION
-
 A4((A4)) --> AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
 
 AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
@@ -392,8 +413,6 @@ AGE_CHOICE -->|5| AGE_DELETE[Delete Age Estimate]
 AGE_CHOICE -->|6| B4((B4))
 AGE_CHOICE -->|Invalid| AGE_ERROR[/Display Invalid Choice/]
 
-%% REGISTERED ARTIFACT
-
 AGE_TYPE -->|Registered| AGE_ID[/Enter Registered Artifact ID/]
 
 AGE_ID --> ID_CHECK{Artifact ID Found?}
@@ -404,11 +423,7 @@ ID_CHECK -->|No| ID_NOT_FOUND[/Display Artifact Not Found/]
 
 ID_NOT_FOUND --> AGE_TYPE
 
-%% UNREGISTERED ARTIFACT
-
 AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
-
-%% AUTOMATIC ESTIMATION
 
 GET_ARTIFACT --> AGE_PROCESS
 NEW_ARTIFACT --> AGE_PROCESS
@@ -429,8 +444,6 @@ AGE_UPDATE --> AGE_MENU
 AGE_DELETE --> AGE_MENU
 AGE_ERROR --> AGE_MENU
 
-%% EXCAVATION TEAM MANAGEMENT
-
 A5((A5)) --> TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
 
 TEAM_MENU --> TEAM_CHOICE{Team Choice}
@@ -449,8 +462,6 @@ TEAM_SEARCH --> TEAM_MENU
 TEAM_UPDATE --> TEAM_MENU
 TEAM_DELETE --> TEAM_MENU
 TEAM_ERROR --> TEAM_MENU
-
-%% PRESERVATION MANAGEMENT
 
 A6((A6)) --> PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
 
@@ -471,12 +482,10 @@ PRES_UPDATE --> PRES_MENU
 PRES_DELETE --> PRES_MENU
 PRES_ERROR --> PRES_MENU
 
-%% STYLING
-
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:2.5px,color:#581c87;
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
 class CLASS_CHOICE,AGE_CHOICE,AGE_TYPE,ID_CHECK,TEAM_CHOICE,PRES_CHOICE decision;
 class A3,A4,A5,A6,B3,B4,B5,B6 connector;
@@ -500,8 +509,6 @@ Administrative login, tracking and records, reports, restoration, and museum man
 <pre class="mermaid">
 flowchart TD
 
-%% ADMIN LOGIN
-
 C((C)) --> ADMIN_LOGIN[/Enter Admin Username and Password/]
 
 ADMIN_LOGIN --> ADMIN_CHECK{Admin Credentials Correct?}
@@ -510,8 +517,6 @@ ADMIN_CHECK -->|Yes| ADMIN_MENU
 ADMIN_CHECK -->|No| ADMIN_ERROR[/Display Invalid Admin Credentials/]
 
 ADMIN_ERROR --> D((D))
-
-%% ADMIN MENU
 
 ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
 
@@ -525,8 +530,6 @@ ADMIN_CHOICE -->|Invalid| ADMIN_MENU_ERROR[/Display Invalid Choice/]
 
 ADMIN_MENU_ERROR --> ADMIN_MENU
 LOGOUT --> D((D))
-
-%% TRACKING AND RECORDS
 
 TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
 
@@ -547,8 +550,6 @@ TRACK_AGE --> TRACK_MENU
 TRACK_PRES --> TRACK_MENU
 TRACK_ERROR --> TRACK_MENU
 
-%% REPORTS
-
 REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
 
 REPORT_MENU --> REPORT_CHOICE{Report Choice}
@@ -566,8 +567,6 @@ REPORT_ARTIFACTS --> REPORT_MENU
 REPORT_ACTIVITY --> REPORT_MENU
 REPORT_ERROR --> REPORT_MENU
 
-%% RESTORATION AND MUSEUM MANAGEMENT
-
 RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
 
 RESTORE_MENU --> RESTORE_CHOICE{Restoration Choice}
@@ -583,8 +582,6 @@ RESTORE_CHOICE -->|8| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
 RESTORE_CHOICE -->|9| ADMIN_MENU
 RESTORE_CHOICE -->|Invalid| RESTORE_ERROR[/Display Invalid Choice/]
 
-%% FACILITY SEARCH
-
 FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
 
 FAC_FOUND -->|Yes| FAC_DISPLAY[/Display Facility Information/]
@@ -592,8 +589,6 @@ FAC_FOUND -->|No| FAC_NOT_FOUND[/Display Record Not Found/]
 
 FAC_DISPLAY --> RESTORE_MENU
 FAC_NOT_FOUND --> RESTORE_MENU
-
-%% FACILITY UPDATE
 
 FAC_UPDATE_SEARCH --> FAC_UPDATE_FOUND{Facility Record Found?}
 
@@ -604,8 +599,6 @@ FAC_UPDATE_INPUT --> FAC_UPDATE_SAVE[Save Updated Facility Information]
 
 FAC_UPDATE_SAVE --> RESTORE_MENU
 FAC_UPDATE_ERROR --> RESTORE_MENU
-
-%% FACILITY DELETE
 
 FAC_DELETE_SEARCH --> FAC_DELETE_FOUND{Facility Record Found?}
 
@@ -620,8 +613,6 @@ FAC_DELETE --> FAC_DELETE_RESULT[/Display Deletion Result/]
 FAC_DELETE_RESULT --> RESTORE_MENU
 FAC_DELETE_ERROR --> RESTORE_MENU
 
-%% ARTIFACT TRANSFER SEARCH
-
 TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
 
 TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
@@ -630,20 +621,16 @@ TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
 TRANSFER_DISPLAY --> RESTORE_MENU
 TRANSFER_NOT_FOUND --> RESTORE_MENU
 
-%% OTHER ACTIONS
-
 FAC_REGISTER --> RESTORE_MENU
 FAC_VIEW --> RESTORE_MENU
 TRANSFER_ADD --> RESTORE_MENU
 TRANSFER_VIEW --> RESTORE_MENU
 RESTORE_ERROR --> RESTORE_MENU
 
-%% STYLING
-
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:2.5px,color:#581c87;
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
 class ADMIN_CHECK,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
 class C,D connector;
@@ -675,19 +662,23 @@ mermaid.initialize({
     flowchart: {
         htmlLabels: true,
         curve: "linear",
-        nodeSpacing: 22,
-        rankSpacing: 28,
+        nodeSpacing: 38,
+        rankSpacing: 48,
+        padding: 20,
         useMaxWidth: true
     },
 
     themeVariables: {
         fontFamily: "Arial",
-        fontSize: "15px",
+        fontSize: "18px",
         primaryColor: "#e0f2fe",
         primaryBorderColor: "#0284c7",
         lineColor: "#475569",
         secondaryColor: "#fef3c7",
-        tertiaryColor: "#dcfce7"
+        tertiaryColor: "#dcfce7",
+        nodeBorder: "#0284c7",
+        clusterBkg: "#ffffff",
+        clusterBorder: "#94a3b8"
     }
 });
 </script>
