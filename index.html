@@ -38,13 +38,11 @@ h1 {
 .toolbar {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
     margin: 22px auto;
 }
 
 button {
-    padding: 12px 20px;
+    padding: 12px 22px;
     border: none;
     border-radius: 6px;
     background: #1e40af;
@@ -60,8 +58,8 @@ button:hover {
 
 .page {
     background: white;
-    width: 8.5in;
-    min-height: 11in;
+    width: 11in;
+    min-height: 8.5in;
     margin: 25px auto;
     padding: 0.35in;
     box-shadow: 0 2px 12px #94a3b8;
@@ -70,24 +68,49 @@ button:hover {
 
 .page-heading {
     text-align: center;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: bold;
     color: #172554;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
 }
 
 .page-description {
     text-align: center;
     font-size: 13px;
     color: #64748b;
-    margin-bottom: 20px;
-    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.diagram-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.diagram-full {
+    width: 100%;
+}
+
+.diagram-panel {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.panel-heading {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 10px;
 }
 
 .mermaid {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
     width: 100%;
 }
 
@@ -98,16 +121,14 @@ button:hover {
     height: auto !important;
 }
 
-/* Larger text and more room inside every shape */
-
 .mermaid .nodeLabel,
 .mermaid .edgeLabel {
     font-size: 18px !important;
     line-height: 1.4 !important;
 }
 
-.mermaid .label foreignObject {
-    overflow: visible;
+.mermaid .edgeLabel {
+    font-weight: bold;
 }
 
 .mermaid .node rect,
@@ -121,13 +142,8 @@ button:hover {
     stroke-width: 2px;
 }
 
-.mermaid .edgeLabel {
-    background: white;
-    font-weight: bold;
-}
-
 .note {
-    max-width: 900px;
+    max-width: 1100px;
     margin: 25px auto;
     padding: 15px;
     background: white;
@@ -136,11 +152,11 @@ button:hover {
     line-height: 1.7;
 }
 
-/* PRINT SETTINGS */
+/* PRINT */
 
 @media print {
     @page {
-        size: letter portrait;
+        size: letter landscape;
         margin: 0.25in;
     }
 
@@ -153,13 +169,13 @@ button:hover {
     }
 
     h1 {
-        font-size: 16pt;
+        font-size: 15pt;
         margin: 0 0 3pt;
     }
 
     .subtitle {
-        font-size: 9pt;
-        margin: 0 0 7pt;
+        font-size: 8pt;
+        margin: 0 0 6pt;
     }
 
     .toolbar,
@@ -169,7 +185,7 @@ button:hover {
 
     .page {
         width: 100%;
-        height: 10.45in;
+        height: 7.95in;
         min-height: 0;
         margin: 0;
         padding: 0.04in;
@@ -188,32 +204,54 @@ button:hover {
 
     .page-heading {
         font-size: 14pt;
-        margin-bottom: 4pt;
+        margin-bottom: 3pt;
     }
 
     .page-description {
-        font-size: 8.5pt;
-        margin-bottom: 9pt;
+        font-size: 8pt;
+        margin-bottom: 8pt;
+    }
+
+    .diagram-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12pt;
+        align-items: start;
+    }
+
+    .diagram-panel {
+        padding: 5pt;
+        border: 0.7pt solid #cbd5e1;
+        border-radius: 5pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .panel-heading {
+        font-size: 10pt;
+        margin-bottom: 5pt;
     }
 
     .mermaid {
-        width: 100%;
         display: flex;
         justify-content: center;
-        align-items: flex-start;
+        width: 100%;
     }
 
     .mermaid svg {
         display: block;
         width: 100% !important;
-        height: auto !important;
         max-width: 100% !important;
-        max-height: 9.75in !important;
+        height: auto !important;
     }
 
     .mermaid .nodeLabel,
     .mermaid .edgeLabel {
         font-size: 18px !important;
+    }
+
+    .diagram-full .mermaid svg {
+        max-height: 6.95in;
     }
 }
 </style>
@@ -233,19 +271,20 @@ Management System for Archaeological Excavations
 </div>
 
 <!-- ================================================== -->
-<!-- PAGE 1: MAIN MENU AND FIRST USER FUNCTIONS         -->
+<!-- PAGE 1: MAIN MENU AND USER ACCESS                  -->
 <!-- ================================================== -->
 
-<section class="page" id="page1">
+<section class="page">
 
 <div class="page-heading">
 PAGE 1 - MAIN MENU AND USER ACCESS
 </div>
 
 <div class="page-description">
-System entry, account access, excavation site management, and artifact cataloguing
+System entry, account access, login, registration, and user menu
 </div>
 
+<div class="diagram-full">
 <pre class="mermaid">
 flowchart TD
 
@@ -297,8 +336,8 @@ USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery
 
 USER_MENU --> USER_CHOICE{User Menu Choice}
 
-USER_CHOICE -->|1| SITE_MENU
-USER_CHOICE -->|2| ART_MENU
+USER_CHOICE -->|1| A1((A1))
+USER_CHOICE -->|2| A2((A2))
 USER_CHOICE -->|3| A3((A3))
 USER_CHOICE -->|4| A4((A4))
 USER_CHOICE -->|5| A5((A5))
@@ -308,44 +347,8 @@ USER_CHOICE -->|Invalid| USER_ERROR[/Display Invalid Choice/]
 
 USER_ERROR --> USER_MENU
 
-SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to User Menu/]
-
-SITE_MENU --> SITE_CHOICE{Site Choice}
-
-SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
-SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
-SITE_CHOICE -->|3| SITE_SEARCH[Search Excavation Site]
-SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
-SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
-SITE_CHOICE -->|6| USER_MENU
-SITE_CHOICE -->|Invalid| SITE_ERROR[/Display Invalid Choice/]
-
-SITE_REGISTER --> SITE_MENU
-SITE_VIEW --> SITE_MENU
-SITE_SEARCH --> SITE_MENU
-SITE_UPDATE --> SITE_MENU
-SITE_DELETE --> SITE_MENU
-SITE_ERROR --> SITE_MENU
-
-ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to User Menu/]
-
-ART_MENU --> ART_CHOICE{Artifact Choice}
-
-ART_CHOICE -->|1| ART_REGISTER[Register New Artifact]
-ART_CHOICE -->|2| ART_VIEW[View All Artifacts]
-ART_CHOICE -->|3| ART_SEARCH[Search Artifact]
-ART_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
-ART_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
-ART_CHOICE -->|6| USER_MENU
-ART_CHOICE -->|Invalid| ART_ERROR[/Display Invalid Choice/]
-
-ART_REGISTER --> ART_MENU
-ART_VIEW --> ART_MENU
-ART_SEARCH --> ART_MENU
-ART_UPDATE --> ART_MENU
-ART_DELETE --> ART_MENU
-ART_ERROR --> ART_MENU
-
+B1((B1)) --> USER_MENU
+B2((B2)) --> USER_MENU
 B3((B3)) --> USER_MENU
 B4((B4)) --> USER_MENU
 B5((B5)) --> USER_MENU
@@ -360,24 +363,119 @@ classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
 classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
 class START,END terminal;
-class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE,SITE_CHOICE,ART_CHOICE decision;
-class C,D,A3,A4,A5,A6,B3,B4,B5,B6 connector;
+class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE decision;
+class C,D,A1,A2,A3,A4,A5,A6,B1,B2,B3,B4,B5,B6 connector;
 </pre>
+</div>
 </section>
 
 <!-- ================================================== -->
-<!-- PAGE 2: REMAINING USER FUNCTIONS                   -->
+<!-- PAGE 2: EXCAVATION SITES AND ARTIFACT CATALOGUING  -->
 <!-- ================================================== -->
 
-<section class="page" id="page2">
+<section class="page">
 
 <div class="page-heading">
-PAGE 2 - REMAINING USER FUNCTIONS
+PAGE 2 - EXCAVATION SITE AND ARTIFACT MANAGEMENT
 </div>
 
 <div class="page-description">
-Artifact classification, age estimation, excavation team, and preservation management
+User functions for managing excavation sites and discovered artifacts
 </div>
+
+<div class="diagram-grid">
+
+<div class="diagram-panel">
+<div class="panel-heading">EXCAVATION SITE MANAGEMENT</div>
+
+<pre class="mermaid">
+flowchart TD
+
+A1((A1)) --> SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to User Menu/]
+
+SITE_MENU --> SITE_CHOICE{Site Choice}
+
+SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
+SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
+SITE_CHOICE -->|3| SITE_SEARCH[Search Excavation Site]
+SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
+SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
+SITE_CHOICE -->|6| B1((B1))
+SITE_CHOICE -->|Invalid| SITE_ERROR[/Display Invalid Choice/]
+
+SITE_REGISTER --> SITE_MENU
+SITE_VIEW --> SITE_MENU
+SITE_SEARCH --> SITE_MENU
+SITE_UPDATE --> SITE_MENU
+SITE_DELETE --> SITE_MENU
+SITE_ERROR --> SITE_MENU
+
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class SITE_CHOICE decision;
+class A1,B1 connector;
+</pre>
+</div>
+
+<div class="diagram-panel">
+<div class="panel-heading">ARTIFACT DISCOVERY AND CATALOGUING</div>
+
+<pre class="mermaid">
+flowchart TD
+
+A2((A2)) --> ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to User Menu/]
+
+ART_MENU --> ART_CHOICE{Artifact Choice}
+
+ART_CHOICE -->|1| ART_REGISTER[Register New Artifact]
+ART_CHOICE -->|2| ART_VIEW[View All Artifacts]
+ART_CHOICE -->|3| ART_SEARCH[Search Artifact]
+ART_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
+ART_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
+ART_CHOICE -->|6| B2((B2))
+ART_CHOICE -->|Invalid| ART_ERROR[/Display Invalid Choice/]
+
+ART_REGISTER --> ART_MENU
+ART_VIEW --> ART_MENU
+ART_SEARCH --> ART_MENU
+ART_UPDATE --> ART_MENU
+ART_DELETE --> ART_MENU
+ART_ERROR --> ART_MENU
+
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class ART_CHOICE decision;
+class A2,B2 connector;
+</pre>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================== -->
+<!-- PAGE 3: CLASSIFICATION AND AGE ESTIMATION          -->
+<!-- ================================================== -->
+
+<section class="page">
+
+<div class="page-heading">
+PAGE 3 - CLASSIFICATION AND AGE ESTIMATION
+</div>
+
+<div class="page-description">
+Artifact classification records and automatic artifact age estimation
+</div>
+
+<div class="diagram-grid">
+
+<div class="diagram-panel">
+<div class="panel-heading">ARTIFACT CLASSIFICATION</div>
 
 <pre class="mermaid">
 flowchart TD
@@ -401,6 +499,21 @@ CLASS_UPDATE --> CLASS_MENU
 CLASS_DELETE --> CLASS_MENU
 CLASS_ERROR --> CLASS_MENU
 
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class CLASS_CHOICE decision;
+class A3,B3 connector;
+</pre>
+</div>
+
+<div class="diagram-panel">
+<div class="panel-heading">ARTIFACT AGE ESTIMATION</div>
+
+<pre class="mermaid">
+flowchart TD
+
 A4((A4)) --> AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
 
 AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
@@ -414,16 +527,14 @@ AGE_CHOICE -->|6| B4((B4))
 AGE_CHOICE -->|Invalid| AGE_ERROR[/Display Invalid Choice/]
 
 AGE_TYPE -->|Registered| AGE_ID[/Enter Registered Artifact ID/]
+AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
 
 AGE_ID --> ID_CHECK{Artifact ID Found?}
 
 ID_CHECK -->|Yes| GET_ARTIFACT[Retrieve Registered Artifact Information]
-
 ID_CHECK -->|No| ID_NOT_FOUND[/Display Artifact Not Found/]
 
 ID_NOT_FOUND --> AGE_TYPE
-
-AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
 
 GET_ARTIFACT --> AGE_PROCESS
 NEW_ARTIFACT --> AGE_PROCESS
@@ -444,6 +555,41 @@ AGE_UPDATE --> AGE_MENU
 AGE_DELETE --> AGE_MENU
 AGE_ERROR --> AGE_MENU
 
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class AGE_CHOICE,AGE_TYPE,ID_CHECK decision;
+class A4,B4 connector;
+</pre>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================== -->
+<!-- PAGE 4: TEAM AND PRESERVATION MANAGEMENT           -->
+<!-- ================================================== -->
+
+<section class="page">
+
+<div class="page-heading">
+PAGE 4 - TEAM AND PRESERVATION MANAGEMENT
+</div>
+
+<div class="page-description">
+Excavation team member records and artifact preservation records
+</div>
+
+<div class="diagram-grid">
+
+<div class="diagram-panel">
+<div class="panel-heading">EXCAVATION TEAM MANAGEMENT</div>
+
+<pre class="mermaid">
+flowchart TD
+
 A5((A5)) --> TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
 
 TEAM_MENU --> TEAM_CHOICE{Team Choice}
@@ -462,6 +608,21 @@ TEAM_SEARCH --> TEAM_MENU
 TEAM_UPDATE --> TEAM_MENU
 TEAM_DELETE --> TEAM_MENU
 TEAM_ERROR --> TEAM_MENU
+
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class TEAM_CHOICE decision;
+class A5,B5 connector;
+</pre>
+</div>
+
+<div class="diagram-panel">
+<div class="panel-heading">PRESERVATION MANAGEMENT</div>
+
+<pre class="mermaid">
+flowchart TD
 
 A6((A6)) --> PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
 
@@ -484,27 +645,34 @@ PRES_ERROR --> PRES_MENU
 
 classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
 classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
 classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
-class CLASS_CHOICE,AGE_CHOICE,AGE_TYPE,ID_CHECK,TEAM_CHOICE,PRES_CHOICE decision;
-class A3,A4,A5,A6,B3,B4,B5,B6 connector;
+class PRES_CHOICE decision;
+class A6,B6 connector;
 </pre>
+</div>
+
+</div>
 </section>
 
 <!-- ================================================== -->
-<!-- PAGE 3: ADMIN ACCESS                               -->
+<!-- PAGE 5: ADMIN MANAGEMENT                           -->
 <!-- ================================================== -->
 
-<section class="page" id="page3">
+<section class="page">
 
 <div class="page-heading">
-PAGE 3 - ADMIN ACCESS
+PAGE 5 - ADMIN MANAGEMENT
 </div>
 
 <div class="page-description">
-Administrative login, tracking and records, reports, restoration, and museum management
+Admin login, tracking and records, reports, restoration, and museum management
 </div>
+
+<div class="diagram-full">
+<div class="diagram-panel">
+
+<div class="panel-heading">ADMIN ACCESS AND MENU</div>
 
 <pre class="mermaid">
 flowchart TD
@@ -522,16 +690,36 @@ ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restora
 
 ADMIN_MENU --> ADMIN_CHOICE{Admin Menu Choice}
 
-ADMIN_CHOICE -->|1| TRACK_MENU
-ADMIN_CHOICE -->|2| REPORT_MENU
-ADMIN_CHOICE -->|3| RESTORE_MENU
+ADMIN_CHOICE -->|1| T((T))
+ADMIN_CHOICE -->|2| R((R))
+ADMIN_CHOICE -->|3| M((M))
 ADMIN_CHOICE -->|4. Log Out| LOGOUT[/Display Logout Message/]
 ADMIN_CHOICE -->|Invalid| ADMIN_MENU_ERROR[/Display Invalid Choice/]
 
 ADMIN_MENU_ERROR --> ADMIN_MENU
-LOGOUT --> D((D))
+LOGOUT --> D
 
-TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class ADMIN_CHECK,ADMIN_CHOICE decision;
+class C,D,T,R,M connector;
+</pre>
+
+</div>
+</div>
+
+<div class="diagram-grid" style="margin-top:14px;">
+
+<div class="diagram-panel">
+<div class="panel-heading">TRACKING AND RECORDS</div>
+
+<pre class="mermaid">
+flowchart TD
+
+T((T)) --> TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
 
 TRACK_MENU --> TRACK_CHOICE{Tracking Choice}
 
@@ -540,7 +728,7 @@ TRACK_CHOICE -->|2| TRACK_ARTIFACTS[View Artifact Catalogue]
 TRACK_CHOICE -->|3| TRACK_CLASS[View Classification Records]
 TRACK_CHOICE -->|4| TRACK_AGE[View Age Estimation Records]
 TRACK_CHOICE -->|5| TRACK_PRES[View Preservation Records]
-TRACK_CHOICE -->|6| ADMIN_MENU
+TRACK_CHOICE -->|6| ADMIN_RETURN((ADMIN MENU))
 TRACK_CHOICE -->|Invalid| TRACK_ERROR[/Display Invalid Choice/]
 
 TRACK_SITES --> TRACK_MENU
@@ -550,7 +738,22 @@ TRACK_AGE --> TRACK_MENU
 TRACK_PRES --> TRACK_MENU
 TRACK_ERROR --> TRACK_MENU
 
-REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class TRACK_CHOICE decision;
+class T,ADMIN_RETURN connector;
+</pre>
+</div>
+
+<div class="diagram-panel">
+<div class="panel-heading">REPORTS</div>
+
+<pre class="mermaid">
+flowchart TD
+
+R((R)) --> REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
 
 REPORT_MENU --> REPORT_CHOICE{Report Choice}
 
@@ -558,7 +761,7 @@ REPORT_CHOICE -->|1| REPORT_SUMMARY[Generate System Summary Report]
 REPORT_CHOICE -->|2| REPORT_SITES[Generate Excavation Site Report]
 REPORT_CHOICE -->|3| REPORT_ARTIFACTS[Generate Artifact Inventory Report]
 REPORT_CHOICE -->|4| REPORT_ACTIVITY[Generate Activity Report]
-REPORT_CHOICE -->|5| ADMIN_MENU
+REPORT_CHOICE -->|5| ADMIN_RETURN((ADMIN MENU))
 REPORT_CHOICE -->|Invalid| REPORT_ERROR[/Display Invalid Choice/]
 
 REPORT_SUMMARY --> REPORT_MENU
@@ -567,7 +770,26 @@ REPORT_ARTIFACTS --> REPORT_MENU
 REPORT_ACTIVITY --> REPORT_MENU
 REPORT_ERROR --> REPORT_MENU
 
-RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
+classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
+classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
+classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+
+class REPORT_CHOICE decision;
+class R,ADMIN_RETURN connector;
+</pre>
+</div>
+
+</div>
+
+<div class="diagram-full" style="margin-top:14px;">
+<div class="diagram-panel">
+
+<div class="panel-heading">RESTORATION AND MUSEUM MANAGEMENT</div>
+
+<pre class="mermaid">
+flowchart TD
+
+M((M)) --> RESTORE_MENU[/RESTORATION AND MUSEUM MANAGEMENT<br/>FACILITY AND MUSEUM RECORDS<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/><br/>ARTIFACT TRANSFERS<br/>6. Record Artifact Transfer<br/>7. View All Artifact Transfers<br/>8. Search Artifact Transfer<br/>9. Return to Admin Menu/]
 
 RESTORE_MENU --> RESTORE_CHOICE{Restoration Choice}
 
@@ -579,7 +801,7 @@ RESTORE_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
 RESTORE_CHOICE -->|6| TRANSFER_ADD[Record Artifact Transfer]
 RESTORE_CHOICE -->|7| TRANSFER_VIEW[View All Artifact Transfers]
 RESTORE_CHOICE -->|8| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
-RESTORE_CHOICE -->|9| ADMIN_MENU
+RESTORE_CHOICE -->|9| ADMIN_RETURN((ADMIN MENU))
 RESTORE_CHOICE -->|Invalid| RESTORE_ERROR[/Display Invalid Choice/]
 
 FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
@@ -632,9 +854,13 @@ classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
 classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
 classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
 
-class ADMIN_CHECK,ADMIN_CHOICE,TRACK_CHOICE,REPORT_CHOICE,RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
-class C,D connector;
+class RESTORE_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM,TRANSFER_FOUND decision;
+class M,ADMIN_RETURN connector;
 </pre>
+
+</div>
+</div>
+
 </section>
 
 <div class="note">
@@ -643,14 +869,15 @@ Oval = Start or End<br>
 Parallelogram = Input or Output<br>
 Rectangle = Process<br>
 Diamond = Decision<br>
-Circle = Connector between pages<br>
+Circle = Connector between flowcharts<br>
 Arrows = Direction of program flow<br><br>
 
 <strong>PAGE CONNECTORS</strong><br>
-A3, A4, A5, A6 = User Menu functions continued on Page 2.<br>
-B3, B4, B5, B6 = Return to User Menu on Page 1.<br>
-C = Main Menu Admin Access continues to Admin Login on Page 3.<br>
-D = Return to Main Menu on Page 1.
+A1-A6 = User Menu selections from Page 1 to the corresponding user modules.<br>
+B1-B6 = Return from each user module to the User Menu on Page 1.<br>
+C = Admin Access from Page 1 to Admin Login on Page 5.<br>
+D = Return from Admin Access to the Main Menu on Page 1.<br>
+T, R, M = Admin Menu selections for Tracking, Reports, and Restoration on Page 5.
 </div>
 
 <script>
@@ -662,9 +889,9 @@ mermaid.initialize({
     flowchart: {
         htmlLabels: true,
         curve: "linear",
-        nodeSpacing: 38,
-        rankSpacing: 48,
-        padding: 20,
+        nodeSpacing: 35,
+        rankSpacing: 38,
+        padding: 18,
         useMaxWidth: true
     },
 
@@ -675,10 +902,7 @@ mermaid.initialize({
         primaryBorderColor: "#0284c7",
         lineColor: "#475569",
         secondaryColor: "#fef3c7",
-        tertiaryColor: "#dcfce7",
-        nodeBorder: "#0284c7",
-        clusterBkg: "#ffffff",
-        clusterBorder: "#94a3b8"
+        tertiaryColor: "#dcfce7"
     }
 });
 </script>
