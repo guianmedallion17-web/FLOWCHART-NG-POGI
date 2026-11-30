@@ -15,220 +15,278 @@
 
 body {
     margin: 0;
-    padding: 25px;
-    background: #e2e8f0;
-    color: #1e293b;
+    padding: 20px;
     font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
 }
 
 h1 {
     text-align: center;
     color: #172554;
-    font-size: 27px;
-    margin-bottom: 5px;
 }
 
 .subtitle {
     text-align: center;
-    color: #475569;
-    font-size: 14px;
     line-height: 1.5;
+    margin-bottom: 20px;
 }
 
 .toolbar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    margin: 22px auto;
+    gap: 10px;
+    margin: 20px;
 }
 
 button {
-    padding: 12px 22px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
+    padding: 12px 18px;
     background: #1e40af;
     color: white;
-    font-size: 14px;
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
 }
 
 button:hover {
     background: #1e3a8a;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pages {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
 .page {
     background: white;
     width: 8.5in;
     min-height: 11in;
-    margin: 25px auto;
-    padding: 0.4in;
-    box-shadow: 0 2px 12px #94a3b8;
+    margin: auto;
+    padding: 0.45in;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
-.page-heading {
+.page-header {
     text-align: center;
-    font-size: 21px;
-    font-weight: bold;
+    border-bottom: 2px solid #1e40af;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.page-header h2 {
+    margin: 0;
+    font-size: 20px;
     color: #172554;
-    margin-bottom: 7px;
 }
 
-.page-description {
-    text-align: center;
-    font-size: 13px;
+.page-header p {
+    font-size: 12px;
+    margin: 5px 0 0;
     color: #64748b;
-    margin-bottom: 22px;
-    line-height: 1.5;
 }
 
-.diagram-panel {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: white;
-}
-
-.panel-heading {
-    text-align: center;
-    font-size: 16px;
-    font-weight: bold;
-    color: #1e3a8a;
-    margin-bottom: 12px;
-}
-
-.mermaid {
+.diagram {
+    flex: 1;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+}
+
+.diagram .mermaid {
     width: 100%;
+    text-align: center;
 }
 
-.mermaid svg {
-    display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
+.diagram svg {
+    max-width: 100%;
+    height: auto;
 }
 
-.mermaid .nodeLabel,
-.mermaid .edgeLabel {
-    font-size: 19px !important;
-    line-height: 1.4 !important;
-}
-
-.mermaid .edgeLabel {
-    font-weight: bold;
-}
-
-.mermaid .node rect,
-.mermaid .node polygon,
-.mermaid .node circle,
-.mermaid .node ellipse {
-    stroke-width: 2.5px;
-}
-
-.mermaid .edgePath path {
-    stroke-width: 2px;
+.page-number {
+    margin-top: auto;
+    text-align: center;
+    font-size: 10px;
+    color: #64748b;
+    padding-top: 10px;
 }
 
 .note {
-    max-width: 850px;
+    max-width: 900px;
     margin: 25px auto;
     padding: 15px;
     background: white;
     border-left: 4px solid #0284c7;
-    font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
-/* PRINT SETTINGS */
+/* VIEWER */
+
+.viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #e2e8f0;
+    flex-direction: column;
+}
+
+.viewer.active {
+    display: flex;
+}
+
+.viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #172554;
+    color: white;
+    padding: 12px;
+}
+
+.viewer-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.viewer-controls button {
+    background: #334155;
+    padding: 9px 12px;
+}
+
+.viewer-controls .close {
+    background: #dc2626;
+}
+
+.viewer-viewport {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    background: #e2e8f0;
+    cursor: grab;
+}
+
+.viewer-content {
+    transform-origin: top left;
+    width: max-content;
+    padding: 20px;
+}
+
+.viewer-content svg {
+    display: block;
+    max-width: none !important;
+}
+
+.viewer-footer {
+    background: #172554;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* PRINT */
 
 @media print {
+
     @page {
         size: letter portrait;
-        margin: 0.3in;
+        margin: 0.35in;
     }
 
-    html,
     body {
-        margin: 0;
         padding: 0;
-        width: 100%;
+        margin: 0;
         background: white;
     }
 
-    h1 {
-        font-size: 15pt;
-        margin: 0 0 3pt;
-    }
-
-    .subtitle {
-        font-size: 8pt;
-        margin: 0 0 6pt;
-    }
-
+    h1,
+    .subtitle,
     .toolbar,
-    .note {
+    .note,
+    .viewer {
         display: none !important;
+    }
+
+    .pages {
+        display: block;
+        gap: 0;
     }
 
     .page {
         width: 100%;
-        height: 10.35in;
         min-height: 0;
+        height: 10.3in;
+        padding: 0;
         margin: 0;
-        padding: 0.05in;
         box-shadow: none;
-        border: none;
         overflow: hidden;
 
-        break-after: page;
         page-break-after: always;
+        break-after: page;
+
+        display: flex;
+        flex-direction: column;
     }
 
-    .page:last-of-type {
-        break-after: auto;
+    .page:last-child {
         page-break-after: auto;
+        break-after: auto;
     }
 
-    .page-heading {
-        font-size: 14pt;
-        margin-bottom: 4pt;
+    .page-header {
+        margin-bottom: 12px;
     }
 
-    .page-description {
-        font-size: 8.5pt;
-        margin-bottom: 12pt;
+    .page-header h2 {
+        font-size: 15px;
     }
 
-    .diagram-panel {
-        padding: 7pt;
-        border: 0.7pt solid #cbd5e1;
+    .page-header p {
+        font-size: 9px;
     }
 
-    .panel-heading {
-        font-size: 11pt;
-        margin-bottom: 7pt;
+    .diagram {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
-    .mermaid {
+    .diagram .mermaid {
         width: 100%;
         display: flex;
         justify-content: center;
+        align-items: center;
     }
 
-    .mermaid svg {
-        display: block;
-        width: 100% !important;
-        max-width: 100% !important;
+    .diagram svg {
+        width: auto !important;
         height: auto !important;
-        max-height: 9.35in;
+        max-width: 100% !important;
+        max-height: 9.3in !important;
+        display: block;
     }
 
-    .mermaid .nodeLabel,
-    .mermaid .edgeLabel {
-        font-size: 19px !important;
+    .page-number {
+        font-size: 8px;
+        padding-top: 5px;
     }
 }
 </style>
@@ -236,7 +294,7 @@ button:hover {
 
 <body>
 
-<h1>ARCHAEOLOGICAL MANAGEMENT SYSTEM</h1>
+<h1>SYSTEM FLOWCHART</h1>
 
 <p class="subtitle">
 Development of an Artifact Cataloguing and Cultural Heritage
@@ -244,710 +302,848 @@ Management System for Archaeological Excavations
 </p>
 
 <div class="toolbar">
-    <button onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="openViewer()">Full Screen Viewer</button>
+    <button onclick="downloadPNG()">Download PNG</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+    <button onclick="window.print()">Print</button>
 </div>
 
-<!-- ================================================= -->
-<!-- PAGE 1: MAIN MENU AND USER ACCESS                  -->
-<!-- ================================================= -->
+<div class="pages">
+
+<!-- PAGE 1 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 1 - MAIN MENU AND USER ACCESS</div>
-<div class="page-description">
-System entry, account access, login, registration, and user navigation
+<div class="page-header">
+<h2>MAIN MENU AND USER ACCESS</h2>
+<p>System Entry, Authentication and User Navigation</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">MAIN MENU AND USER ACCOUNT</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/Display System Title/]
+    B --> C[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+    C --> D{Main Menu Choice}
 
-START([START]) --> TITLE[/Display System Title/]
+    D -->|1| E[/USER ACCESS<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+    D -->|2| ADMIN[Admin Login]
+    D -->|3| F[/Display Exit Message/]
+    D -->|Invalid| G[/Display Invalid Choice/]
+    G --> C
 
-TITLE --> MAIN[/MAIN MENU<br/>1. User Access<br/>2. Admin Access<br/>3. Exit System/]
+    F --> H([END])
 
-MAIN --> MAIN_CHOICE{Main Menu Choice}
+    E --> I{User Access Choice}
+    I -->|1| J[/Enter Username and Password/]
+    J --> K{Credentials Valid?}
+    K -->|Yes| L[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
+    K -->|No| M[/Display Login Error/]
+    M --> E
 
-MAIN_CHOICE -->|1| ACCOUNT
-MAIN_CHOICE -->|2| C((C))
-MAIN_CHOICE -->|3| EXIT[/Display Exit Message/]
-MAIN_CHOICE -->|Invalid| MAIN_ERROR[/Display Invalid Choice/]
+    I -->|2| N[/Enter Registration Information/]
+    N --> O[Validate Registration Information]
+    O --> P{Registration Valid?}
+    P -->|Yes| Q[Save New User Account]
+    Q --> R[/Display Registration Success/]
+    P -->|No| S[/Display Registration Error/]
+    R --> E
+    S --> E
 
-MAIN_ERROR --> MAIN
-EXIT --> END([END])
+    I -->|3| C
+    I -->|Invalid| T[/Display Invalid Choice/]
+    T --> E
 
-ACCOUNT[/USER ACCOUNT<br/>1. Log In<br/>2. Create Account<br/>3. Back/]
+    L --> U{User Menu Choice}
+    U -->|1| V[Excavation Site Management]
+    U -->|2| W[Artifact Discovery and Cataloguing]
+    U -->|3| X[Artifact Classification]
+    U -->|4| Y[Artifact Age Estimation]
+    U -->|5| Z[Excavation Team Management]
+    U -->|6| AA[Preservation Management]
+    U -->|7| E
+    U -->|Invalid| AB[/Display Invalid Choice/]
+    AB --> L
 
-ACCOUNT --> ACCOUNT_CHOICE{Account Choice}
-
-ACCOUNT_CHOICE -->|1| LOGIN_INPUT[/Enter Username and Password/]
-ACCOUNT_CHOICE -->|2| REGISTER_INPUT[/Enter Registration Information/]
-ACCOUNT_CHOICE -->|3| MAIN
-ACCOUNT_CHOICE -->|Invalid| ACCOUNT_ERROR[/Display Invalid Choice/]
-
-ACCOUNT_ERROR --> ACCOUNT
-
-LOGIN_INPUT --> LOGIN_CHECK{Credentials Valid?}
-
-LOGIN_CHECK -->|Yes| USER_MENU
-LOGIN_CHECK -->|No| LOGIN_ERROR[/Display Login Error/]
-
-LOGIN_ERROR --> ACCOUNT
-
-REGISTER_INPUT --> REGISTER_VALIDATE[Validate Registration Information]
-
-REGISTER_VALIDATE --> REGISTER_CHECK{Registration Valid?}
-
-REGISTER_CHECK -->|Yes| REGISTER_SAVE[Save New User Account]
-REGISTER_CHECK -->|No| REGISTER_ERROR[/Display Validation Error/]
-
-REGISTER_ERROR --> REGISTER_INPUT
-REGISTER_SAVE --> REGISTER_RESULT[/Display Registration Result/]
-
-REGISTER_RESULT --> ACCOUNT
-
-USER_MENU[/USER MENU<br/>1. Excavation Site Management<br/>2. Artifact Discovery and Cataloguing<br/>3. Artifact Classification<br/>4. Artifact Age Estimation<br/>5. Excavation Team Management<br/>6. Preservation Management<br/>7. Log Out/]
-
-USER_MENU --> USER_CHOICE{User Menu Choice}
-
-USER_CHOICE -->|1| A1((A1))
-USER_CHOICE -->|2| A2((A2))
-USER_CHOICE -->|3| A3((A3))
-USER_CHOICE -->|4| A4((A4))
-USER_CHOICE -->|5| A5((A5))
-USER_CHOICE -->|6| A6((A6))
-USER_CHOICE -->|7. Log Out| ACCOUNT
-USER_CHOICE -->|Invalid| USER_ERROR[/Display Invalid Choice/]
-
-USER_ERROR --> USER_MENU
-
-B1((B1)) --> USER_MENU
-B2((B2)) --> USER_MENU
-B3((B3)) --> USER_MENU
-B4((B4)) --> USER_MENU
-B5((B5)) --> USER_MENU
-B6((B6)) --> USER_MENU
-
-D((D)) --> MAIN
-
-classDef terminal fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554;
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
-
-class START,END terminal;
-class MAIN_CHOICE,ACCOUNT_CHOICE,LOGIN_CHECK,REGISTER_CHECK,USER_CHOICE decision;
-class C,D,A1,A2,A3,A4,A5,A6,B1,B2,B3,B4,B5,B6 connector;
+    class A,H terminal;
+    class D,I,K,P,U decision;
 </pre>
 </div>
+<div class="page-number">Page 1</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 2: EXCAVATION SITE MANAGEMENT                 -->
-<!-- ================================================= -->
+<!-- PAGE 2 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 2 - EXCAVATION SITE MANAGEMENT</div>
-<div class="page-description">
-Registration, viewing, searching, updating, and deleting excavation site records
+<div class="page-header">
+<h2>EXCAVATION SITE MANAGEMENT</h2>
+<p>Registration, Viewing, Searching, Updating and Deleting Sites</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">EXCAVATION SITE MANAGEMENT</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/EXCAVATION SITE MANAGEMENT<br/>1. Register Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site<br/>5. Delete Site<br/>6. Return to User Menu/]
+    B --> C{Choice}
 
-A1((A1)) --> SITE_MENU[/EXCAVATION SITE MANAGEMENT<br/>1. Register New Site<br/>2. View All Sites<br/>3. Search Site<br/>4. Update Site Information<br/>5. Delete Site Record<br/>6. Return to User Menu/]
+    C -->|1| D[/Enter Site Information/]
+    D --> E[Validate Site Information]
+    E --> F{Valid?}
+    F -->|Yes| G[Save Site Record]
+    F -->|No| H[/Display Validation Error/]
+    G --> I[/Display Registration Result/]
+    H --> B
+    I --> B
 
-SITE_MENU --> SITE_CHOICE{Site Choice}
+    C -->|2| J[Retrieve All Site Records]
+    J --> K[/Display Site Records/]
+    K --> B
 
-SITE_CHOICE -->|1| SITE_REGISTER[Register New Excavation Site]
-SITE_CHOICE -->|2| SITE_VIEW[View All Excavation Sites]
-SITE_CHOICE -->|3| SITE_SEARCH[Search Excavation Site]
-SITE_CHOICE -->|4| SITE_UPDATE[Update Site Information]
-SITE_CHOICE -->|5| SITE_DELETE[Delete Site Record]
-SITE_CHOICE -->|6| B1((B1))
-SITE_CHOICE -->|Invalid| SITE_ERROR[/Display Invalid Choice/]
+    C -->|3| L[/Enter Site ID or Search Information/]
+    L --> M[Search Site Records]
+    M --> N{Site Found?}
+    N -->|Yes| O[/Display Site Information/]
+    N -->|No| P[/Display Site Not Found/]
+    O --> B
+    P --> B
 
-SITE_REGISTER --> SITE_MENU
-SITE_VIEW --> SITE_MENU
-SITE_SEARCH --> SITE_MENU
-SITE_UPDATE --> SITE_MENU
-SITE_DELETE --> SITE_MENU
-SITE_ERROR --> SITE_MENU
+    C -->|4| Q[/Enter Site ID/]
+    Q --> R[Search Site Record]
+    R --> S{Site Found?}
+    S -->|Yes| T[/Display Current Site Information/]
+    T --> U[/Enter Updated Information/]
+    U --> V[Validate Updated Information]
+    V --> W{Valid?}
+    W -->|Yes| AA[Save Updated Site Record]
+    W -->|No| AB[/Display Validation Error/]
+    AA --> AC[/Display Update Result/]
+    AB --> B
+    AC --> B
+    S -->|No| X[/Display Site Not Found/]
+    X --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|5| AD[/Enter Site ID/]
+    AD --> AE[Search Site Record]
+    AE --> AF{Site Found?}
+    AF -->|Yes| AG[/Display Site Information/]
+    AG --> AH{Confirm Deletion?}
+    AH -->|Yes| AI[Delete Site Record]
+    AH -->|No| B
+    AI --> AJ[/Display Deletion Result/]
+    AJ --> B
+    AF -->|No| AK[/Display Site Not Found/]
+    AK --> B
 
-class SITE_CHOICE decision;
-class A1,B1 connector;
+    C -->|6| AL([RETURN TO USER MENU])
+    C -->|Invalid| AM[/Display Invalid Choice/]
+    AM --> B
+
+    class A,AL terminal;
+    class C,F,N,S,W,AF,AH decision;
 </pre>
 </div>
+<div class="page-number">Page 2</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 3: ARTIFACT DISCOVERY AND CATALOGUING         -->
-<!-- ================================================= -->
+<!-- PAGE 3 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 3 - ARTIFACT DISCOVERY AND CATALOGUING</div>
-<div class="page-description">
-Registration and management of discovered archaeological artifacts
+<div class="page-header">
+<h2>ARTIFACT DISCOVERY AND CATALOGUING</h2>
+<p>Artifact Registration and Record Management</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">ARTIFACT DISCOVERY AND CATALOGUING</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/ARTIFACT MANAGEMENT<br/>1. Register Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact<br/>5. Delete Artifact<br/>6. Return to User Menu/]
+    B --> C{Choice}
 
-A2((A2)) --> ART_MENU[/ARTIFACT DISCOVERY AND CATALOGUING<br/>1. Register New Artifact<br/>2. View All Artifacts<br/>3. Search Artifact<br/>4. Update Artifact Information<br/>5. Delete Artifact Record<br/>6. Return to User Menu/]
+    C -->|1| D[/Enter Artifact Information/]
+    D --> E[Validate Artifact Information]
+    E --> F{Valid?}
+    F -->|Yes| G[Save Artifact Record]
+    F -->|No| H[/Display Validation Error/]
+    G --> I[/Display Registration Result/]
+    H --> B
+    I --> B
 
-ART_MENU --> ART_CHOICE{Artifact Choice}
+    C -->|2| J[Retrieve All Artifact Records]
+    J --> K[/Display Artifact Records/]
+    K --> B
 
-ART_CHOICE -->|1| ART_REGISTER[Register New Artifact]
-ART_CHOICE -->|2| ART_VIEW[View All Artifacts]
-ART_CHOICE -->|3| ART_SEARCH[Search Artifact]
-ART_CHOICE -->|4| ART_UPDATE[Update Artifact Information]
-ART_CHOICE -->|5| ART_DELETE[Delete Artifact Record]
-ART_CHOICE -->|6| B2((B2))
-ART_CHOICE -->|Invalid| ART_ERROR[/Display Invalid Choice/]
+    C -->|3| L[/Enter Artifact ID or Search Information/]
+    L --> M[Search Artifact Records]
+    M --> N{Artifact Found?}
+    N -->|Yes| O[/Display Artifact Information/]
+    N -->|No| P[/Display Artifact Not Found/]
+    O --> B
+    P --> B
 
-ART_REGISTER --> ART_MENU
-ART_VIEW --> ART_MENU
-ART_SEARCH --> ART_MENU
-ART_UPDATE --> ART_MENU
-ART_DELETE --> ART_MENU
-ART_ERROR --> ART_MENU
+    C -->|4| Q[/Enter Artifact ID/]
+    Q --> R[Search Artifact Record]
+    R --> S{Artifact Found?}
+    S -->|Yes| T[/Display Current Artifact Information/]
+    T --> U[/Enter Updated Information/]
+    U --> V[Validate Updated Information]
+    V --> W{Valid?}
+    W -->|Yes| X[Save Updated Artifact Record]
+    W -->|No| Y[/Display Validation Error/]
+    X --> Z[/Display Update Result/]
+    Y --> B
+    Z --> B
+    S -->|No| AA[/Display Artifact Not Found/]
+    AA --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|5| AB[/Enter Artifact ID/]
+    AB --> AC[Search Artifact Record]
+    AC --> AD{Artifact Found?}
+    AD -->|Yes| AE[/Display Artifact Information/]
+    AE --> AF{Confirm Deletion?}
+    AF -->|Yes| AG[Delete Artifact Record]
+    AF -->|No| B
+    AG --> AH[/Display Deletion Result/]
+    AH --> B
+    AD -->|No| AI[/Display Artifact Not Found/]
+    AI --> B
 
-class ART_CHOICE decision;
-class A2,B2 connector;
+    C -->|6| AJ([RETURN TO USER MENU])
+    C -->|Invalid| AK[/Display Invalid Choice/]
+    AK --> B
+
+    class A,AJ terminal;
+    class C,F,N,S,W,AD,AF decision;
 </pre>
 </div>
+<div class="page-number">Page 3</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 4: ARTIFACT CLASSIFICATION                    -->
-<!-- ================================================= -->
+<!-- PAGE 4 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 4 - ARTIFACT CLASSIFICATION</div>
-<div class="page-description">
-Classification and management of artifact classification records
+<div class="page-header">
+<h2>ARTIFACT CLASSIFICATION</h2>
+<p>Classification Record Management</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">ARTIFACT CLASSIFICATION</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/CLASSIFICATION MANAGEMENT<br/>1. Classify Artifact<br/>2. View Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
+    B --> C{Choice}
 
-A3((A3)) --> CLASS_MENU[/ARTIFACT CLASSIFICATION<br/>1. Classify Artifact<br/>2. View All Classifications<br/>3. Search Classification<br/>4. Update Classification<br/>5. Delete Classification<br/>6. Return to User Menu/]
+    C -->|1| D[/Enter Artifact and Classification Information/]
+    D --> E[Validate Classification Information]
+    E --> F{Valid?}
+    F -->|Yes| G[Save Classification Record]
+    F -->|No| H[/Display Validation Error/]
+    G --> I[/Display Classification Result/]
+    H --> B
+    I --> B
 
-CLASS_MENU --> CLASS_CHOICE{Classification Choice}
+    C -->|2| J[Retrieve Classification Records]
+    J --> K[/Display Classification Records/]
+    K --> B
 
-CLASS_CHOICE -->|1| CLASS_ADD[Classify Artifact]
-CLASS_CHOICE -->|2| CLASS_VIEW[View All Classifications]
-CLASS_CHOICE -->|3| CLASS_SEARCH[Search Classification]
-CLASS_CHOICE -->|4| CLASS_UPDATE[Update Classification]
-CLASS_CHOICE -->|5| CLASS_DELETE[Delete Classification]
-CLASS_CHOICE -->|6| B3((B3))
-CLASS_CHOICE -->|Invalid| CLASS_ERROR[/Display Invalid Choice/]
+    C -->|3| L[/Enter Classification Search Information/]
+    L --> M[Search Classification Records]
+    M --> N{Classification Found?}
+    N -->|Yes| O[/Display Classification/]
+    N -->|No| P[/Display Classification Not Found/]
+    O --> B
+    P --> B
 
-CLASS_ADD --> CLASS_MENU
-CLASS_VIEW --> CLASS_MENU
-CLASS_SEARCH --> CLASS_MENU
-CLASS_UPDATE --> CLASS_MENU
-CLASS_DELETE --> CLASS_MENU
-CLASS_ERROR --> CLASS_MENU
+    C -->|4| Q[/Enter Classification ID/]
+    Q --> R[Search Classification Record]
+    R --> S{Classification Found?}
+    S -->|Yes| T[/Display Current Classification/]
+    T --> U[/Enter Updated Classification Information/]
+    U --> V[Validate Updated Information]
+    V --> W{Valid?}
+    W -->|Yes| X[Save Updated Classification]
+    W -->|No| Y[/Display Validation Error/]
+    X --> Z[/Display Update Result/]
+    Y --> B
+    Z --> B
+    S -->|No| AA[/Display Classification Not Found/]
+    AA --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|5| AB[/Enter Classification ID/]
+    AB --> AC[Search Classification Record]
+    AC --> AD{Classification Found?}
+    AD -->|Yes| AE[/Display Classification/]
+    AE --> AF{Confirm Deletion?}
+    AF -->|Yes| AG[Delete Classification Record]
+    AF -->|No| B
+    AG --> AH[/Display Deletion Result/]
+    AH --> B
+    AD -->|No| AI[/Display Classification Not Found/]
+    AI --> B
 
-class CLASS_CHOICE decision;
-class A3,B3 connector;
+    C -->|6| AJ([RETURN TO USER MENU])
+    C -->|Invalid| AK[/Display Invalid Choice/]
+    AK --> B
+
+    class A,AJ terminal;
+    class C,F,N,S,W,AD,AF decision;
 </pre>
 </div>
+<div class="page-number">Page 4</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 5: ARTIFACT AGE ESTIMATION                    -->
-<!-- ================================================= -->
+<!-- PAGE 5 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 5 - ARTIFACT AGE ESTIMATION</div>
-<div class="page-description">
-Automatic age estimation for registered and unregistered artifacts
+<div class="page-header">
+<h2>ARTIFACT AGE ESTIMATION</h2>
+<p>Registered and Unregistered Artifact Estimation</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">ARTIFACT AGE ESTIMATION</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/AGE ESTIMATION MENU<br/>1. Estimate Artifact Age<br/>2. View Estimates<br/>3. Search Estimate<br/>4. Update Estimate<br/>5. Delete Estimate<br/>6. Return to User Menu/]
+    B --> C{Choice}
 
-A4((A4)) --> AGE_MENU[/ARTIFACT AGE ESTIMATION<br/>1. Estimate Artifact Age<br/>2. View Age Estimates<br/>3. Search Age Estimate<br/>4. Update Age Estimate<br/>5. Delete Age Estimate<br/>6. Return to User Menu/]
+    C -->|1| D[/Choose Artifact Source<br/>1. Registered Artifact<br/>2. Unregistered Artifact/]
+    D --> E{Artifact Source?}
 
-AGE_MENU --> AGE_CHOICE{Age Estimation Choice}
+    E -->|Registered| F[/Enter Artifact ID/]
+    F --> G[Search Artifact Record]
+    G --> H{Artifact Found?}
+    H -->|Yes| I[Retrieve Artifact Information]
+    H -->|No| J[/Display Artifact Not Found/]
+    J --> D
 
-AGE_CHOICE -->|1| AGE_TYPE{Artifact Type?}
-AGE_CHOICE -->|2| AGE_VIEW[View All Age Estimates]
-AGE_CHOICE -->|3| AGE_SEARCH[Search Age Estimate]
-AGE_CHOICE -->|4| AGE_UPDATE[Update Age Estimate]
-AGE_CHOICE -->|5| AGE_DELETE[Delete Age Estimate]
-AGE_CHOICE -->|6| B4((B4))
-AGE_CHOICE -->|Invalid| AGE_ERROR[/Display Invalid Choice/]
+    E -->|Unregistered| K[/Enter Artifact Name and Description/]
+    K --> L[Validate Input]
+    L --> M{Input Valid?}
+    M -->|Yes| N[Use Entered Artifact Information]
+    M -->|No| O[/Display Input Error/]
+    O --> K
 
-AGE_TYPE -->|Registered| AGE_ID[/Enter Registered Artifact ID/]
-AGE_TYPE -->|Unregistered| NEW_ARTIFACT[/Enter Artifact Name and Description/]
+    I --> P[Analyze Artifact Information]
+    N --> P
 
-AGE_ID --> ID_CHECK{Artifact ID Found?}
+    P --> Q[Compare Information with Historical References]
+    Q --> R{Estimation Possible?}
+    R -->|Yes| S[Determine Estimated Period and Age]
+    S --> T[/Display Estimation Result and Notes/]
+    T --> U[Save Age Estimation Record]
+    U --> V[/Display Save Result/]
+    V --> B
 
-ID_CHECK -->|Yes| GET_ARTIFACT[Retrieve Registered Artifact Information]
-ID_CHECK -->|No| ID_NOT_FOUND[/Display Artifact Not Found/]
+    R -->|No| W[/Display Unable to Estimate/]
+    W --> B
 
-ID_NOT_FOUND --> AGE_TYPE
+    C -->|2| X[Retrieve All Age Estimates]
+    X --> Y[/Display Age Estimation Records/]
+    Y --> B
 
-GET_ARTIFACT --> AGE_PROCESS
-NEW_ARTIFACT --> AGE_PROCESS
+    C -->|3| Z[/Enter Age Estimate Search Information/]
+    Z --> AA[Search Age Estimation Records]
+    AA --> AB{Record Found?}
+    AB -->|Yes| AC[/Display Age Estimate/]
+    AB -->|No| AD[/Display Estimate Not Found/]
+    AC --> B
+    AD --> B
 
-AGE_PROCESS[Process Artifact Information<br/>Compare Keywords with Historical Period References]
+    C -->|4| AE[/Enter Age Estimate ID/]
+    AE --> AF[Search Age Estimate Record]
+    AF --> AG{Record Found?}
+    AG -->|Yes| AH[/Display Current Estimate/]
+    AH --> AI[/Enter Updated Estimate Information/]
+    AI --> AJ[Validate Updated Information]
+    AJ --> AK{Valid?}
+    AK -->|Yes| AL[Save Updated Estimate]
+    AK -->|No| AM[/Display Validation Error/]
+    AL --> AN[/Display Update Result/]
+    AM --> B
+    AN --> B
+    AG -->|No| AO[/Display Estimate Not Found/]
+    AO --> B
 
-AGE_PROCESS --> AUTO_ESTIMATE[Automatically Determine Estimated Historical Period and Age]
+    C -->|5| AP[/Enter Age Estimate ID/]
+    AP --> AQ[Search Age Estimate Record]
+    AQ --> AR{Record Found?}
+    AR -->|Yes| AS[/Display Estimate/]
+    AS --> AT{Confirm Deletion?}
+    AT -->|Yes| AU[Delete Age Estimate Record]
+    AT -->|No| B
+    AU --> AV[/Display Deletion Result/]
+    AV --> B
+    AR -->|No| AW[/Display Estimate Not Found/]
+    AW --> B
 
-AUTO_ESTIMATE --> AGE_RESULT[/Display Age Estimation Result/]
+    C -->|6| AX([RETURN TO USER MENU])
+    C -->|Invalid| AY[/Display Invalid Choice/]
+    AY --> B
 
-AGE_RESULT --> AGE_SAVE[Save Age Estimation Record]
-
-AGE_SAVE --> AGE_MENU
-
-AGE_VIEW --> AGE_MENU
-AGE_SEARCH --> AGE_MENU
-AGE_UPDATE --> AGE_MENU
-AGE_DELETE --> AGE_MENU
-AGE_ERROR --> AGE_MENU
-
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
-
-class AGE_CHOICE,AGE_TYPE,ID_CHECK decision;
-class A4,B4 connector;
+    class A,AX terminal;
+    class C,E,H,M,R,AB,AG,AK,AR,AT decision;
 </pre>
 </div>
+<div class="page-number">Page 5</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 6: EXCAVATION TEAM MANAGEMENT                 -->
-<!-- ================================================= -->
+<!-- PAGE 6 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 6 - EXCAVATION TEAM MANAGEMENT</div>
-<div class="page-description">
-Registration and management of excavation team members
+<div class="page-header">
+<h2>EXCAVATION TEAM MANAGEMENT</h2>
+<p>Team Member Record Management</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">EXCAVATION TEAM MANAGEMENT</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
+    B --> C{Choice}
 
-A5((A5)) --> TEAM_MENU[/EXCAVATION TEAM MANAGEMENT<br/>1. Register Team Member<br/>2. View Team Members<br/>3. Search Team Member<br/>4. Update Team Member<br/>5. Delete Team Member<br/>6. Return to User Menu/]
+    C -->|1| D[/Enter Team Member Information/]
+    D --> E[Validate Team Member Information]
+    E --> F{Valid?}
+    F -->|Yes| G[Save Team Member Record]
+    F -->|No| H[/Display Validation Error/]
+    G --> I[/Display Registration Result/]
+    H --> B
+    I --> B
 
-TEAM_MENU --> TEAM_CHOICE{Team Choice}
+    C -->|2| J[Retrieve Team Member Records]
+    J --> K[/Display Team Members/]
+    K --> B
 
-TEAM_CHOICE -->|1| TEAM_ADD[Register Team Member]
-TEAM_CHOICE -->|2| TEAM_VIEW[View Team Members]
-TEAM_CHOICE -->|3| TEAM_SEARCH[Search Team Member]
-TEAM_CHOICE -->|4| TEAM_UPDATE[Update Team Member]
-TEAM_CHOICE -->|5| TEAM_DELETE[Delete Team Member]
-TEAM_CHOICE -->|6| B5((B5))
-TEAM_CHOICE -->|Invalid| TEAM_ERROR[/Display Invalid Choice/]
+    C -->|3| L[/Enter Team Member Search Information/]
+    L --> M[Search Team Member Records]
+    M --> N{Member Found?}
+    N -->|Yes| O[/Display Team Member Information/]
+    N -->|No| P[/Display Member Not Found/]
+    O --> B
+    P --> B
 
-TEAM_ADD --> TEAM_MENU
-TEAM_VIEW --> TEAM_MENU
-TEAM_SEARCH --> TEAM_MENU
-TEAM_UPDATE --> TEAM_MENU
-TEAM_DELETE --> TEAM_MENU
-TEAM_ERROR --> TEAM_MENU
+    C -->|4| Q[/Enter Team Member ID/]
+    Q --> R[Search Team Member Record]
+    R --> S{Member Found?}
+    S -->|Yes| T[/Display Current Information/]
+    T --> U[/Enter Updated Information/]
+    U --> V[Validate Updated Information]
+    V --> W{Valid?}
+    W -->|Yes| X[Save Updated Record]
+    W -->|No| Y[/Display Validation Error/]
+    X --> Z[/Display Update Result/]
+    Y --> B
+    Z --> B
+    S -->|No| AA[/Display Member Not Found/]
+    AA --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|5| AB[/Enter Team Member ID/]
+    AB --> AC[Search Team Member Record]
+    AC --> AD{Member Found?}
+    AD -->|Yes| AE[/Display Member Information/]
+    AE --> AF{Confirm Deletion?}
+    AF -->|Yes| AG[Delete Team Member Record]
+    AF -->|No| B
+    AG --> AH[/Display Deletion Result/]
+    AH --> B
+    AD -->|No| AI[/Display Member Not Found/]
+    AI --> B
 
-class TEAM_CHOICE decision;
-class A5,B5 connector;
+    C -->|6| AJ([RETURN TO USER MENU])
+    C -->|Invalid| AK[/Display Invalid Choice/]
+    AK --> B
+
+    class A,AJ terminal;
+    class C,F,N,S,W,AD,AF decision;
 </pre>
 </div>
+<div class="page-number">Page 6</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 7: PRESERVATION MANAGEMENT                    -->
-<!-- ================================================= -->
+<!-- PAGE 7 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 7 - PRESERVATION MANAGEMENT</div>
-<div class="page-description">
-Adding and managing archaeological artifact preservation records
+<div class="page-header">
+<h2>PRESERVATION MANAGEMENT</h2>
+<p>Preservation Record Management</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">PRESERVATION MANAGEMENT</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/PRESERVATION MANAGEMENT<br/>1. Add Record<br/>2. View All Records<br/>3. Search Record<br/>4. Update Record<br/>5. Delete Record<br/>6. Return to User Menu/]
+    B --> C{Choice}
 
-A6((A6)) --> PRES_MENU[/PRESERVATION MANAGEMENT<br/>1. Add Preservation Record<br/>2. View Preservation Records<br/>3. Search Preservation Record<br/>4. Update Preservation Record<br/>5. Delete Preservation Record<br/>6. Return to User Menu/]
+    C -->|1| D[/Enter Preservation Information/]
+    D --> E[Validate Preservation Information]
+    E --> F{Valid?}
+    F -->|Yes| G[Save Preservation Record]
+    F -->|No| H[/Display Validation Error/]
+    G --> I[/Display Preservation Result/]
+    H --> B
+    I --> B
 
-PRES_MENU --> PRES_CHOICE{Preservation Choice}
+    C -->|2| J[Retrieve Preservation Records]
+    J --> K[/Display Preservation Records/]
+    K --> B
 
-PRES_CHOICE -->|1| PRES_ADD[Add Preservation Record]
-PRES_CHOICE -->|2| PRES_VIEW[View Preservation Records]
-PRES_CHOICE -->|3| PRES_SEARCH[Search Preservation Record]
-PRES_CHOICE -->|4| PRES_UPDATE[Update Preservation Record]
-PRES_CHOICE -->|5| PRES_DELETE[Delete Preservation Record]
-PRES_CHOICE -->|6| B6((B6))
-PRES_CHOICE -->|Invalid| PRES_ERROR[/Display Invalid Choice/]
+    C -->|3| L[/Enter Preservation Search Information/]
+    L --> M[Search Preservation Records]
+    M --> N{Record Found?}
+    N -->|Yes| O[/Display Preservation Record/]
+    N -->|No| P[/Display Record Not Found/]
+    O --> B
+    P --> B
 
-PRES_ADD --> PRES_MENU
-PRES_VIEW --> PRES_MENU
-PRES_SEARCH --> PRES_MENU
-PRES_UPDATE --> PRES_MENU
-PRES_DELETE --> PRES_MENU
-PRES_ERROR --> PRES_MENU
+    C -->|4| Q[/Enter Preservation Record ID/]
+    Q --> R[Search Preservation Record]
+    R --> S{Record Found?}
+    S -->|Yes| T[/Display Current Record/]
+    T --> U[/Enter Updated Information/]
+    U --> V[Validate Updated Information]
+    V --> W{Valid?}
+    W -->|Yes| X[Save Updated Record]
+    W -->|No| Y[/Display Validation Error/]
+    X --> Z[/Display Update Result/]
+    Y --> B
+    Z --> B
+    S -->|No| AA[/Display Record Not Found/]
+    AA --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|5| AB[/Enter Preservation Record ID/]
+    AB --> AC[Search Preservation Record]
+    AC --> AD{Record Found?}
+    AD -->|Yes| AE[/Display Preservation Record/]
+    AE --> AF{Confirm Deletion?}
+    AF -->|Yes| AG[Delete Preservation Record]
+    AF -->|No| B
+    AG --> AH[/Display Deletion Result/]
+    AH --> B
+    AD -->|No| AI[/Display Record Not Found/]
+    AI --> B
 
-class PRES_CHOICE decision;
-class A6,B6 connector;
+    C -->|6| AJ([RETURN TO USER MENU])
+    C -->|Invalid| AK[/Display Invalid Choice/]
+    AK --> B
+
+    class A,AJ terminal;
+    class C,F,N,S,W,AD,AF decision;
 </pre>
 </div>
+<div class="page-number">Page 7</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 8: ADMIN LOGIN AND MENU                       -->
-<!-- ================================================= -->
+<!-- PAGE 8 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 8 - ADMIN LOGIN AND MENU</div>
-<div class="page-description">
-Administrative authentication and navigation to administrative functions
+<div class="page-header">
+<h2>ADMIN ACCESS</h2>
+<p>Admin Authentication and Navigation</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">ADMIN ACCESS</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/Enter Admin Username and Password/]
+    B --> C{Admin Credentials Correct?}
 
-C((C)) --> ADMIN_LOGIN[/Enter Admin Username and Password/]
+    C -->|Yes| D[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
 
-ADMIN_LOGIN --> ADMIN_CHECK{Admin Credentials Correct?}
+    C -->|No| E[/Display Invalid Credentials/]
+    E --> F{Try Again?}
+    F -->|Yes| B
+    F -->|No| G([RETURN TO MAIN MENU])
 
-ADMIN_CHECK -->|Yes| ADMIN_MENU
-ADMIN_CHECK -->|No| ADMIN_ERROR[/Display Invalid Admin Credentials/]
+    D --> H{Admin Menu Choice}
+    H -->|1| I[Tracking and Records]
+    H -->|2| J[Reports]
+    H -->|3| K[Restoration and Museum Management]
+    H -->|4| G
+    H -->|Invalid| L[/Display Invalid Choice/]
+    L --> D
 
-ADMIN_ERROR --> D((D))
-
-ADMIN_MENU[/ADMIN MENU<br/>1. Tracking and Records<br/>2. Reports<br/>3. Restoration and Museum Management<br/>4. Log Out/]
-
-ADMIN_MENU --> ADMIN_CHOICE{Admin Menu Choice}
-
-ADMIN_CHOICE -->|1| T((T))
-ADMIN_CHOICE -->|2| R((R))
-ADMIN_CHOICE -->|3| M((M))
-ADMIN_CHOICE -->|4. Log Out| LOGOUT[/Display Logout Message/]
-ADMIN_CHOICE -->|Invalid| ADMIN_MENU_ERROR[/Display Invalid Choice/]
-
-ADMIN_MENU_ERROR --> ADMIN_MENU
-LOGOUT --> D
-
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
-
-class ADMIN_CHECK,ADMIN_CHOICE decision;
-class C,D,T,R,M connector;
+    class A,G terminal;
+    class C,F,H decision;
 </pre>
 </div>
+<div class="page-number">Page 8</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 9: TRACKING AND RECORDS                       -->
-<!-- ================================================= -->
+<!-- PAGE 9 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 9 - TRACKING AND RECORDS</div>
-<div class="page-description">
-Administrative viewing of stored archaeological system records
+<div class="page-header">
+<h2>ADMIN TRACKING AND RECORDS</h2>
+<p>Record Monitoring and Retrieval</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">TRACKING AND RECORDS</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/TRACKING AND RECORDS<br/>1. Excavation Site Records<br/>2. Artifact Records<br/>3. Classification Records<br/>4. Age Estimation Records<br/>5. Preservation Records<br/>6. Team Member Records<br/>7. Artifact Transfer Records<br/>8. Back to Admin Menu/]
 
-T((T)) --> TRACK_MENU[/TRACKING AND RECORDS<br/>1. View Excavation Site Records<br/>2. View Artifact Catalogue<br/>3. View Classification Records<br/>4. View Age Estimation Records<br/>5. View Preservation Records<br/>6. Back to Admin Menu/]
+    B --> C{Choice}
 
-TRACK_MENU --> TRACK_CHOICE{Tracking Choice}
+    C -->|1| D[Retrieve Site Records]
+    C -->|2| E[Retrieve Artifact Records]
+    C -->|3| F[Retrieve Classification Records]
+    C -->|4| G[Retrieve Age Estimation Records]
+    C -->|5| H[Retrieve Preservation Records]
+    C -->|6| I[Retrieve Team Member Records]
+    C -->|7| J[Retrieve Artifact Transfer Records]
+    C -->|8| K([RETURN TO ADMIN MENU])
 
-TRACK_CHOICE -->|1| TRACK_SITES[View Excavation Site Records]
-TRACK_CHOICE -->|2| TRACK_ARTIFACTS[View Artifact Catalogue]
-TRACK_CHOICE -->|3| TRACK_CLASS[View Classification Records]
-TRACK_CHOICE -->|4| TRACK_AGE[View Age Estimation Records]
-TRACK_CHOICE -->|5| TRACK_PRES[View Preservation Records]
-TRACK_CHOICE -->|6| ADMIN_RETURN((ADMIN MENU))
-TRACK_CHOICE -->|Invalid| TRACK_ERROR[/Display Invalid Choice/]
+    D --> L[/Display Site Records/]
+    E --> M[/Display Artifact Records/]
+    F --> N[/Display Classification Records/]
+    G --> O[/Display Age Estimation Records/]
+    H --> P[/Display Preservation Records/]
+    I --> Q[/Display Team Member Records/]
+    J --> R[/Display Artifact Transfer Records/]
 
-TRACK_SITES --> TRACK_MENU
-TRACK_ARTIFACTS --> TRACK_MENU
-TRACK_CLASS --> TRACK_MENU
-TRACK_AGE --> TRACK_MENU
-TRACK_PRES --> TRACK_MENU
-TRACK_ERROR --> TRACK_MENU
+    L --> B
+    M --> B
+    N --> B
+    O --> B
+    P --> B
+    Q --> B
+    R --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|Invalid| S[/Display Invalid Choice/]
+    S --> B
 
-class TRACK_CHOICE decision;
-class T,ADMIN_RETURN connector;
+    class A,K terminal;
+    class C decision;
 </pre>
 </div>
+<div class="page-number">Page 9</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 10: REPORTS                                   -->
-<!-- ================================================= -->
+<!-- PAGE 10 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 10 - REPORTS</div>
-<div class="page-description">
-Generation of system, excavation site, artifact inventory, and activity reports
+<div class="page-header">
+<h2>ADMIN REPORTS</h2>
+<p>System Summary, Site, Artifact and Activity Reports</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">ADMINISTRATIVE REPORTS</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+    B --> C{Report Choice}
 
-R((R)) --> REPORT_MENU[/REPORTS<br/>1. System Summary Report<br/>2. Excavation Site Report<br/>3. Artifact Inventory Report<br/>4. Activity Report<br/>5. Return to Admin Menu/]
+    C -->|1| D[Generate System Summary]
+    D --> E[/Display System Summary Report/]
+    E --> B
 
-REPORT_MENU --> REPORT_CHOICE{Report Choice}
+    C -->|2| F[Generate Excavation Site Report]
+    F --> G[/Display Excavation Site Report/]
+    G --> B
 
-REPORT_CHOICE -->|1| REPORT_SUMMARY[Generate System Summary Report]
-REPORT_CHOICE -->|2| REPORT_SITES[Generate Excavation Site Report]
-REPORT_CHOICE -->|3| REPORT_ARTIFACTS[Generate Artifact Inventory Report]
-REPORT_CHOICE -->|4| REPORT_ACTIVITY[Generate Activity Report]
-REPORT_CHOICE -->|5| ADMIN_RETURN((ADMIN MENU))
-REPORT_CHOICE -->|Invalid| REPORT_ERROR[/Display Invalid Choice/]
+    C -->|3| H[Generate Artifact Inventory Report]
+    H --> I[/Display Artifact Inventory Report/]
+    I --> B
 
-REPORT_SUMMARY --> REPORT_MENU
-REPORT_SITES --> REPORT_MENU
-REPORT_ARTIFACTS --> REPORT_MENU
-REPORT_ACTIVITY --> REPORT_MENU
-REPORT_ERROR --> REPORT_MENU
+    C -->|4| J[Generate Activity Report]
+    J --> K[/Display Activity Report/]
+    K --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
+    C -->|5| L([RETURN TO ADMIN MENU])
 
-class REPORT_CHOICE decision;
-class R,ADMIN_RETURN connector;
+    C -->|Invalid| M[/Display Invalid Choice/]
+    M --> B
+
+    class A,L terminal;
+    class C decision;
 </pre>
 </div>
+<div class="page-number">Page 10</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 11: FACILITY AND MUSEUM MANAGEMENT            -->
-<!-- ================================================= -->
+<!-- PAGE 11 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 11 - FACILITY AND MUSEUM MANAGEMENT</div>
-<div class="page-description">
-Registration, viewing, searching, updating, and deleting facility or museum records
+<div class="page-header">
+<h2>FACILITY AND MUSEUM MANAGEMENT</h2>
+<p>Registration, Search, Update and Delete</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">FACILITY AND MUSEUM RECORDS</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/FACILITY AND MUSEUM MANAGEMENT<br/>1. Register Facility<br/>2. View All Facilities<br/>3. Search Facility<br/>4. Update Facility<br/>5. Delete Facility<br/>6. Artifact Transfers<br/>7. Return to Admin Menu/]
+    B --> C{Choice}
 
-M((M)) --> FAC_MENU[/FACILITY AND MUSEUM MANAGEMENT<br/>1. Register Facility or Museum<br/>2. View All Facilities and Museums<br/>3. Search Facility or Museum<br/>4. Update Facility Information<br/>5. Delete Facility Record<br/>6. Return to Admin Menu/]
+    C -->|1| D[/Enter Facility Information/]
+    D --> E[Validate Facility Information]
+    E --> F{Valid?}
+    F -->|Yes| G[Save Facility Record]
+    F -->|No| H[/Display Validation Error/]
+    G --> I[/Display Registration Result/]
+    H --> B
+    I --> B
 
-FAC_MENU --> FAC_CHOICE{Facility Choice}
+    C -->|2| J[Retrieve All Facility Records]
+    J --> K[/Display Facilities and Museums/]
+    K --> B
 
-FAC_CHOICE -->|1| FAC_REGISTER[Register Facility or Museum]
-FAC_CHOICE -->|2| FAC_VIEW[View All Facilities and Museums]
-FAC_CHOICE -->|3| FAC_SEARCH[/Enter Facility or Museum Search Details/]
-FAC_CHOICE -->|4| FAC_UPDATE_SEARCH[/Enter Facility Record to Update/]
-FAC_CHOICE -->|5| FAC_DELETE_SEARCH[/Enter Facility Record to Delete/]
-FAC_CHOICE -->|6| ADMIN_RETURN((ADMIN MENU))
-FAC_CHOICE -->|Invalid| FAC_ERROR[/Display Invalid Choice/]
+    C -->|3| L[/Enter Facility Search Information/]
+    L --> M[Search Facility Records]
+    M --> N{Facility Found?}
+    N -->|Yes| O[/Display Facility Information/]
+    N -->|No| P[/Display Facility Not Found/]
+    O --> B
+    P --> B
 
-FAC_SEARCH --> FAC_FOUND{Facility or Museum Found?}
+    C -->|4| Q[/Enter Facility ID/]
+    Q --> R[Search Facility Record]
+    R --> S{Facility Found?}
+    S -->|Yes| T[/Display Current Facility Information/]
+    T --> U[/Enter Updated Information/]
+    U --> V[Validate Updated Information]
+    V --> W{Valid?}
+    W -->|Yes| X[Save Updated Facility]
+    W -->|No| Y[/Display Validation Error/]
+    X --> Z[/Display Update Result/]
+    Y --> B
+    Z --> B
+    S -->|No| AA[/Display Facility Not Found/]
+    AA --> B
 
-FAC_FOUND -->|Yes| FAC_DISPLAY[/Display Facility Information/]
-FAC_FOUND -->|No| FAC_NOT_FOUND[/Display Record Not Found/]
+    C -->|5| AB[/Enter Facility ID/]
+    AB --> AC[Search Facility Record]
+    AC --> AD{Facility Found?}
+    AD -->|Yes| AE[/Display Facility Information/]
+    AE --> AF{Confirm Deletion?}
+    AF -->|Yes| AG[Delete Facility Record]
+    AF -->|No| B
+    AG --> AH[/Display Deletion Result/]
+    AH --> B
+    AD -->|No| AI[/Display Facility Not Found/]
+    AI --> B
 
-FAC_DISPLAY --> FAC_MENU
-FAC_NOT_FOUND --> FAC_MENU
+    C -->|6| AJ[Artifact Transfer Management]
+    C -->|7| AK([RETURN TO ADMIN MENU])
+    C -->|Invalid| AL[/Display Invalid Choice/]
+    AL --> B
 
-FAC_UPDATE_SEARCH --> FAC_UPDATE_FOUND{Facility Record Found?}
-
-FAC_UPDATE_FOUND -->|Yes| FAC_UPDATE_INPUT[/Enter Updated Facility Information/]
-FAC_UPDATE_FOUND -->|No| FAC_UPDATE_ERROR[/Display Record Not Found/]
-
-FAC_UPDATE_INPUT --> FAC_UPDATE_SAVE[Save Updated Facility Information]
-
-FAC_UPDATE_SAVE --> FAC_MENU
-FAC_UPDATE_ERROR --> FAC_MENU
-
-FAC_DELETE_SEARCH --> FAC_DELETE_FOUND{Facility Record Found?}
-
-FAC_DELETE_FOUND -->|Yes| FAC_CONFIRM{Confirm Deletion?}
-FAC_DELETE_FOUND -->|No| FAC_DELETE_ERROR[/Display Record Not Found/]
-
-FAC_CONFIRM -->|Yes| FAC_DELETE[Delete Facility Record]
-FAC_CONFIRM -->|No| FAC_MENU
-
-FAC_DELETE --> FAC_DELETE_RESULT[/Display Deletion Result/]
-
-FAC_DELETE_RESULT --> FAC_MENU
-FAC_DELETE_ERROR --> FAC_MENU
-
-FAC_REGISTER --> FAC_MENU
-FAC_VIEW --> FAC_MENU
-FAC_ERROR --> FAC_MENU
-
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
-
-class FAC_CHOICE,FAC_FOUND,FAC_UPDATE_FOUND,FAC_DELETE_FOUND,FAC_CONFIRM decision;
-class M,ADMIN_RETURN connector;
+    class A,AK terminal;
+    class C,F,N,S,W,AD,AF decision;
 </pre>
 </div>
+<div class="page-number">Page 11</div>
 </section>
 
-<!-- ================================================= -->
-<!-- PAGE 12: ARTIFACT TRANSFER MANAGEMENT              -->
-<!-- ================================================= -->
+<!-- PAGE 12 -->
 
 <section class="page">
-
-<div class="page-heading">PAGE 12 - ARTIFACT TRANSFER MANAGEMENT</div>
-<div class="page-description">
-Recording, viewing, and searching archaeological artifact transfer records
+<div class="page-header">
+<h2>ARTIFACT TRANSFER MANAGEMENT</h2>
+<p>Transfer Recording, Viewing and Searching</p>
 </div>
 
-<div class="diagram-panel">
-<div class="panel-heading">ARTIFACT TRANSFERS</div>
-
+<div class="diagram">
 <pre class="mermaid">
 flowchart TD
+    A([START]) --> B[/ARTIFACT TRANSFER MANAGEMENT<br/>1. Record Transfer<br/>2. View All Transfers<br/>3. Search Transfer<br/>4. Return to Facility Menu/]
+    B --> C{Choice}
 
-M((M)) --> TRANSFER_MENU[/ARTIFACT TRANSFER MANAGEMENT<br/>1. Record Artifact Transfer<br/>2. View All Artifact Transfers<br/>3. Search Artifact Transfer<br/>4. Return to Admin Menu/]
+    C -->|1| D[/Enter Artifact and Transfer Information/]
+    D --> E[Validate Transfer Information]
+    E --> F{Information Valid?}
+    F -->|No| G[/Display Validation Error/]
+    G --> B
 
-TRANSFER_MENU --> TRANSFER_CHOICE{Transfer Choice}
+    F -->|Yes| H[Check Artifact Record]
+    H --> I{Artifact Found?}
+    I -->|No| J[/Display Artifact Not Found/]
+    J --> B
 
-TRANSFER_CHOICE -->|1| TRANSFER_ADD[Record Artifact Transfer]
-TRANSFER_CHOICE -->|2| TRANSFER_VIEW[View All Artifact Transfers]
-TRANSFER_CHOICE -->|3| TRANSFER_SEARCH[/Enter Artifact Transfer Search Details/]
-TRANSFER_CHOICE -->|4| ADMIN_RETURN((ADMIN MENU))
-TRANSFER_CHOICE -->|Invalid| TRANSFER_ERROR[/Display Invalid Choice/]
+    I -->|Yes| K[Check Destination Facility]
+    K --> L{Facility Found?}
+    L -->|No| M[/Display Facility Not Found/]
+    M --> B
 
-TRANSFER_SEARCH --> TRANSFER_FOUND{Transfer Record Found?}
+    L -->|Yes| N[Save Artifact Transfer Record]
+    N --> O[/Display Transfer Result/]
+    O --> B
 
-TRANSFER_FOUND -->|Yes| TRANSFER_DISPLAY[/Display Transfer Information/]
-TRANSFER_FOUND -->|No| TRANSFER_NOT_FOUND[/Display Record Not Found/]
+    C -->|2| P[Retrieve All Transfer Records]
+    P --> Q[/Display Transfer Records/]
+    Q --> B
 
-TRANSFER_DISPLAY --> TRANSFER_MENU
-TRANSFER_NOT_FOUND --> TRANSFER_MENU
+    C -->|3| R[/Enter Transfer Search Information/]
+    R --> S[Search Transfer Records]
+    S --> T{Transfer Found?}
+    T -->|Yes| U[/Display Transfer Information/]
+    T -->|No| V[/Display Transfer Not Found/]
+    U --> B
+    V --> B
 
-TRANSFER_ADD --> TRANSFER_MENU
-TRANSFER_VIEW --> TRANSFER_MENU
-TRANSFER_ERROR --> TRANSFER_MENU
+    C -->|4| W([RETURN TO FACILITY MENU])
+    C -->|Invalid| X[/Display Invalid Choice/]
+    X --> B
 
-classDef process fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2.5px,color:#78350f;
-classDef io fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
-classDef connector fill:#f3e8ff,stroke:#7e22ce,stroke-width:3px,color:#581c87;
-
-class TRANSFER_CHOICE,TRANSFER_FOUND decision;
-class M,ADMIN_RETURN connector;
+    class A,W terminal;
+    class C,F,I,L,T decision;
 </pre>
 </div>
+<div class="page-number">Page 12</div>
 </section>
+
+</div>
 
 <div class="note">
-<strong>FLOWCHART SYMBOLS</strong><br>
+<strong>Flowchart Symbols:</strong><br>
 Oval = Start or End<br>
 Parallelogram = Input or Output<br>
 Rectangle = Process<br>
 Diamond = Decision<br>
-Circle = Connector between pages<br>
-Arrows = Direction of program flow<br><br>
+Arrows = Direction of program flow
+<br><br>
+<strong>Printing:</strong> Select Letter, Portrait, and 100% scale initially.
+The flowchart is divided into separate pages.
+</div>
 
-<strong>USER PAGE CONNECTORS</strong><br>
-A1-A6 = User Menu selections from Page 1 to the corresponding user modules.<br>
-B1-B6 = Return from each user module to the User Menu on Page 1.<br><br>
+<!-- FULL SCREEN VIEWER -->
 
-<strong>ADMIN PAGE CONNECTORS</strong><br>
-C = Main Menu Admin Access to Admin Login on Page 8.<br>
-D = Return from Admin Access to the Main Menu on Page 1.<br>
-T = Tracking and Records, Page 9.<br>
-R = Reports, Page 10.<br>
-M = Facility and Museum Management, Page 11, and Artifact Transfers, Page 12.
+<div class="viewer" id="viewer">
+    <div class="viewer-header">
+        <div>FLOWCHART VIEWER</div>
+
+        <div class="viewer-controls">
+            <button onclick="zoomIn()">+</button>
+            <button onclick="zoomOut()">-</button>
+            <button onclick="fitToScreen()">Fit</button>
+            <button onclick="resetView()">Reset</button>
+            <button class="close" onclick="closeViewer()">Close</button>
+        </div>
+    </div>
+
+    <div class="viewer-viewport" id="viewerViewport">
+        <div class="viewer-content" id="viewerContent"></div>
+    </div>
+
+    <div class="viewer-footer">
+        Scroll or drag to move • + and - to zoom • Fit to Screen
+    </div>
 </div>
 
 <script>
 mermaid.initialize({
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     securityLevel: "loose",
-
     flowchart: {
         htmlLabels: true,
         curve: "linear",
-        nodeSpacing: 45,
-        rankSpacing: 50,
-        padding: 20,
+        nodeSpacing: 35,
+        rankSpacing: 45,
+        padding: 15,
         useMaxWidth: true
     },
-
     themeVariables: {
         fontFamily: "Arial",
-        fontSize: "19px",
+        fontSize: "15px",
         primaryColor: "#e0f2fe",
         primaryBorderColor: "#0284c7",
         lineColor: "#475569",
@@ -955,6 +1151,246 @@ mermaid.initialize({
         tertiaryColor: "#dcfce7"
     }
 });
+
+let zoom = 1;
+let positionX = 0;
+let positionY = 0;
+
+let isDragging = false;
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+let viewerSVG = null;
+let viewerWidth = 0;
+let viewerHeight = 0;
+
+async function renderDiagrams() {
+    const diagrams = document.querySelectorAll(".mermaid");
+
+    for (let i = 0; i < diagrams.length; i++) {
+        const element = diagrams[i];
+        const code = element.textContent.trim();
+
+        try {
+            const result = await mermaid.render("diagram_" + i, code);
+            element.innerHTML = result.svg;
+        } catch (error) {
+            element.innerHTML =
+                "<p style='color:red'>Diagram rendering failed.</p>";
+            console.error(error);
+        }
+    }
+}
+
+function getSVG() {
+    return document.querySelector(".page .mermaid svg");
+}
+
+function openViewer() {
+    const svg = getSVG();
+
+    if (!svg) {
+        alert("The flowchart is not ready. Please refresh the page.");
+        return;
+    }
+
+    viewerSVG = svg.cloneNode(true);
+
+    const viewBox = svg.viewBox.baseVal;
+
+    viewerWidth = viewBox.width || svg.getBBox().width;
+    viewerHeight = viewBox.height || svg.getBBox().height;
+
+    viewerSVG.setAttribute("width", viewerWidth);
+    viewerSVG.setAttribute("height", viewerHeight);
+    viewerSVG.style.maxWidth = "none";
+
+    document.getElementById("viewerContent").innerHTML = "";
+    document.getElementById("viewerContent").appendChild(viewerSVG);
+
+    document.getElementById("viewer").classList.add("active");
+
+    fitToScreen();
+}
+
+function closeViewer() {
+    document.getElementById("viewer").classList.remove("active");
+}
+
+function updateViewer() {
+    const content = document.getElementById("viewerContent");
+
+    content.style.transform =
+        `translate(${positionX}px, ${positionY}px) scale(${zoom})`;
+}
+
+function fitToScreen() {
+    if (!viewerWidth || !viewerHeight) return;
+
+    const viewport = document.getElementById("viewerViewport");
+
+    const availableWidth = viewport.clientWidth - 40;
+    const availableHeight = viewport.clientHeight - 40;
+
+    zoom = Math.min(
+        availableWidth / viewerWidth,
+        availableHeight / viewerHeight
+    );
+
+    zoom = Math.min(zoom, 1);
+
+    positionX = 20;
+    positionY = 20;
+
+    updateViewer();
+}
+
+function zoomIn() {
+    zoom = Math.min(zoom * 1.2, 4);
+    updateViewer();
+}
+
+function zoomOut() {
+    zoom = Math.max(zoom / 1.2, 0.05);
+    updateViewer();
+}
+
+function resetView() {
+    fitToScreen();
+}
+
+const viewport = document.getElementById("viewerViewport");
+
+viewport.addEventListener("pointerdown", function(event) {
+    if (event.target.closest("button")) return;
+
+    isDragging = true;
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    viewport.setPointerCapture(event.pointerId);
+});
+
+viewport.addEventListener("pointermove", function(event) {
+    if (!isDragging) return;
+
+    positionX += event.clientX - lastPointerX;
+    positionY += event.clientY - lastPointerY;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    updateViewer();
+});
+
+function stopDragging() {
+    isDragging = false;
+}
+
+viewport.addEventListener("pointerup", stopDragging);
+viewport.addEventListener("pointercancel", stopDragging);
+
+viewport.addEventListener("wheel", function(event) {
+    if (!document.getElementById("viewer").classList.contains("active"))
+        return;
+
+    event.preventDefault();
+
+    if (event.deltaY < 0) zoomIn();
+    else zoomOut();
+}, { passive: false });
+
+document.addEventListener("keydown", function(event) {
+    if (!document.getElementById("viewer").classList.contains("active"))
+        return;
+
+    if (event.key === "Escape") closeViewer();
+    if (event.key === "+") zoomIn();
+    if (event.key === "-") zoomOut();
+});
+
+/* PNG EXPORT */
+
+async function downloadPNG() {
+    const button = document.querySelector(".toolbar button:nth-child(2)");
+
+    button.disabled = true;
+    button.textContent = "Preparing PNG...";
+
+    try {
+        const svg = getSVG();
+
+        if (!svg) throw new Error("Diagram not available.");
+
+        const clone = svg.cloneNode(true);
+        const viewBox = svg.viewBox.baseVal;
+
+        const width = viewBox.width || svg.getBBox().width;
+        const height = viewBox.height || svg.getBBox().height;
+
+        clone.setAttribute("width", width);
+        clone.setAttribute("height", height);
+
+        clone.style.maxWidth = "none";
+
+        const svgData = new XMLSerializer().serializeToString(clone);
+
+        const blob = new Blob([svgData], {
+            type: "image/svg+xml;charset=utf-8"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        try {
+            const image = new Image();
+
+            await new Promise((resolve, reject) => {
+                image.onload = resolve;
+                image.onerror = reject;
+                image.src = url;
+            });
+
+            const scale = 2;
+            const canvas = document.createElement("canvas");
+
+            canvas.width = width * scale;
+            canvas.height = height * scale;
+
+            const context = canvas.getContext("2d");
+
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+
+            context.scale(scale, scale);
+            context.drawImage(image, 0, 0, width, height);
+
+            const link = document.createElement("a");
+
+            link.download = "Archaeological-System-Flowchart.png";
+            link.href = canvas.toDataURL("image/png");
+
+            link.click();
+
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("PNG export failed. Try printing to PDF instead.");
+    }
+
+    button.disabled = false;
+    button.textContent = "Download PNG";
+}
+
+/* PDF */
+
+function downloadPDF() {
+    window.print();
+}
+
+renderDiagrams();
 </script>
 
 </body>
