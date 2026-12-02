@@ -13,12 +13,17 @@
     box-sizing: border-box;
 }
 
+html,
 body {
     margin: 0;
-    padding: 25px;
-    background: #f1f5f9;
+    padding: 0;
+    background: white;
     font-family: Arial, sans-serif;
     color: #1e293b;
+}
+
+body {
+    padding: 25px;
 }
 
 h1 {
@@ -95,7 +100,7 @@ button:disabled {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: #f1f5f9;
+    background: white;
     flex-direction: column;
 }
 
@@ -147,10 +152,8 @@ button:disabled {
     position: relative;
     flex: 1;
     overflow: hidden;
-    background-color: #e2e8f0;
-    background-image:
-        radial-gradient(#94a3b8 1px, transparent 1px);
-    background-size: 20px 20px;
+    background: white;
+    background-image: none;
     touch-action: none;
     cursor: grab;
 }
@@ -180,26 +183,32 @@ button:disabled {
     font-size: 12px;
 }
 
+/* LETTER-SIZED LANDSCAPE PRINT LAYOUT */
+
 @media print {
+
     @page {
-        size: 8.5in 14in;
-        margin: 0.25in;
+        size: letter landscape;
+        margin: 0.2in;
     }
 
+    html,
     body {
-        background: white;
+        background: white !important;
         padding: 0;
         margin: 0;
+        width: 100%;
+        height: 100%;
     }
 
     h1 {
-        font-size: 14px;
-        margin: 0 0 4px;
+        font-size: 13px;
+        margin: 0 0 3px;
     }
 
     .subtitle {
-        font-size: 9px;
-        margin-bottom: 8px;
+        font-size: 8px;
+        margin-bottom: 5px;
     }
 
     .toolbar,
@@ -209,23 +218,31 @@ button:disabled {
     }
 
     .diagram-container {
+        background: white !important;
         border: none;
+        border-radius: 0;
         overflow: visible;
         padding: 0;
+        margin: 0;
         width: 100%;
+        height: 7.65in;
     }
 
     .mermaid {
         min-width: 0 !important;
         width: 100%;
-        display: block;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .mermaid svg {
         display: block;
         width: 100% !important;
-        height: auto !important;
+        height: 7.65in !important;
         max-width: 100% !important;
+        max-height: 100% !important;
     }
 }
 </style>
@@ -261,6 +278,7 @@ Management System for Archaeological Excavations
 </div>
 
 <div class="diagram-container">
+
 <pre class="mermaid">
 
 flowchart TD
@@ -370,11 +388,11 @@ flowchart TD
         CLASS_CHOICE -->|6| USER_MENU
         CLASS_CHOICE -->|Invalid Choice| CLASS_ERROR[/Display Invalid Choice/]
 
-        %% REGISTERED OR UNREGISTERED ARTIFACT DECISION
+        %% REGISTERED OR UNREGISTERED ARTIFACT
 
         CLASS_ADD --> CLASS_STATUS{Is the Artifact Already Registered?}
 
-        %% REGISTERED ARTIFACT PATH
+        %% REGISTERED ARTIFACT
 
         CLASS_STATUS -->|Yes| CLASS_ID_INPUT[/Enter Artifact ID/]
         CLASS_ID_INPUT --> CLASS_ID_CHECK{Artifact Record Found?}
@@ -384,7 +402,7 @@ flowchart TD
 
         CLASS_RETRIEVE --> CLASS_DETAILS_INPUT
 
-        %% UNREGISTERED ARTIFACT PATH
+        %% UNREGISTERED ARTIFACT
 
         CLASS_STATUS -->|No| CLASS_NEW_INPUT[/Enter New Artifact Information/]
         CLASS_NEW_INPUT --> CLASS_NEW_VALIDATE{Artifact Information Valid?}
@@ -395,7 +413,7 @@ flowchart TD
         CLASS_NEW_SAVE --> CLASS_NEW_RESULT[/Display Artifact Registration Result/]
         CLASS_NEW_RESULT --> CLASS_DETAILS_INPUT
 
-        %% CLASSIFICATION DETAILS AND RECORD SAVING
+        %% CLASSIFICATION DETAILS
 
         CLASS_DETAILS_INPUT[/Enter Artifact Classification Details/]
         CLASS_DETAILS_INPUT --> CLASS_DETAILS_CHECK{Classification Details Valid?}
@@ -414,10 +432,10 @@ flowchart TD
 
         %% OTHER CLASSIFICATION OPTIONS
 
-        CLASS_VIEW[View All Classifications] --> CLASS_MENU
-        CLASS_SEARCH[Search Classification] --> CLASS_MENU
-        CLASS_UPDATE[Update Classification] --> CLASS_MENU
-        CLASS_DELETE[Delete Classification] --> CLASS_MENU
+        CLASS_VIEW --> CLASS_MENU
+        CLASS_SEARCH --> CLASS_MENU
+        CLASS_UPDATE --> CLASS_MENU
+        CLASS_DELETE --> CLASS_MENU
         CLASS_ERROR --> CLASS_MENU
 
         %% ARTIFACT AGE ESTIMATION
@@ -596,6 +614,7 @@ flowchart TD
     class CLASS_ID_INPUT,CLASS_NEW_INPUT,CLASS_DETAILS_INPUT,CLASS_NOT_FOUND,CLASS_NEW_ERROR,CLASS_NEW_RESULT,CLASS_DETAILS_ERROR,CLASS_RESULT io;
 
 </pre>
+
 </div>
 
 <div class="note">
